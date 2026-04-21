@@ -3,15 +3,14 @@
   *::before,
   *::after {
     box-sizing: border-box;
+    border-radius: 0 !important;
   }
 
-  /* Remove default margin/padding on common elements */
   h1, h2, h3, h4, h5, h6,
   p, figure, blockquote, dl, dd {
     margin: 0;
   }
 
-  /* Consistent list styling reset */
   ul[role="list"],
   ol[role="list"] {
     list-style: none;
@@ -19,24 +18,46 @@
     padding: 0;
   }
 
-  /* Inherit font in form elements */
   input, button, textarea, select {
     font: inherit;
   }
 
-  /* Remove built-in form typography styles */
   button {
     cursor: pointer;
   }
 
-  /* Prevent text overflow */
   p, h1, h2, h3, h4, h5, h6 {
     overflow-wrap: break-word;
   }
 
-  /* Improve media defaults */
   img, picture, video, canvas, svg {
     display: block;
     max-width: 100%;
+  }
+
+  /* ---- Selection ---- */
+  ::selection {
+    background: var(--color-primary, #c6ff00);
+    color: var(--color-primary-content, #000);
+  }
+
+  /* ---- Scrollbar ---- */
+  ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--concrete-50, #e4e4de);
+    border-left: 2px solid var(--color-base-content, #000);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-base-content, #000);
+    border: 3px solid var(--concrete-50, #e4e4de);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--magenta, #ff00a8);
   }
 }

@@ -1,10 +1,8 @@
+/* Zero radius policy — all helpers map to 0 */
 @layer nullui.utilities {
-  /* Expose border-radius tokens as utilities */
-  .rounded-box     { border-radius: var(--radius-box); }
-  .rounded-field   { border-radius: var(--radius-field); }
-  .rounded-selector { border-radius: var(--radius-selector); }
-
-  /* Convenience overrides */
-  .rounded-none    { border-radius: 0; }
-  .rounded-full    { border-radius: 9999px; }
+  .rounded-box      { border-radius: 0; }
+  .rounded-field    { border-radius: 0; }
+  .rounded-selector { border-radius: 0; }
+  .rounded-none     { border-radius: 0; }
+  .rounded-full     { border-radius: 0; }
 }

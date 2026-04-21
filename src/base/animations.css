@@ -1,0 +1,33 @@
+/* NULL//CORE animation keyframes */
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+
+@keyframes scan {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 -200px; }
+}
+
+/* Glitch channel A — upper half */
+@keyframes g1 {
+  0%, 90%, 100% { transform: translate(-2px, 0); }
+  92%           { transform: translate(-6px, 1px); }
+  94%           { transform: translate(1px, -2px); }
+}
+
+/* Glitch channel B — lower half */
+@keyframes g2 {
+  0%, 90%, 100% { transform: translate(2px, 0); }
+  93%           { transform: translate(5px, -1px); }
+  95%           { transform: translate(-1px, 2px); }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes crt {
+  0%, 100% { opacity: 0.05; }
+  50%       { opacity: 0.12; }
+}

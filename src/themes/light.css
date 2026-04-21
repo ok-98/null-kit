@@ -1,37 +1,53 @@
-/* Default theme — applied to bare :root and explicit data-theme="light" */
+/* NULL//CORE — Light Theme
+   Canvas: concrete-0 (#f2f2ee)  ·  Ink: concrete-900 (#000)
+   Rule lines: black  ·  Slab shadows: black  ·  Selection: acid
+*/
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --color-base-100: oklch(100% 0 0);
-  --color-base-200: oklch(98% 0 0);
-  --color-base-300: oklch(95% 0 0);
-  --color-base-content: oklch(21% 0.006 285.885);
+  --color-primary: var(--acid);
+  --color-primary-content: var(--concrete-900);
+  --color-secondary: var(--cyan);
+  --color-secondary-content: var(--concrete-900);
+  --color-accent: var(--magenta);
+  --color-accent-content: var(--concrete-0);
+  --color-neutral: var(--concrete-900);
+  --color-neutral-content: var(--concrete-0);
 
-  --color-primary: oklch(45% 0.24 277.023);
-  --color-primary-content: oklch(93% 0.034 272.788);
-  --color-secondary: oklch(65% 0.241 354.308);
-  --color-secondary-content: oklch(94% 0.028 342.258);
-  --color-accent: oklch(77% 0.152 181.912);
-  --color-accent-content: oklch(38% 0.063 188.416);
-  --color-neutral: oklch(14% 0.005 285.823);
-  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-base-100: var(--concrete-0);
+  --color-base-200: var(--concrete-50);
+  --color-base-300: var(--concrete-100);
+  --color-base-content: var(--concrete-900);
 
-  --color-info: oklch(74% 0.16 232.661);
-  --color-info-content: oklch(29% 0.066 243.157);
-  --color-success: oklch(76% 0.177 163.223);
-  --color-success-content: oklch(37% 0.077 168.94);
-  --color-warning: oklch(82% 0.189 84.429);
-  --color-warning-content: oklch(41% 0.112 45.904);
-  --color-error: oklch(71% 0.194 13.428);
-  --color-error-content: oklch(27% 0.105 12.094);
+  --color-info: var(--cyan);
+  --color-info-content: var(--concrete-900);
+  --color-success: var(--acid);
+  --color-success-content: var(--concrete-900);
+  --color-warning: var(--amber);
+  --color-warning-content: var(--concrete-900);
+  --color-error: var(--blood);
+  --color-error-content: var(--concrete-0);
 
-  --radius-box: 1rem;
-  --radius-field: 0.5rem;
-  --radius-selector: 0.5rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
+  /* Slab shadows — black offset, no blur */
+  --shadow-slab-sm:  4px  4px 0 0 var(--concrete-900);
+  --shadow-slab:     8px  8px 0 0 var(--concrete-900);
+  --shadow-slab-lg: 14px 14px 0 0 var(--concrete-900);
+  --shadow-slab-acid: 8px 8px 0 0 var(--acid);
+  --shadow-slab-mag:  8px 8px 0 0 var(--magenta);
+  --shadow-slab-cyan: 8px 8px 0 0 var(--cyan);
+
+  /* Rule line color for panels/borders */
+  --rule-color: var(--concrete-900);
+
+  /* Zero radius — non-negotiable */
+  --radius-box:      0px;
+  --radius-field:    0px;
+  --radius-selector: 0px;
+
+  /* Border width — components use 3px */
+  --border: 3px;
+
   --depth: 1;
   --noise: 0;
 }

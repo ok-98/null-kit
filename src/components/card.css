@@ -1,88 +1,88 @@
+/* Panel + Labelbar — core container components */
 @layer nullui.components {
-  .card {
-    --card-bg: var(--color-base-100);
-    --card-border: var(--color-base-200);
-    --card-p: calc(var(--size-field, 0.25rem) * 6);
-    --card-shadow: 0 1px 3px oklch(0% 0 0 / 0.1), 0 1px 2px oklch(0% 0 0 / 0.06);
+  .panel {
+    --panel-bg: var(--color-base-100);
+    --panel-border: var(--rule-color, var(--color-base-content));
 
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background-color: var(--card-bg);
-    border: var(--border, 1px) solid var(--card-border);
-    border-radius: var(--radius-box);
-    box-shadow: calc(var(--depth, 1) * var(--card-shadow));
-    overflow: hidden;
-  }
-
-  .card-body {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--size-field, 0.25rem) * 3);
-    padding: var(--card-p);
-    flex: 1 1 auto;
-  }
-
-  .card-title {
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.25;
+    background-color: var(--panel-bg);
+    border: 3px solid var(--panel-border);
     color: var(--color-base-content);
   }
 
-  .card-actions {
+  .panel-inv {
+    --panel-bg: var(--color-base-content);
+    color: var(--color-base-100);
+    border-color: var(--panel-bg);
+    background-color: var(--panel-bg);
+  }
+
+  /* Slab shadow modifier */
+  .panel-slab {
+    box-shadow: var(--shadow-slab);
+  }
+
+  .panel-slab-sm {
+    box-shadow: var(--shadow-slab-sm);
+  }
+
+  .panel-slab-lg {
+    box-shadow: var(--shadow-slab-lg);
+  }
+
+  /* ---- Labelbar — panel header strip ---- */
+  .labelbar {
     display: flex;
     align-items: center;
-    gap: calc(var(--size-field, 0.25rem) * 2);
-    flex-wrap: wrap;
-    margin-top: auto;
+    justify-content: space-between;
+    padding: 6px 10px;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: var(--color-base-content);
+    color: var(--color-base-100);
+    border-bottom: 3px solid var(--rule-color, var(--color-base-content));
   }
 
-  .card-actions.justify-end {
-    justify-content: flex-end;
+  /* Dark: labelbar flips to acid bg */
+  :root[data-theme="dark"] .labelbar {
+    background-color: var(--acid);
+    color: var(--concrete-900);
+    border-bottom-color: var(--acid);
   }
 
-  /* Image at top */
-  .card figure {
-    overflow: hidden;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .labelbar {
+      background-color: var(--acid);
+      color: var(--concrete-900);
+      border-bottom-color: var(--acid);
+    }
   }
 
-  .card figure img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  /* Labelbar color overrides for accent labelbars */
+  .labelbar-acid {
+    background-color: var(--acid);
+    color: var(--concrete-900);
+    border-bottom-color: var(--acid);
   }
 
-  /* Side layout */
-  .card-side {
-    flex-direction: row;
+  .labelbar-mag {
+    background-color: var(--magenta);
+    color: var(--concrete-0);
+    border-bottom-color: var(--magenta);
   }
 
-  .card-side figure {
-    max-width: 40%;
-    min-width: 6rem;
+  /* Dark: panel border = acid */
+  :root[data-theme="dark"] .panel {
+    --panel-bg: var(--concrete-800);
+    --panel-border: var(--acid);
   }
 
-  /* Compact */
-  .card-compact .card-body {
-    --card-p: calc(var(--size-field, 0.25rem) * 4);
-    gap: calc(var(--size-field, 0.25rem) * 2);
-  }
-
-  .card-compact .card-title {
-    font-size: 1rem;
-  }
-
-  /* Bordered removes shadow, adds stronger border */
-  .card-bordered {
-    --card-shadow: 0 0 0 0;
-    --card-border: var(--color-base-300);
-  }
-
-  /* Ghost removes all chrome */
-  .card-ghost {
-    --card-bg: transparent;
-    --card-border: transparent;
-    --card-shadow: 0 0 0 0;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .panel {
+      --panel-bg: var(--concrete-800);
+      --panel-border: var(--acid);
+    }
   }
 }

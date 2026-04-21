@@ -1,14 +1,10 @@
 @layer nullui.utilities {
+  /* Glass — frosted panel effect. Mostly used for overlays. */
   .glass {
-    --glass-blur: 12px;
-    --glass-opacity: 0.15;
-    --glass-border-opacity: 0.2;
-    --glass-shadow-opacity: 0.15;
-
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    background-color: color-mix(in oklch, var(--color-base-100), transparent calc(100% - var(--glass-opacity) * 100%));
-    border-color: color-mix(in oklch, var(--color-base-content), transparent calc(100% - var(--glass-border-opacity) * 100%));
-    box-shadow: 0 4px 24px color-mix(in oklch, oklch(0% 0 0), transparent calc(100% - var(--glass-shadow-opacity) * 100%));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background-color: color-mix(in oklch, var(--color-base-100), transparent 85%);
+    border-color: color-mix(in oklch, var(--color-base-content), transparent 80%);
+    box-shadow: 0 4px 24px color-mix(in oklch, oklch(0% 0 0), transparent 85%);
   }
 }

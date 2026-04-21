@@ -1,0 +1,38 @@
+/* Meter — hatched diagonal progress bar */
+@layer nullui.components {
+  .meter {
+    --meter-bg: var(--color-base-100);
+    --meter-border: var(--rule-color, var(--color-base-content));
+    --meter-fill-a: var(--concrete-900, #000);
+    --meter-fill-b: var(--acid);
+
+    position: relative;
+    height: 16px;
+    border: 2px solid var(--meter-border);
+    background-color: var(--meter-bg);
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--meter-fill-a) 0 6px,
+      var(--meter-fill-b) 6px 12px
+    );
+    box-shadow: 0 0 12px 0 color-mix(in oklch, var(--meter-fill-b), transparent 50%);
+  }
+
+  /* Magenta variant */
+  .meter-mag {
+    --meter-fill-b: var(--magenta);
+  }
+
+  /* Dark: meter border → acid, fill uses concrete-700 as dark stripe */
+  :root[data-theme="dark"] .meter-fill,
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .meter-fill {
+      --meter-fill-a: var(--concrete-700, #0e0e0d);
+    }
+  }
+}

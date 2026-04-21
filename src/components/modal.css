@@ -1,25 +1,19 @@
+/* CSS-only modal via native <dialog> element */
 @layer nullui.components {
-  /* CSS-only modal using native <dialog> element */
-  /* Open via: dialogEl.showModal() or <dialog open> */
-  /* Close via: dialogEl.close() or form[method=dialog] */
-
   .modal {
     --modal-bg: var(--color-base-100);
-    --modal-border: var(--color-base-200);
-    --modal-backdrop: oklch(0% 0 0 / 0.4);
+    --modal-border: var(--rule-color, var(--color-base-content));
+    --modal-backdrop: oklch(0% 0 0 / 0.5);
     --modal-max-width: 32rem;
-    --modal-p: calc(var(--size-field, 0.25rem) * 6);
-    --modal-shadow: 0 20px 60px oklch(0% 0 0 / 0.3);
+    --modal-p: 24px;
+    --modal-shadow: var(--shadow-slab-lg);
 
-    /* <dialog> resets */
     padding: 0;
     border: none;
     background: transparent;
     max-width: none;
     max-height: none;
     overflow: visible;
-
-    /* Backdrop overlay — inset 0 covers viewport */
     display: grid;
     place-items: center;
     inset: 0;
@@ -27,66 +21,52 @@
     height: 100%;
     position: fixed;
 
-    /* Hidden by default; shown via [open] attribute */
     &:not([open]) {
       display: none;
     }
 
     &::backdrop {
       background-color: var(--modal-backdrop);
-      animation: modal-backdrop-in 0.2s ease;
     }
   }
 
-  /* Inner dialog box */
   .modal-box {
     display: flex;
     flex-direction: column;
     gap: 1rem;
     background-color: var(--modal-bg);
-    border: var(--border, 1px) solid var(--modal-border);
-    border-radius: var(--radius-box);
+    border: 3px solid var(--modal-border);
     box-shadow: var(--modal-shadow);
     padding: var(--modal-p);
     max-width: var(--modal-max-width);
     width: 100%;
     max-height: calc(100vh - 4rem);
     overflow-y: auto;
-
-    /* Entry animation */
-    animation: modal-in 0.2s ease;
-
-    @starting-style {
-      opacity: 0;
-      transform: translateY(1rem) scale(0.97);
-    }
-  }
-
-  .modal[open] .modal-box {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s ease,
-      overlay 0.2s ease allow-discrete,
-      display 0.2s ease allow-discrete;
+    animation: modal-in 0.15s ease;
   }
 
   .modal-title {
-    font-size: 1.125rem;
+    font-family: var(--font-display, sans-serif);
+    font-size: 19px;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .modal-desc {
+    font-family: var(--font-mono, monospace);
+    font-size: 13px;
+    color: var(--concrete-400, #4a4a42);
   }
 
   .modal-actions {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
+    gap: 12px;
+    margin-top: 8px;
   }
 
-  /* Click-outside close: backdrop click closes when backdrop is the target */
+  /* Hatched backdrop — click to close pattern */
   .modal-backdrop {
     position: absolute;
     inset: 0;
@@ -98,25 +78,33 @@
   .modal-md .modal-box { --modal-max-width: 32rem; }
   .modal-lg .modal-box { --modal-max-width: 48rem; }
   .modal-xl .modal-box { --modal-max-width: 64rem; }
+
   .modal-full .modal-box {
     --modal-max-width: 100%;
     max-height: 100vh;
-    border-radius: 0;
+  }
+
+  /* Danger modal variant */
+  .modal-danger .modal-box {
+    --modal-border: var(--magenta);
+    --modal-shadow: var(--shadow-slab-lg);
+  }
+
+  .modal-danger .modal-box .labelbar {
+    background-color: var(--magenta);
+    color: var(--concrete-0);
+    border-bottom-color: var(--magenta);
+    margin: calc(-1 * var(--modal-p));
+    margin-bottom: 0;
+  }
+
+  /* Dark modal */
+  :root[data-theme="dark"] .modal-desc {
+    color: var(--concrete-200, #a8a89f);
   }
 
   @keyframes modal-in {
-    from {
-      opacity: 0;
-      transform: translateY(1rem) scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  @keyframes modal-backdrop-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 }

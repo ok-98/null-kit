@@ -16,7 +16,6 @@
     border-end-start-radius: 0;
   }
 
-  /* Vertical join */
   .join-vertical {
     flex-direction: column;
   }
@@ -33,7 +32,6 @@
     border-start-end-radius: 0;
   }
 
-  /* Focus ring spans the whole group */
   .join:focus-within {
     isolation: isolate;
   }
