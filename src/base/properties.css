@@ -1,0 +1,152 @@
+/* Typed CSS custom property declarations via @property */
+/* Enables transitions on CSS variables and catches typos early */
+
+@property --color-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(45% 0.24 277.023);
+}
+
+@property --color-primary-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(93% 0.034 272.788);
+}
+
+@property --color-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(65% 0.241 354.308);
+}
+
+@property --color-secondary-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(94% 0.028 342.258);
+}
+
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(77% 0.152 181.912);
+}
+
+@property --color-accent-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(38% 0.063 188.416);
+}
+
+@property --color-neutral {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(14% 0.005 285.823);
+}
+
+@property --color-neutral-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(92% 0.004 286.32);
+}
+
+@property --color-base-100 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(100% 0 0);
+}
+
+@property --color-base-200 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(98% 0 0);
+}
+
+@property --color-base-300 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(95% 0 0);
+}
+
+@property --color-base-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(21% 0.006 285.885);
+}
+
+@property --color-info {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(74% 0.16 232.661);
+}
+
+@property --color-info-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(29% 0.066 243.157);
+}
+
+@property --color-success {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(76% 0.177 163.223);
+}
+
+@property --color-success-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(37% 0.077 168.94);
+}
+
+@property --color-warning {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(82% 0.189 84.429);
+}
+
+@property --color-warning-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(41% 0.112 45.904);
+}
+
+@property --color-error {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(71% 0.194 13.428);
+}
+
+@property --color-error-content {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(27% 0.105 12.094);
+}
+
+@property --radius-box {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1rem;
+}
+
+@property --radius-field {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0.5rem;
+}
+
+@property --radius-selector {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0.5rem;
+}
+
+@property --depth {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --noise {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}

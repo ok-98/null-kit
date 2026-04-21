@@ -1,0 +1,97 @@
+@layer nullui.components {
+  .input {
+    --input-color: var(--color-base-content);
+    --input-bg: var(--color-base-100);
+    --input-border: var(--color-base-300);
+    --input-focus-border: var(--color-primary);
+    --input-size: calc(var(--size-field, 0.25rem) * 12);
+    --input-fontsize: 0.875rem;
+    --input-p: calc(var(--size-field, 0.25rem) * 3);
+
+    display: flex;
+    align-items: center;
+    height: var(--input-size);
+    padding-inline: var(--input-p);
+    font-size: var(--input-fontsize);
+    line-height: 1.5;
+    color: var(--input-color);
+    background-color: var(--input-bg);
+    border: var(--border, 1px) solid var(--input-border);
+    border-radius: var(--radius-field);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+  }
+
+  .input::placeholder {
+    color: color-mix(in oklch, var(--input-color), transparent 50%);
+  }
+
+  .input:focus,
+  .input:focus-within {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--input-focus-border), transparent 75%);
+  }
+
+  .input:disabled,
+  .input[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Color variants — changes the focus ring color */
+  .input-primary { --input-focus-border: var(--color-primary); }
+  .input-secondary { --input-focus-border: var(--color-secondary); }
+  .input-accent { --input-focus-border: var(--color-accent); }
+  .input-info { --input-focus-border: var(--color-info); }
+  .input-success { --input-focus-border: var(--color-success); }
+  .input-warning { --input-focus-border: var(--color-warning); }
+  .input-error {
+    --input-focus-border: var(--color-error);
+    --input-border: color-mix(in oklch, var(--color-error), transparent 40%);
+  }
+
+  /* Ghost variant */
+  .input-ghost {
+    --input-bg: transparent;
+    --input-border: transparent;
+    box-shadow: none;
+  }
+
+  .input-ghost:focus,
+  .input-ghost:focus-within {
+    --input-bg: var(--color-base-100);
+    --input-border: var(--input-focus-border);
+  }
+
+  /* Size variants */
+  .input-xs {
+    --input-size: calc(var(--size-field, 0.25rem) * 6);
+    --input-fontsize: 0.75rem;
+    --input-p: calc(var(--size-field, 0.25rem) * 2);
+  }
+
+  .input-sm {
+    --input-size: calc(var(--size-field, 0.25rem) * 9);
+    --input-fontsize: 0.8125rem;
+    --input-p: calc(var(--size-field, 0.25rem) * 2.5);
+  }
+
+  .input-md {
+    --input-size: calc(var(--size-field, 0.25rem) * 12);
+    --input-fontsize: 0.875rem;
+    --input-p: calc(var(--size-field, 0.25rem) * 3);
+  }
+
+  .input-lg {
+    --input-size: calc(var(--size-field, 0.25rem) * 16);
+    --input-fontsize: 1rem;
+    --input-p: calc(var(--size-field, 0.25rem) * 4);
+  }
+
+  .input-xl {
+    --input-size: calc(var(--size-field, 0.25rem) * 20);
+    --input-fontsize: 1.125rem;
+    --input-p: calc(var(--size-field, 0.25rem) * 5);
+  }
+}

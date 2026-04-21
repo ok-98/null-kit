@@ -1,0 +1,10 @@
+@layer nullui.utilities {
+  /* Expose border-radius tokens as utilities */
+  .rounded-box     { border-radius: var(--radius-box); }
+  .rounded-field   { border-radius: var(--radius-field); }
+  .rounded-selector { border-radius: var(--radius-selector); }
+
+  /* Convenience overrides */
+  .rounded-none    { border-radius: 0; }
+  .rounded-full    { border-radius: 9999px; }
+}
