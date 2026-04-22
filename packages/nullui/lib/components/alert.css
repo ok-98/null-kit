@@ -59,7 +59,7 @@
 
   /* ---- Status variants ---- */
   .alert-success {
-    --alert-icon-bg: var(--acid);
+    --alert-icon-bg: var(--green);
     --alert-icon-fg: var(--concrete-900);
   }
 
@@ -76,19 +76,6 @@
   .alert-info {
     --alert-icon-bg: var(--cyan);
     --alert-icon-fg: var(--concrete-900);
-    background-color: var(--concrete-900);
-    color: var(--concrete-0);
-    --alert-border: var(--concrete-0);
-  }
-
-  .alert-info .alert-close {
-    border-left-color: var(--concrete-0);
-    color: var(--concrete-0);
-  }
-
-  .alert-info .alert-close:hover {
-    background-color: var(--concrete-0);
-    color: var(--concrete-900);
   }
 
   .alert-secondary {
@@ -96,14 +83,24 @@
     --alert-icon-fg: var(--concrete-0);
   }
 
-  /* Dark: desc text is lighter */
+  /* Dark: desc text lighter + border matches icon bg per variant */
   :root[data-theme="dark"] .alert-desc {
     color: var(--concrete-100, #c9c9c1);
   }
+  :root[data-theme="dark"] .alert-success  { --alert-border: var(--green); }
+  :root[data-theme="dark"] .alert-warning  { --alert-border: var(--amber); }
+  :root[data-theme="dark"] .alert-error    { --alert-border: var(--blood); }
+  :root[data-theme="dark"] .alert-info     { --alert-border: var(--cyan); }
+  :root[data-theme="dark"] .alert-secondary { --alert-border: var(--magenta); }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) .alert-desc {
       color: var(--concrete-100, #c9c9c1);
     }
+    :root:not([data-theme]) .alert-success   { --alert-border: var(--green); }
+    :root:not([data-theme]) .alert-warning   { --alert-border: var(--amber); }
+    :root:not([data-theme]) .alert-error     { --alert-border: var(--blood); }
+    :root:not([data-theme]) .alert-info      { --alert-border: var(--cyan); }
+    :root:not([data-theme]) .alert-secondary { --alert-border: var(--magenta); }
   }
 }

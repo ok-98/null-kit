@@ -85,15 +85,15 @@
   }
 
   /* Danger modal variant */
-  .modal-danger .modal-box {
-    --modal-border: var(--magenta);
+  .modal-error .modal-box {
+    --modal-border: var(--color-error);
     --modal-shadow: var(--shadow-slab-lg);
   }
 
-  .modal-danger .modal-box .labelbar {
-    background-color: var(--magenta);
+  .modal-error .modal-box .labelbar {
+    background-color: var(--color-error);
     color: var(--concrete-0);
-    border-bottom-color: var(--magenta);
+    border-bottom-color: var(--color-error);
     margin: calc(-1 * var(--modal-p));
     margin-bottom: 0;
   }

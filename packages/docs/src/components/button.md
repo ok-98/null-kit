@@ -7,7 +7,7 @@ Hard-edged action trigger. Slab shadow on hover. No border radius.
 ```html
 <button class="btn">EXECUTE</button>
 <button class="btn btn-primary">PRIMARY</button>
-<button class="btn btn-danger">DELETE</button>
+<button class="btn btn-error">DELETE</button>
 <button class="btn btn-ghost">GHOST</button>
 <button class="btn btn-inv">INVERSE</button>
 ```
@@ -32,7 +32,7 @@ Hard-edged action trigger. Slab shadow on hover. No border radius.
 |---|---|
 | `.btn` | Base button |
 | `.btn-primary` | Acid background, black text |
-| `.btn-danger` | Magenta background |
+| `.btn-error` | Magenta background |
 | `.btn-ghost` | Transparent, border only |
 | `.btn-inv` | Inverted (black bg, acid border in dark) |
 | `.btn-sm` | Small size |

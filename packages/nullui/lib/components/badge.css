@@ -67,9 +67,9 @@
 
   /* ---- Semantic palette aliases ---- */
   .badge-success {
-    --badge-bg: var(--acid);
+    --badge-bg: var(--green);
     --badge-fg: var(--concrete-900);
-    --badge-border: var(--acid);
+    --badge-border: var(--green);
   }
 
   .badge-secondary {

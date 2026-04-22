@@ -55,7 +55,8 @@ nullui/                         (pnpm monorepo root)
 
 | Var | Hex | Role |
 |---|---|---|
-| `--acid` | `#c6ff00` | Primary CTA, focus ring, live/success |
+| `--acid` | `#c6ff00` | Primary CTA, focus ring |
+| `--green` | `#00ff88` | Success |
 | `--magenta` | `#ff00a8` | Danger, destructive actions |
 | `--cyan` | `#00f0ff` | Info, links, terminal glow |
 | `--amber` | `#ffb800` | Warning, caution |
@@ -177,7 +178,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 3. Define `--{name}-*` vars at the top, default to theme tokens
 4. Border: always `3px solid var(--rule-color, ...)`
 5. Radius: none (enforced globally, but don't add it)
-6. Color variants using single-dash: `.{name}-primary`, `.{name}-danger` etc.
+6. Color variants using single-dash: `.{name}-primary`, `.{name}-error` etc.
 7. Dark theme overrides via `:root[data-theme="dark"] .{name}` + media query block
 8. Run `bun run build` — verify in `dist/nullui.css`
 9. Add to inventory below
@@ -186,16 +187,16 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 
 | Component | File | Classes | Status |
 |---|---|---|---|
-| Button | `src/components/button.css` | `.btn` `-primary` `-danger` `-ghost` `-inv` `-sm` `-lg` | stable |
-| Badge | `src/components/badge.css` | `.badge` `-live` `-warn` `-err` `-off` `-idle` `-sync` | stable |
-| Tag + Cap | `src/components/tag.css` | `.tag` `-inv` `-acid` `-mag` · `.cap` | stable |
-| Input | `src/components/input.css` | `.input` `-err` `-xs/sm/md/lg/xl` | stable |
-| Panel + Labelbar | `src/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-acid` `-mag` | stable |
-| Alert | `src/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` | stable |
-| Avatar | `src/components/avatar.css` | `.avatar` `-ring` `-online` `-offline` `-xs/sm/md/lg/xl` · `.avatar-group` | stable |
-| Modal | `src/components/modal.css` | `.modal` `.modal-box` `.modal-title` `.modal-actions` `.modal-danger` `-sm/md/lg/xl/full` | stable |
-| Meter | `src/components/meter.css` | `.meter` `.meter-fill` `.meter-mag` | stable |
-| Table | `src/components/table.css` | `.tbl` | stable |
+| Button | `lib/components/button.css` | `.btn` `-primary` `-secondary` `-success` `-error` `-warn` `-info` `-ghost` `-inv` `-sm` `-lg` | stable |
+| Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warn` `-warning` `-err` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
+| Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` · `.cap` | stable |
+| Input | `lib/components/input.css` | `.input` `-success` `-err` | stable |
+| Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` | stable |
+| Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` | stable |
+| Avatar | `lib/components/avatar.css` | `.avatar` `-ring` `-online` `-offline` `-xs/sm/md/lg/xl` · `.avatar-group` | stable |
+| Modal | `lib/components/modal.css` | `.modal` `.modal-box` `.modal-title` `.modal-desc` `.modal-actions` `.modal-backdrop` `.modal-error` `-sm/md/lg/xl/full` | stable |
+| Progress | `lib/components/progress.css` | `.progress` `.progress-animate` `-secondary` `-success` `-error` `-warning` `-info` | stable |
+| Table | `lib/components/table.css` | `.tbl` | stable |
 
 ## Utilities
 

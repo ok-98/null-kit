@@ -39,9 +39,9 @@
 
   /* ---- Semantic palette aliases ---- */
   .tag-success {
-    --tag-bg: var(--acid);
+    --tag-bg: var(--green);
     --tag-fg: var(--concrete-900);
-    --tag-border: var(--acid);
+    --tag-border: var(--green);
   }
 
   .tag-secondary {

@@ -62,16 +62,17 @@
   }
 
   .btn-success {
-    --btn-bg: var(--acid);
+    --btn-bg: var(--green);
     --btn-fg: var(--concrete-900);
-    --btn-border: var(--rule-color, var(--concrete-900));
+    --btn-border: var(--green);
     --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-secondary {
     --btn-bg: var(--magenta);
     --btn-fg: var(--concrete-0);
-    --btn-border: var(--magenta);
+    --btn-border: var(--rule-color, var(--concrete-900));
+    --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-error {

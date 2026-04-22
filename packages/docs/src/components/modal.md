@@ -21,12 +21,12 @@ Full-screen overlay dialog. Hard borders. Slab shadow. Enter/exit animation via 
 
 ```html
 <div class="modal">
-  <div class="modal-box modal-danger">
+  <div class="modal-box modal-error">
     <div class="modal-title">CONFIRM DESTRUCTION</div>
     <p>This action is irreversible.</p>
     <div class="modal-actions">
       <button class="btn btn-ghost">CANCEL</button>
-      <button class="btn btn-danger">DESTROY</button>
+      <button class="btn btn-error">DESTROY</button>
     </div>
   </div>
 </div>

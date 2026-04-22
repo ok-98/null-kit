@@ -141,7 +141,7 @@
     .btn:active   { @apply translate-x-0.5 translate-y-0.5 shadow-none; }
     .btn--primary { @apply bg-acid text-concrete-900 border-acid; }
     .btn--primary:hover { @apply bg-acid; }
-    .btn--danger  { @apply bg-magenta text-concrete-0 border-magenta; box-shadow: 8px 8px 0 0 #ff00a8; }
+    .btn--error  { @apply bg-magenta text-concrete-0 border-magenta; box-shadow: 8px 8px 0 0 #ff00a8; }
     .btn--ghost   { @apply bg-transparent shadow-none border-concrete-400 text-concrete-100; }
     .btn--ghost:hover { @apply bg-acid text-concrete-900 border-acid translate-x-0 translate-y-0 shadow-none; }
     .btn--inv     { @apply bg-concrete-0 text-concrete-900 border-concrete-0; box-shadow: 4px 4px 0 0 #c6ff00; }
@@ -314,7 +314,7 @@
   .bg-acid .font-display, .bg-acid .font-mono { color: #000 !important; }
 
   /* Default button clearly readable on dark */
-  .btn:not(.btn--primary):not(.btn--danger):not(.btn--inv):not(.btn--ghost) { color: #f2f2ee !important; }
+  .btn:not(.btn--primary):not(.btn--error):not(.btn--inv):not(.btn--ghost) { color: #f2f2ee !important; }
 
   /* DEFAULT label inside hover-tip panel (panel--inv) */
   .panel--inv .font-mono { color: #2a2a26 !important; }
@@ -327,7 +327,7 @@
   .bg-magenta { color: #000 !important; }
   .bg-magenta .text-concrete-0 { color: #000 !important; }
   .bg-magenta .cap { color: #000 !important; }
-  .btn--danger { color: #000 !important; }
+  .btn--error { color: #000 !important; }
 
   /* Blood (error) surfaces */
   .bg-blood { color: #000 !important; }
@@ -383,7 +383,7 @@
   /* "DEFAULT" button on dark — keep visible label */
   .btn { color: #f2f2ee; }
   .btn.btn--primary, .btn.btn--inv { color: #000 !important; }
-  .btn.btn--danger { color: #000 !important; }
+  .btn.btn--error { color: #000 !important; }
 
   /* Panel default has dark bg set by @layer components, but inline .bg-concrete-0.border-3 wrappers need help */
   .panel:not(.bg-magenta):not(.bg-acid):not(.bg-concrete-900) { background-color: #0e0e0d !important; border-color: #c6ff00 !important; color: #f2f2ee !important; }
@@ -404,7 +404,7 @@
   /* Restore intentional colored chips */
   .bg-acid, .tag--acid, .badge--live, .btn--primary, .labelbar { color: #000 !important; }
   .bg-amber, .badge--warn { color: #000 !important; }
-  .bg-magenta, .tag--mag, .badge--err, .btn--danger { color: #f2f2ee !important; }
+  .bg-magenta, .tag--mag, .badge--err, .btn--error { color: #f2f2ee !important; }
   .tag--inv, .panel--inv, .btn--inv { color: #000 !important; }
   /* Acid text utility must still win */
   .text-acid { color: #c6ff00 !important; }
@@ -853,7 +853,7 @@
         <div class="flex flex-wrap gap-3">
           <button class="btn">DEFAULT</button>
           <button class="btn btn--primary">PRIMARY ▸</button>
-          <button class="btn btn--danger">DANGER · WIPE</button>
+          <button class="btn btn--error">DANGER · WIPE</button>
         </div>
         <div class="flex flex-wrap gap-3">
           <button class="btn btn--inv">INVERTED</button>
@@ -872,7 +872,7 @@
         <div class="flex flex-wrap gap-3">
           <button class="btn">◆ DEPLOY</button>
           <button class="btn btn--primary">EXEC <span class="inline-block w-2.5 h-2.5 bg-concrete-900" style="clip-path:polygon(0 0,100% 50%,0 100%)"></span></button>
-          <button class="btn btn--danger">✕ TERMINATE</button>
+          <button class="btn btn--error">✕ TERMINATE</button>
         </div>
       </div>
       <div class="space-y-4">
@@ -1170,7 +1170,7 @@
           <div class="font-display font-bold uppercase text-xl leading-tight mb-2">Wipe node_47?</div>
           <p class="font-mono text-sm text-concrete-500">This will detonate the local keystore and purge all audit trail. Cannot be reversed. Not even by us.</p>
           <div class="flex gap-3 mt-6">
-            <button class="btn btn--danger">✕ WIPE NOW</button>
+            <button class="btn btn--error">✕ WIPE NOW</button>
             <button class="btn btn--ghost">CANCEL</button>
           </div>
         </div>

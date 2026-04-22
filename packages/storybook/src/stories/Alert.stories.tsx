@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import clsx from 'clsx'
 
 const meta = {
   title: 'Components/Alert',
@@ -24,7 +25,8 @@ const AlertDemo = ({
   noClose?: boolean
 }) => (
   <div
-    className={`alert ${variant}`}
+    role="alert"
+    className={clsx('alert', variant)}
     style={{ width: 480, ...(noClose ? { gridTemplateColumns: '48px 1fr' } : {}) }}
   >
     <div className="alert-icon">{icon}</div>
@@ -32,7 +34,7 @@ const AlertDemo = ({
       <span className="alert-title">{title}</span>
       <span className="alert-desc">{desc}</span>
     </div>
-    {!noClose && <button className="alert-close">✕</button>}
+    {!noClose && <button className="alert-close" aria-label="Close">✕</button>}
   </div>
 )
 

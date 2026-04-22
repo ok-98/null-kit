@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import clsx from 'clsx'
 
 const meta = {
   title: 'Components/Table',
@@ -33,7 +34,7 @@ export const Default: Story = {
           <tr key={row.id}>
             <td><span className="cap">{row.id}</span></td>
             <td>{row.name}</td>
-            <td><span className={`badge badge-${row.status}`}>{row.status.toUpperCase()}</span></td>
+            <td><span className={clsx('badge', `badge-${row.status}`)}>{row.status.toUpperCase()}</span></td>
             <td>{row.uptime}</td>
           </tr>
         ))}

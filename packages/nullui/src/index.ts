@@ -1,4 +1,6 @@
 import plugin from "tailwindcss/plugin"
+import postcss from "postcss"
+import postcssJs from "postcss-js"
 import { readFileSync, readdirSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
@@ -12,7 +14,7 @@ interface SourceFile {
   css: string
 }
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
+const ROOT = path.dirname(fileURLToPath(import.meta.url))
 
 function libPath(...parts: string[]): string {
   return path.join(ROOT, "lib", ...parts)
@@ -38,29 +40,49 @@ function parseExclude(opt: NulluiOptions["exclude"]): string[] {
   return opt.split(",").map((s) => s.trim())
 }
 
-// Tailwind v4 CssInJs types don't accept raw strings, but the runtime does.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const css = (s: string): any => s
+/**
+ * Convert raw CSS string → CSS-in-JS object for Tailwind v4 plugin API.
+ * addBase/addComponents/addUtilities in v4 require CssInJs objects, not strings.
+ * postcss-js.objectify handles @layer, @property, @keyframes, @media, etc.
+ *
+ * @import at-rules are stripped — they must appear before any layers in CSS,
+ * so they can't be injected via addBase. Fonts should be loaded separately.
+ */
+function toJs(cssString: string) {
+  const root = postcss.parse(cssString)
+  // Remove bare @import rules (no block body) — postcss-js mangles their URLs
+  // and they're invalid inside @layer blocks anyway.
+  root.each((node) => {
+    if (node.type === "atrule" && node.name === "import") {
+      node.remove()
+    }
+  })
+  return postcssJs.objectify(root)
+}
 
 export default plugin.withOptions<NulluiOptions>(
   function nulluiPlugin(options = {}) {
     const exclude = parseExclude(options.exclude)
 
-    return function ({ addBase, addComponents, addUtilities }) {
-      addBase(css(readCss("base/fonts.css")))
-      addBase(css(readCss("base/animations.css")))
-      addBase(css(readCss("base/properties.css")))
-      addBase(css(readCss("base/reset.css")))
-      addBase(css(readCss("base/rootcolor.css")))
-      addBase(css(readCss("themes/light.css")))
-      addBase(css(readCss("themes/dark.css")))
+    // addBase is the only add* that correctly handles @layer wrappers in CSS-in-JS.
+    // addComponents/addUtilities strip or ignore @layer declarations inside their input.
+    // Since every CSS file in lib/ already carries its own @layer nullui.* wrapper,
+    // routing everything through addBase preserves the layer structure correctly.
+    return function ({ addBase }) {
+      addBase(toJs(readCss("base/fonts.css")))
+      addBase(toJs(readCss("base/animations.css")))
+      addBase(toJs(readCss("base/properties.css")))
+      addBase(toJs(readCss("base/reset.css")))
+      addBase(toJs(readCss("base/rootcolor.css")))
+      addBase(toJs(readCss("themes/light.css")))
+      addBase(toJs(readCss("themes/dark.css")))
 
       for (const { name, css: src } of readGroup("components")) {
-        if (!exclude.includes(name)) addComponents(css(src))
+        if (!exclude.includes(name)) addBase(toJs(src))
       }
 
       for (const { name, css: src } of readGroup("utilities")) {
-        if (!exclude.includes(name)) addUtilities(css(src))
+        if (!exclude.includes(name)) addBase(toJs(src))
       }
     }
   },

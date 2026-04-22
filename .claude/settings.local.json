@@ -10,7 +10,11 @@
       "Bash(pnpm install *)",
       "Bash(pnpm --filter nullui run build)",
       "Bash(pnpm --filter @nullui/storybook run build-storybook)",
-      "Bash(grep -v \"^\\\\s*//\")"
+      "Bash(grep -v \"^\\\\s*//\")",
+      "WebSearch",
+      "WebFetch(domain:nicolasbouliane.com)",
+      "WebFetch(domain:frontendmasters.com)",
+      "WebFetch(domain:snook.ca)"
     ]
   }
 }

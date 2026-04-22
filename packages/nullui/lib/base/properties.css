@@ -3,6 +3,7 @@
    ----------------------------------------------------------------------- */
 :root {
   --acid:    #c6ff00;
+  --green:   #00ff88;
   --magenta: #ff00a8;
   --cyan:    #00f0ff;
   --amber:   #ffb800;
@@ -40,7 +41,7 @@
 @property --color-base-content { syntax: "<color>"; inherits: true; initial-value: #000000; }
 @property --color-info         { syntax: "<color>"; inherits: true; initial-value: #00f0ff; }
 @property --color-info-content { syntax: "<color>"; inherits: true; initial-value: #000000; }
-@property --color-success         { syntax: "<color>"; inherits: true; initial-value: #c6ff00; }
+@property --color-success         { syntax: "<color>"; inherits: true; initial-value: #00ff88; }
 @property --color-success-content { syntax: "<color>"; inherits: true; initial-value: #000000; }
 @property --color-warning         { syntax: "<color>"; inherits: true; initial-value: #ffb800; }
 @property --color-warning-content { syntax: "<color>"; inherits: true; initial-value: #000000; }

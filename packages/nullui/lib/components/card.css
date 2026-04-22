@@ -31,6 +31,9 @@
 
   /* ---- Labelbar — panel header strip ---- */
   .labelbar {
+    --labelbar-bg: var(--color-base-content);
+    --labelbar-fg: var(--color-base-100);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -40,68 +43,47 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    background-color: var(--color-base-content);
-    color: var(--color-base-100);
-    border-bottom: 3px solid var(--rule-color, var(--color-base-content));
+    background-color: var(--labelbar-bg);
+    color: var(--labelbar-fg);
+    border-bottom: 3px solid var(--labelbar-bg);
   }
 
-  /* Dark: labelbar flips to acid bg */
+  .labelbar-acid      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
+  .labelbar-mag,
+  .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
+  .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
+  .labelbar-warn      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
+  .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
+  .labelbar-success   { --labelbar-bg: var(--green);   --labelbar-fg: var(--concrete-900); }
+
+  /* Dark: base labelbar flips to acid — must come before colored variant overrides */
   :root[data-theme="dark"] .labelbar {
-    background-color: var(--acid);
-    color: var(--concrete-900);
-    border-bottom-color: var(--acid);
+    --labelbar-bg: var(--acid);
+    --labelbar-fg: var(--concrete-900);
   }
+
+  /* Colored variants reassert after dark base rule — same specificity, later source wins */
+  :root[data-theme="dark"] .labelbar-acid      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
+  :root[data-theme="dark"] .labelbar-mag,
+  :root[data-theme="dark"] .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
+  :root[data-theme="dark"] .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
+  :root[data-theme="dark"] .labelbar-warn      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
+  :root[data-theme="dark"] .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
+  :root[data-theme="dark"] .labelbar-success   { --labelbar-bg: var(--green);   --labelbar-fg: var(--concrete-900); }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) .labelbar {
-      background-color: var(--acid);
-      color: var(--concrete-900);
-      border-bottom-color: var(--acid);
+      --labelbar-bg: var(--acid);
+      --labelbar-fg: var(--concrete-900);
     }
-  }
 
-  /* Labelbar color overrides for accent labelbars */
-  .labelbar-acid {
-    background-color: var(--acid);
-    color: var(--concrete-900);
-    border-bottom-color: var(--acid);
-  }
-
-  .labelbar-mag {
-    background-color: var(--magenta);
-    color: var(--concrete-0);
-    border-bottom-color: var(--magenta);
-  }
-
-  /* Semantic aliases */
-  .labelbar-secondary {
-    background-color: var(--magenta);
-    color: var(--concrete-0);
-    border-bottom-color: var(--magenta);
-  }
-
-  .labelbar-error {
-    background-color: var(--blood);
-    color: var(--concrete-0);
-    border-bottom-color: var(--blood);
-  }
-
-  .labelbar-warn {
-    background-color: var(--amber);
-    color: var(--concrete-900);
-    border-bottom-color: var(--amber);
-  }
-
-  .labelbar-info {
-    background-color: var(--cyan);
-    color: var(--concrete-900);
-    border-bottom-color: var(--cyan);
-  }
-
-  .labelbar-success {
-    background-color: var(--acid);
-    color: var(--concrete-900);
-    border-bottom-color: var(--acid);
+    :root:not([data-theme]) .labelbar-acid      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
+    :root:not([data-theme]) .labelbar-mag,
+    :root:not([data-theme]) .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
+    :root:not([data-theme]) .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
+    :root:not([data-theme]) .labelbar-warn      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
+    :root:not([data-theme]) .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
+    :root:not([data-theme]) .labelbar-success   { --labelbar-bg: var(--green);   --labelbar-fg: var(--concrete-900); }
   }
 
   /* Dark: panel border = acid */
@@ -110,10 +92,18 @@
     --panel-border: var(--acid);
   }
 
+  :root[data-theme="dark"] .panel-inv {
+    --panel-bg: var(--concrete-0);
+  }
+
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) .panel {
       --panel-bg: var(--concrete-800);
       --panel-border: var(--acid);
+    }
+
+    :root:not([data-theme]) .panel-inv {
+      --panel-bg: var(--concrete-0);
     }
   }
 }

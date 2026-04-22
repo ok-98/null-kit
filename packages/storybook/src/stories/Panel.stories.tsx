@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import clsx from 'clsx'
 
 const meta = {
   title: 'Components/Panel',
@@ -58,7 +59,7 @@ export const SlabLg: Story = {
 
 const PanelWithLabelbar = ({ labelClass, label }: { labelClass: string; label: string }) => (
   <div className="panel" style={{ width: 320 }}>
-    <div className={`labelbar ${labelClass}`}>{label}</div>
+    <div className={clsx('labelbar', labelClass)}>{label}</div>
     <div style={{ padding: 16, fontFamily: 'var(--font-mono)', fontSize: 13 }}>
       Panel content below labelbar.
     </div>
