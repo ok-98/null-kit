@@ -17,12 +17,12 @@
     "index.js",
     "theme.js",
     "dist/",
-    "src/"
+    "lib/"
   ],
   "scripts": {
-    "dev": "bun dev.ts",
-    "build": "bun build.ts",
-    "build:watch": "bun --watch build.ts",
+    "dev": "bun source/build.ts --serve",
+    "build": "bun source/build.ts",
+    "build:watch": "bun source/build.ts --watch",
     "typecheck": "tsc --noEmit"
   },
   "keywords": ["tailwindcss", "design-system", "css", "tailwind-plugin"],

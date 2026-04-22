@@ -3,7 +3,7 @@
     --btn-bg: var(--color-base-100);
     --btn-fg: var(--color-base-content);
     --btn-border: var(--rule-color, var(--color-base-content));
-    --btn-shadow: var(--shadow-slab-sm);
+    --btn-shadow-color: var(--rule-color, var(--concrete-900));
     --btn-px: 18px;
     --btn-py: 10px;
     --btn-fontsize: 13px;
@@ -26,19 +26,18 @@
     border: 3px solid var(--btn-border);
     background-color: var(--btn-bg);
     color: var(--btn-fg);
-    box-shadow: var(--btn-shadow);
+    box-shadow: 4px 4px 0 0 var(--btn-shadow-color);
     transition: transform 100ms, box-shadow 100ms, background-color 100ms, color 100ms;
     -webkit-tap-highlight-color: transparent;
   }
 
   .btn:hover {
     transform: translate(-2px, -2px);
-    --btn-shadow: var(--shadow-slab);
+    box-shadow: 8px 8px 0 0 var(--btn-shadow-color);
   }
 
   .btn:active {
     transform: translate(2px, 2px);
-    --btn-shadow: none;
     box-shadow: none;
   }
 
@@ -58,25 +57,21 @@
   .btn-primary {
     --btn-bg: var(--acid);
     --btn-fg: var(--concrete-900);
-    --btn-border: var(--acid);
+    --btn-border: var(--rule-color, var(--concrete-900));
+    --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-danger {
     --btn-bg: var(--magenta);
     --btn-fg: var(--concrete-0);
     --btn-border: var(--magenta);
-    --btn-shadow: 8px 8px 0 0 var(--magenta);
-  }
-
-  .btn-danger:hover {
-    --btn-shadow: 8px 8px 0 0 var(--magenta);
   }
 
   .btn-ghost {
     --btn-bg: transparent;
     --btn-fg: var(--color-base-content);
     --btn-border: var(--concrete-400, #4a4a42);
-    --btn-shadow: none;
+    --btn-shadow-color: transparent;
     box-shadow: none;
   }
 
@@ -91,6 +86,7 @@
     --btn-bg: var(--color-base-content);
     --btn-fg: var(--color-base-100);
     --btn-border: var(--color-base-content);
+    --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-inv:hover {

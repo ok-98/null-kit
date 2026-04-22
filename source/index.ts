@@ -12,18 +12,18 @@ interface SourceFile {
   css: string
 }
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 
-function srcPath(...parts: string[]): string {
-  return path.join(__dirname, "src", ...parts)
+function libPath(...parts: string[]): string {
+  return path.join(ROOT, "lib", ...parts)
 }
 
 function readCss(relPath: string): string {
-  return readFileSync(srcPath(relPath), "utf8")
+  return readFileSync(libPath(relPath), "utf8")
 }
 
 function readGroup(dir: string): SourceFile[] {
-  const files = readdirSync(srcPath(dir))
+  const files = readdirSync(libPath(dir))
     .filter((f) => f.endsWith(".css"))
     .sort()
   return files.map((f) => ({
@@ -32,16 +32,15 @@ function readGroup(dir: string): SourceFile[] {
   }))
 }
 
-// Tailwind v4's CssInJs types don't accept raw strings, but the runtime does.
-// Cast is safe — Tailwind processes string CSS at runtime via PostCSS.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const css = (s: string): any => s
-
 function parseExclude(opt: NulluiOptions["exclude"]): string[] {
   if (!opt) return []
   if (Array.isArray(opt)) return opt
   return opt.split(",").map((s) => s.trim())
 }
+
+// Tailwind v4 CssInJs types don't accept raw strings, but the runtime does.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const css = (s: string): any => s
 
 export default plugin.withOptions<NulluiOptions>(
   function nulluiPlugin(options = {}) {

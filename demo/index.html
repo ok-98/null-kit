@@ -88,18 +88,18 @@
 <!-- ================================================================
      HEADER
      ================================================================ -->
-<header style="position:sticky;top:0;z-index:50;border-bottom:5px solid var(--rule-color,#000);background:var(--color-base-content);color:var(--color-base-100);">
+<header style="position:sticky;top:0;z-index:50;border-bottom:5px solid var(--concrete-900);background:var(--acid);color:var(--concrete-900);">
   <div class="wrap" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:12px;padding-bottom:12px;">
     <div class="flex items-center gap-4">
-      <span style="width:10px;height:10px;background:var(--acid);display:inline-block;box-shadow:0 0 10px var(--acid);" class="animate-blink"></span>
+      <span style="width:10px;height:10px;background:var(--concrete-900);display:inline-block;box-shadow:0 0 10px var(--concrete-900);" class="animate-blink"></span>
       <span style="font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;">NULL//CORE ▸ nullui playground</span>
     </div>
-    <div style="font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--acid);text-align:center;">
+    <div style="font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;text-align:center;">
       [ BRUTALIST CYBERPUNK DESIGN SYSTEM ]
     </div>
     <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;">
       <span style="font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:0.08em;opacity:0.6;" id="clock">--:--:--</span>
-      <button class="btn btn-inv btn-sm" id="theme-toggle" onclick="
+      <button class="btn btn-sm" style="background:var(--concrete-900);color:var(--acid);border-color:var(--concrete-900);" id="theme-toggle" onclick="
         const h = document.documentElement;
         const next = h.dataset.theme === 'dark' ? 'light' : 'dark';
         h.dataset.theme = next;
@@ -642,13 +642,13 @@
       <div class="p-3" style="font-family:var(--font-mono,monospace);font-size:11px;opacity:0.6;">.hatched</div>
     </div>
 
-    <!-- Scanlines -->
+    <!-- CRT -->
     <div class="panel panel-slab">
-      <div class="labelbar"><span>SCANLINES</span></div>
-      <div class="scanlines" style="height:120px;background:var(--acid);display:grid;place-items:center;">
-        <span style="font-family:var(--font-display,sans-serif);font-size:28px;font-weight:700;text-transform:uppercase;">CRT MODE</span>
+      <div class="labelbar"><span>CRT</span></div>
+      <div class="crt" style="height:120px;background:var(--concrete-900);display:grid;place-items:center;overflow:hidden;">
+        <span style="font-family:var(--font-display,sans-serif);font-size:28px;font-weight:700;text-transform:uppercase;color:var(--acid);position:relative;z-index:3;">CRT MODE</span>
       </div>
-      <div class="p-3" style="font-family:var(--font-mono,monospace);font-size:11px;opacity:0.6;">.scanlines (::after)</div>
+      <div class="p-3" style="font-family:var(--font-mono,monospace);font-size:11px;opacity:0.6;">.crt — flicker + sweep + scanlines</div>
     </div>
 
     <!-- Glitch -->
