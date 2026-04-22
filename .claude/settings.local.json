@@ -6,7 +6,11 @@
       "WebFetch(domain:api.github.com)",
       "WebFetch(domain:postcss.org)",
       "Bash(bun add *)",
-      "Bash(bun run *)"
+      "Bash(bun run *)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm --filter nullui run build)",
+      "Bash(pnpm --filter @nullui/storybook run build-storybook)",
+      "Bash(grep -v \"^\\\\s*//\")"
     ]
   }
 }

@@ -1,0 +1,43 @@
+{
+  "name": "nullui",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CSS-only design system — Tailwind v4 plugin",
+  "license": "MIT",
+  "main": "./index.js",
+  "module": "./index.js",
+  "browser": "./dist/nullui.css",
+  "exports": {
+    ".": "./index.js",
+    "./theme": "./theme.js",
+    "./css": "./dist/nullui.css",
+    "./themes": "./dist/themes.css"
+  },
+  "files": [
+    "index.js",
+    "theme.js",
+    "dist/",
+    "lib/"
+  ],
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "build:watch": "tsx src/build.ts --watch",
+    "dev": "tsx src/build.ts --serve",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["tailwindcss", "design-system", "css", "tailwind-plugin"],
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/postcss-import": "^14.0.3",
+    "autoprefixer": "^10.5.0",
+    "cssnano": "^7.1.7",
+    "esbuild": "^0.25.3",
+    "postcss": "^8.5.10",
+    "postcss-import": "^16.1.1",
+    "tailwindcss": "^4.2.4",
+    "tsx": "^4.19.4"
+  }
+}

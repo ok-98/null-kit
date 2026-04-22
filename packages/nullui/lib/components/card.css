@@ -1,0 +1,119 @@
+/* Panel + Labelbar — core container components */
+@layer nullui.components {
+  .panel {
+    --panel-bg: var(--color-base-100);
+    --panel-border: var(--rule-color, var(--color-base-content));
+
+    background-color: var(--panel-bg);
+    border: 3px solid var(--panel-border);
+    color: var(--color-base-content);
+  }
+
+  .panel-inv {
+    --panel-bg: var(--color-base-content);
+    color: var(--color-base-100);
+    border-color: var(--panel-bg);
+    background-color: var(--panel-bg);
+  }
+
+  /* Slab shadow modifier */
+  .panel-slab {
+    box-shadow: var(--shadow-slab);
+  }
+
+  .panel-slab-sm {
+    box-shadow: var(--shadow-slab-sm);
+  }
+
+  .panel-slab-lg {
+    box-shadow: var(--shadow-slab-lg);
+  }
+
+  /* ---- Labelbar — panel header strip ---- */
+  .labelbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: var(--color-base-content);
+    color: var(--color-base-100);
+    border-bottom: 3px solid var(--rule-color, var(--color-base-content));
+  }
+
+  /* Dark: labelbar flips to acid bg */
+  :root[data-theme="dark"] .labelbar {
+    background-color: var(--acid);
+    color: var(--concrete-900);
+    border-bottom-color: var(--acid);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .labelbar {
+      background-color: var(--acid);
+      color: var(--concrete-900);
+      border-bottom-color: var(--acid);
+    }
+  }
+
+  /* Labelbar color overrides for accent labelbars */
+  .labelbar-acid {
+    background-color: var(--acid);
+    color: var(--concrete-900);
+    border-bottom-color: var(--acid);
+  }
+
+  .labelbar-mag {
+    background-color: var(--magenta);
+    color: var(--concrete-0);
+    border-bottom-color: var(--magenta);
+  }
+
+  /* Semantic aliases */
+  .labelbar-secondary {
+    background-color: var(--magenta);
+    color: var(--concrete-0);
+    border-bottom-color: var(--magenta);
+  }
+
+  .labelbar-error {
+    background-color: var(--blood);
+    color: var(--concrete-0);
+    border-bottom-color: var(--blood);
+  }
+
+  .labelbar-warn {
+    background-color: var(--amber);
+    color: var(--concrete-900);
+    border-bottom-color: var(--amber);
+  }
+
+  .labelbar-info {
+    background-color: var(--cyan);
+    color: var(--concrete-900);
+    border-bottom-color: var(--cyan);
+  }
+
+  .labelbar-success {
+    background-color: var(--acid);
+    color: var(--concrete-900);
+    border-bottom-color: var(--acid);
+  }
+
+  /* Dark: panel border = acid */
+  :root[data-theme="dark"] .panel {
+    --panel-bg: var(--concrete-800);
+    --panel-border: var(--acid);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .panel {
+      --panel-bg: var(--concrete-800);
+      --panel-border: var(--acid);
+    }
+  }
+}

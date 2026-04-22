@@ -1,0 +1,37 @@
+/**
+ * @nullui/tokens — CSS custom properties
+ * Fixed design tokens, theme-invariant.
+ * For semantic (theme-switched) tokens, use nullui/css directly.
+ */
+:root {
+  /* Accent colors — never change with theme */
+  --token-acid:    #c6ff00;
+  --token-magenta: #ff00a8;
+  --token-cyan:    #00f0ff;
+  --token-amber:   #ffb800;
+  --token-blood:   #ff2a00;
+
+  /* Concrete neutral ramp */
+  --token-concrete-0:   #f2f2ee;
+  --token-concrete-50:  #e4e4de;
+  --token-concrete-100: #c9c9c1;
+  --token-concrete-200: #a8a89f;
+  --token-concrete-300: #76766c;
+  --token-concrete-400: #4a4a42;
+  --token-concrete-500: #2a2a26;
+  --token-concrete-600: #1a1a18;
+  --token-concrete-700: #0e0e0d;
+  --token-concrete-800: #060605;
+  --token-concrete-900: #000000;
+
+  /* Shadows */
+  --token-shadow-slab-sm:  4px 4px 0 0 #000000;
+  --token-shadow-slab:     8px 8px 0 0 #000000;
+  --token-shadow-slab-lg:  14px 14px 0 0 #000000;
+  --token-shadow-slab-acid: 8px 8px 0 0 #c6ff00;
+  --token-shadow-slab-mag:  8px 8px 0 0 #ff00a8;
+
+  /* Border widths */
+  --token-border-width:       3px;
+  --token-border-width-badge: 2px;
+}
