@@ -15,7 +15,9 @@
       "WebFetch(domain:nicolasbouliane.com)",
       "WebFetch(domain:frontendmasters.com)",
       "WebFetch(domain:snook.ca)",
-      "Bash(pnpm build *)"
+      "Bash(pnpm build *)",
+      "Bash(grep -E \"\\\\.json$|\\\\.yaml$|\\\\.yml$|\\\\.rc$\")",
+      "Bash(pnpm add *)"
     ]
   }
 }

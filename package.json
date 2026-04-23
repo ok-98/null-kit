@@ -8,13 +8,20 @@
     "docs:dev": "pnpm --filter @nullui/docs run dev",
     "docs:build": "pnpm --filter @nullui/docs run build",
     "typecheck": "pnpm -r run typecheck",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "2.31.0",
     "prettier": "^3.5.3",
     "typescript": "^5.8.3"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "@swc/core"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@swc/core"
+    ]
   }
 }

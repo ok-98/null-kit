@@ -2,8 +2,18 @@
   "name": "nullui",
   "version": "0.1.0",
   "type": "module",
-  "description": "CSS-only design system — Tailwind v4 plugin",
+  "description": "CSS-only design system — Tailwind v4 plugin. Brutalist / cyberpunk aesthetic.",
   "license": "MIT",
+  "author": "Kacper Olszanski",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ok-98/nullui.git",
+    "directory": "packages/nullui"
+  },
+  "bugs": {
+    "url": "https://github.com/ok-98/nullui/issues"
+  },
+  "homepage": "https://github.com/ok-98/nullui#readme",
   "main": "./index.js",
   "module": "./index.js",
   "browser": "./dist/nullui.css",
@@ -17,19 +27,24 @@
     "index.js",
     "theme.js",
     "dist/",
-    "lib/"
+    "lib/",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsx src/build.ts",
     "build:watch": "tsx src/build.ts --watch",
     "dev": "tsx src/build.ts --serve",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
   },
   "keywords": [
     "tailwindcss",
+    "tailwind-plugin",
     "design-system",
     "css",
-    "tailwind-plugin"
+    "brutalist",
+    "cyberpunk",
+    "ui"
   ],
   "dependencies": {
     "postcss": "^8.5.10",
@@ -47,5 +62,12 @@
     "postcss-import": "^16.1.1",
     "tailwindcss": "^4.2.4",
     "tsx": "^4.19.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
