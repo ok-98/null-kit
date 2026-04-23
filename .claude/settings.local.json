@@ -26,7 +26,9 @@
       "PowerShell(robocopy \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" /E /NFL /NDL /NJH /NJS /NC /NS /NP; Write-Host \"Robocopy exit: $LASTEXITCODE\")",
       "PowerShell(Remove-Item -Path \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" -Recurse -Force -ErrorAction Continue; Write-Host \"done: $?\")",
       "Bash(git -C /c/dev/design-systems/null-kit status --short)",
-      "Bash(pnpm --filter null-kit run build)"
+      "Bash(pnpm --filter null-kit run build)",
+      "Bash(pnpm lint *)",
+      "Bash(pnpm lint:fix)"
     ]
   }
 }

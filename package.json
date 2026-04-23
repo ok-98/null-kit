@@ -9,15 +9,25 @@
     "docs:build": "pnpm --filter @null-kit/docs run build",
     "typecheck": "pnpm -r run typecheck",
     "format": "prettier --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "2.31.0",
+    "@eslint/js": "10.0.1",
     "@types/node": "^22.19.17",
+    "eslint": "10.2.1",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-simple-import-sort": "13.0.0",
+    "eslint-plugin-storybook": "10.3.5",
     "prettier": "^3.5.3",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "typescript-eslint": "8.59.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

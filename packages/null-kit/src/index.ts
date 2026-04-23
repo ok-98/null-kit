@@ -1,9 +1,10 @@
-import plugin from "tailwindcss/plugin"
+import { readdirSync,readFileSync } from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
 import postcss from "postcss"
 import postcssJs from "postcss-js"
-import { readFileSync, readdirSync } from "node:fs"
-import { fileURLToPath } from "node:url"
-import path from "node:path"
+import plugin from "tailwindcss/plugin"
 
 export interface NullKitOptions {
   exclude?: string | string[]
