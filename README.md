@@ -1,15 +1,113 @@
-# nullui
+# nullui · NULL//CORE
 
-To install dependencies:
+CSS-only Tailwind v4 plugin. Brutalist / cyberpunk aesthetic.  
+No JS components. No border radius. No rounded corners. Maximum signal.
 
-```bash
-bun install
-```
-
-To run:
+## Install
 
 ```bash
-bun run index.ts
+pnpm install
 ```
 
-This project was created using `bun init` in bun v1.3.1. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Commands
+
+```bash
+# From monorepo root:
+pnpm build                              # build all packages
+pnpm --filter nullui run build          # CSS library only → packages/nullui/dist/
+pnpm --filter nullui run build:watch    # watch mode
+pnpm --filter nullui run dev            # build + dev server (http://localhost:3000/demo/)
+pnpm --filter nullui run typecheck      # TypeScript check
+pnpm storybook                          # Storybook dev at :6006
+pnpm docs:dev                           # VitePress docs dev at :5173
+```
+
+## Plugin API
+
+```css
+@import "tailwindcss";
+@plugin "nullui";
+
+/* Exclude specific components: */
+@plugin "nullui" { exclude: "modal, avatar"; }
+```
+
+Custom theme:
+
+```css
+@plugin "nullui/theme" {
+  name: "mybrand";
+  default: true;
+  color-scheme: "light";
+  --color-primary: #c6ff00;
+}
+```
+
+Theme switching: `<html data-theme="dark">` — no JS needed.
+
+## Components
+
+| Component | File | Classes | Status |
+|---|---|---|---|
+| Button | `lib/components/button.css` | `.btn` `-primary` `-secondary` `-success` `-error` `-warn` `-info` `-ghost` `-inv` `-link` `-sm` `-lg` `-wide` `-block` `-square` | stable |
+| Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warn` `-warning` `-err` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
+| Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` · `.cap` | stable |
+| Input | `lib/components/input.css` | `.input` `-success` `-err` | stable |
+| Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` | stable |
+| Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` | stable |
+| Avatar | `lib/components/avatar.css` | `.avatar` `-ring` `-online` `-offline` `-xs/sm/md/lg/xl` · `.avatar-group` | stable |
+| Modal | `lib/components/modal.css` | `.modal` `.modal-box` `.modal-title` `.modal-desc` `.modal-actions` `.modal-backdrop` `.modal-error` `-sm/md/lg/xl/full` | stable |
+| Progress | `lib/components/progress.css` | `.progress` `.progress-animate` `-secondary` `-success` `-error` `-warning` `-info` | stable |
+| Table | `lib/components/table.css` | `.tbl` | stable |
+| Checkbox | `lib/components/checkbox.css` | `.checkbox` `-error` `-success` | stable |
+| Radio | `lib/components/radio.css` | `.radio` `-error` `-success` | stable |
+| Toggle | `lib/components/toggle.css` | `.toggle` `-error` `-success` | stable |
+| Tabs | `lib/components/tabs.css` | `.tabs` `.tabs-boxed` `.tab` `.tab-active` | stable |
+| Breadcrumb | `lib/components/breadcrumb.css` | `.breadcrumb` | stable |
+| Dropdown | `lib/components/dropdown.css` | `.dropdown-content` `.dropdown-end` `.dropdown-top` `.dropdown-item-active` `.dropdown-divider` | stable |
+| Loading | `lib/components/loading.css` | `.loading` `-spin` `-ring` `-pulse` `-dots` `-bars` `-scan` · `-xs` `-sm` `-lg` `-xl` | stable |
+
+## Utilities
+
+| Utility | File | Classes |
+|---|---|---|
+| Glitch | `lib/utilities/glitch.css` | `.glitch` (needs `data-text`) · `.stroke-text` · `.animate-blink/marquee/glitch1/glitch2/crt` |
+| Scanlines | `lib/utilities/scanlines.css` | `.scanlines` (::after overlay) · `.noise` (::before texture) |
+| Hatched | `lib/utilities/hatched.css` | `.hatched` (45° diagonal lines, light: black, dark: acid) |
+| Join | `lib/utilities/join.css` | `.join` `.join-vertical` |
+| Glass | `lib/utilities/glass.css` | `.glass` |
+
+## Design Tokens
+
+### Accent colors — theme-invariant
+
+| Var | Hex | Role |
+|---|---|---|
+| `--acid` | `#c6ff00` | Primary CTA, focus ring |
+| `--green` | `#00ff88` | Success |
+| `--magenta` | `#ff00a8` | Danger, destructive actions |
+| `--cyan` | `#00f0ff` | Info, links, terminal glow |
+| `--amber` | `#ffb800` | Warning, caution |
+| `--blood` | `#ff2a00` | Critical error |
+
+### Shadows — slab only (no blur)
+
+```css
+box-shadow: var(--shadow-slab-sm);   /* 4px offset */
+box-shadow: var(--shadow-slab);      /* 8px offset */
+box-shadow: var(--shadow-slab-lg);   /* 14px offset */
+box-shadow: var(--shadow-slab-acid); /* 8px, always acid */
+box-shadow: var(--shadow-slab-mag);  /* 8px, always magenta */
+```
+
+## Browser Requirements
+
+| Feature | Chrome | Firefox | Safari |
+|---|---|---|---|
+| `color-mix()` | 111 | 113 | 16.2 |
+| `@property` | 85 | 128 | 16.4 |
+| `@starting-style` (modal) | 117 | 129 | 17.5 |
+| `backdrop-filter` (glass) | 76 | 103 | 9 |
+| `clip-path` (glitch) | 55 | 54 | 9.1 |
+| Popover API (dropdown) | 114 | 125 | 17 |
+| CSS Anchor Positioning (dropdown) | 125 | 130 | 18.4 |
