@@ -1,0 +1,44 @@
+@layer nullui.components {
+  .radio {
+    --radio-size: 1.25rem;
+    --radio-border: var(--rule-color, var(--color-base-content));
+    --radio-fill: var(--acid);
+
+    appearance: none;
+    display: inline-block;
+    width: var(--radio-size);
+    height: var(--radio-size);
+    border: 3px solid var(--radio-border);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    vertical-align: middle;
+    transition: border-color 100ms;
+  }
+
+  .radio:checked::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--radio-fill);
+  }
+
+  .radio:focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: 2px;
+  }
+
+  .radio:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .radio-error {
+    --radio-fill: var(--blood);
+  }
+
+  .radio-success {
+    --radio-fill: var(--green);
+  }
+}

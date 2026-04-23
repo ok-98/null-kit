@@ -77,6 +77,33 @@ export const AllVariants: Story = {
       <button className="btn btn-info">INFO</button>
       <button className="btn btn-ghost">GHOST</button>
       <button className="btn btn-inv">INV</button>
+      <button className="btn btn-link">LINK</button>
+    </div>
+  ),
+}
+
+export const Link: Story = {
+  render: () => <button className="btn btn-link">OPEN DOCS</button>,
+}
+
+export const Wide: Story = {
+  render: () => <button className="btn btn-primary btn-wide">WIDE</button>,
+}
+
+export const Block: Story = {
+  render: () => (
+    <div style={{ width: 320 }}>
+      <button className="btn btn-primary btn-block">FULL WIDTH</button>
+    </div>
+  ),
+}
+
+export const Square: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+      <button className="btn btn-square btn-sm">×</button>
+      <button className="btn btn-square">×</button>
+      <button className="btn btn-square btn-lg">×</button>
     </div>
   ),
 }

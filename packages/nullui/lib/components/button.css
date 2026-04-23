@@ -123,6 +123,23 @@
     --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
+  .btn-link {
+    --btn-bg: transparent;
+    --btn-border: transparent;
+    --btn-shadow-color: transparent;
+    --btn-fg: var(--rule-color, var(--color-base-content));
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .btn-link:hover {
+    --btn-fg: var(--acid);
+    transform: none;
+    box-shadow: none;
+    text-decoration: underline;
+  }
+
   /* ---- Size variants ---- */
   .btn-sm {
     --btn-px: 12px;
@@ -134,5 +151,19 @@
     --btn-px: 28px;
     --btn-py: 16px;
     --btn-fontsize: 15px;
+  }
+
+  .btn-wide {
+    --btn-px: 48px;
+  }
+
+  .btn-block {
+    display: flex;
+    width: 100%;
+  }
+
+  .btn-square {
+    --btn-px: var(--btn-py);
+    aspect-ratio: 1 / 1;
   }
 }

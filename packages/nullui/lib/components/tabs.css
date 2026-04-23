@@ -1,0 +1,68 @@
+@layer nullui.components {
+  .tabs {
+    display: flex;
+    border-bottom: 3px solid var(--rule-color, var(--color-base-content));
+  }
+
+  .tab {
+    --tab-bg: transparent;
+    --tab-fg: var(--color-base-content);
+    --tab-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border: 3px solid var(--tab-border);
+    border-bottom: none;
+    background: var(--tab-bg);
+    color: var(--tab-fg);
+    cursor: pointer;
+    font-family: var(--font-mono, monospace);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    user-select: none;
+    margin-bottom: -3px;
+    transition: color 100ms, background-color 100ms;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tab:hover {
+    --tab-fg: var(--rule-color, var(--color-base-content));
+  }
+
+  .tab:focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: -2px;
+  }
+
+  .tab-active,
+  .tab[aria-selected='true'] {
+    --tab-bg: var(--color-base-100);
+    --tab-fg: var(--rule-color, var(--color-base-content));
+    --tab-border: var(--rule-color, var(--color-base-content));
+    font-weight: 700;
+  }
+
+  .tab:disabled,
+  .tab[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Boxed variant — border wraps the tab strip */
+  .tabs-boxed {
+    border: 3px solid var(--rule-color, var(--color-base-content));
+    border-bottom: none;
+    padding: 3px 3px 0;
+    gap: 3px;
+  }
+
+  .tabs-boxed .tab-active,
+  .tabs-boxed .tab[aria-selected='true'] {
+    --tab-border: var(--rule-color, var(--color-base-content));
+  }
+}

@@ -1,0 +1,63 @@
+@layer nullui.components {
+  .toggle {
+    --toggle-w: 2.75rem;
+    --toggle-h: 1.5rem;
+    --toggle-bg: transparent;
+    --toggle-border: var(--rule-color, var(--color-base-content));
+    --toggle-thumb: var(--rule-color, var(--color-base-content));
+    --toggle-active-bg: var(--acid);
+    --toggle-active-thumb: var(--concrete-900);
+
+    appearance: none;
+    display: inline-block;
+    width: var(--toggle-w);
+    height: var(--toggle-h);
+    border: 3px solid var(--toggle-border);
+    background: var(--toggle-bg);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    vertical-align: middle;
+    transition: background-color 100ms;
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(var(--toggle-h) - 12px);
+    height: calc(var(--toggle-h) - 12px);
+    background: var(--toggle-thumb);
+    transition: transform 100ms, background-color 100ms;
+  }
+
+  .toggle:checked {
+    --toggle-bg: var(--toggle-active-bg);
+  }
+
+  .toggle:checked::after {
+    transform: translateX(calc(var(--toggle-w) - var(--toggle-h)));
+    background: var(--toggle-active-thumb);
+  }
+
+  .toggle:focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: 2px;
+  }
+
+  .toggle:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .toggle-error {
+    --toggle-active-bg: var(--blood);
+    --toggle-active-thumb: var(--concrete-0);
+  }
+
+  .toggle-success {
+    --toggle-active-bg: var(--green);
+    --toggle-active-thumb: var(--concrete-900);
+  }
+}

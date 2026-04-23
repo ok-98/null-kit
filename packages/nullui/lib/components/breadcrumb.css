@@ -1,0 +1,47 @@
+@layer nullui.components {
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .breadcrumb li {
+    display: flex;
+    align-items: center;
+    color: var(--color-base-content);
+    opacity: 0.45;
+  }
+
+  .breadcrumb li:last-child {
+    opacity: 1;
+  }
+
+  .breadcrumb li + li::before {
+    content: '>';
+    margin: 0 0.4rem;
+    color: var(--rule-color, var(--color-base-content));
+    opacity: 1;
+  }
+
+  .breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 100ms;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--acid);
+    opacity: 1;
+  }
+
+  .breadcrumb li:last-child a {
+    pointer-events: none;
+  }
+}

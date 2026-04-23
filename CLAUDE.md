@@ -187,7 +187,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 
 | Component | File | Classes | Status |
 |---|---|---|---|
-| Button | `lib/components/button.css` | `.btn` `-primary` `-secondary` `-success` `-error` `-warn` `-info` `-ghost` `-inv` `-sm` `-lg` | stable |
+| Button | `lib/components/button.css` | `.btn` `-primary` `-secondary` `-success` `-error` `-warn` `-info` `-ghost` `-inv` `-link` `-sm` `-lg` `-wide` `-block` `-square` | stable |
 | Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warn` `-warning` `-err` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-err` | stable |
@@ -197,6 +197,13 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Modal | `lib/components/modal.css` | `.modal` `.modal-box` `.modal-title` `.modal-desc` `.modal-actions` `.modal-backdrop` `.modal-error` `-sm/md/lg/xl/full` | stable |
 | Progress | `lib/components/progress.css` | `.progress` `.progress-animate` `-secondary` `-success` `-error` `-warning` `-info` | stable |
 | Table | `lib/components/table.css` | `.tbl` | stable |
+| Checkbox | `lib/components/checkbox.css` | `.checkbox` `-error` `-success` | stable |
+| Radio | `lib/components/radio.css` | `.radio` `-error` `-success` | stable |
+| Toggle | `lib/components/toggle.css` | `.toggle` `-error` `-success` | stable |
+| Tabs | `lib/components/tabs.css` | `.tabs` `.tabs-boxed` `.tab` `.tab-active` | stable |
+| Breadcrumb | `lib/components/breadcrumb.css` | `.breadcrumb` | stable |
+| Dropdown | `lib/components/dropdown.css` | `.dropdown-content` `.dropdown-end` `.dropdown-top` `.dropdown-item-active` `.dropdown-divider` | stable |
+| Loading | `lib/components/loading.css` | `.loading` `-spin` `-ring` `-pulse` `-dots` `-bars` `-scan` · `-xs` `-sm` `-lg` `-xl` | stable |
 
 ## Utilities
 
@@ -220,3 +227,5 @@ No polyfills. No IE. Modern only:
 | `@starting-style` (modal) | 117 | 129 | 17.5 |
 | `backdrop-filter` (glass) | 76 | 103 | 9 |
 | `clip-path` (glitch) | 55 | 54 | 9.1 |
+| Popover API (dropdown) | 114 | 125 | 17 |
+| CSS Anchor Positioning (dropdown) | 125 | 130 | 18.4 |
