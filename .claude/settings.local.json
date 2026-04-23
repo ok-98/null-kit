@@ -14,7 +14,8 @@
       "WebSearch",
       "WebFetch(domain:nicolasbouliane.com)",
       "WebFetch(domain:frontendmasters.com)",
-      "WebFetch(domain:snook.ca)"
+      "WebFetch(domain:snook.ca)",
+      "Bash(pnpm build *)"
     ]
   }
 }
