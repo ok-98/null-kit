@@ -73,7 +73,7 @@ export default plugin.withOptions<NullKitOptions>(
     // addComponents/addUtilities strip or ignore @layer declarations inside their input.
     // Since every CSS file in lib/ already carries its own @layer null-kit.* wrapper,
     // routing everything through addBase preserves the layer structure correctly.
-    return function ({ addBase, addVariant }) {
+    return function ({ addBase, addComponents, addUtilities, addVariant }) {
       addBase(toJs(readCss("base/fonts.css")))
       addBase(toJs(readCss("base/animations.css")))
       addBase(toJs(readCss("base/properties.css")))
@@ -102,11 +102,11 @@ export default plugin.withOptions<NullKitOptions>(
       }
 
       for (const { name, css: src } of readGroup("components")) {
-        if (!exclude.includes(name)) addBase(toJs(src))
+        if (!exclude.includes(name)) addComponents(toJs(src))
       }
 
       for (const { name, css: src } of readGroup("utilities")) {
-        if (!exclude.includes(name)) addBase(toJs(src))
+        if (!exclude.includes(name)) addUtilities(toJs(src))
       }
     }
   },
