@@ -1,4 +1,4 @@
-@layer nullui.utilities {
+@layer void-ui.utilities {
   /* Scanlines overlay — position: relative required on parent */
   .scanlines {
     position: relative;

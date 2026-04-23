@@ -1,5 +1,5 @@
 /* Groups adjacent elements (buttons, inputs) into a connected unit */
-@layer nullui.utilities {
+@layer void-ui.utilities {
   .join {
     display: inline-flex;
     align-items: stretch;

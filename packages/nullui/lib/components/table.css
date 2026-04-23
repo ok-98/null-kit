@@ -1,5 +1,5 @@
 /* Data table — tbl */
-@layer nullui.components {
+@layer void-ui.components {
   .tbl {
     width: 100%;
     border-collapse: collapse;

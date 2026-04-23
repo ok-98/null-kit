@@ -7,7 +7,7 @@
  * The --ID value must be a CSS <dashed-ident> unique per dropdown on the page.
  * No JS required. Light-dismiss and Escape key provided by the browser.
  */
-@layer nullui.components {
+@layer void-ui.components {
   .dropdown-content[popover] {
     /* reset browser popover UA styles */
     inset: unset;

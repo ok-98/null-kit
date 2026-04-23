@@ -1,4 +1,4 @@
-@layer nullui.components {
+@layer void-ui.components {
   .btn {
     --btn-bg: var(--color-base-100);
     --btn-fg: var(--color-base-content);

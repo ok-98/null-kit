@@ -1,5 +1,5 @@
 /* Avatar — square by design. No rounded corners. */
-@layer nullui.components {
+@layer void-ui.components {
   .avatar {
     --avatar-size: 3rem;
     --avatar-ring-color: var(--color-primary);

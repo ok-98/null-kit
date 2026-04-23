@@ -1,6 +1,6 @@
 {
-  "name": "nullui",
-  "version": "0.1.0",
+  "name": "void-ui",
+  "version": "0.0.1",
   "type": "module",
   "description": "CSS-only design system — Tailwind v4 plugin. Brutalist / cyberpunk aesthetic.",
   "license": "MIT",
@@ -16,11 +16,11 @@
   "homepage": "https://github.com/ok-98/nullui#readme",
   "main": "./index.js",
   "module": "./index.js",
-  "browser": "./dist/nullui.css",
+  "browser": "./dist/void-ui.css",
   "exports": {
     ".": "./index.js",
     "./theme": "./theme.js",
-    "./css": "./dist/nullui.css",
+    "./css": "./dist/void-ui.css",
     "./themes": "./dist/themes.css"
   },
   "files": [

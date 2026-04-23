@@ -1,4 +1,4 @@
-@layer nullui.components {
+@layer void-ui.components {
   .checkbox {
     --checkbox-size: 1.25rem;
     --checkbox-bg: transparent;

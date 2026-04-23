@@ -1,5 +1,5 @@
 /* Zero radius policy — all helpers map to 0 */
-@layer nullui.utilities {
+@layer void-ui.utilities {
   .rounded-box      { border-radius: 0; }
   .rounded-field    { border-radius: 0; }
   .rounded-selector { border-radius: 0; }

@@ -1,4 +1,4 @@
-@layer nullui.components {
+@layer void-ui.components {
   /* Tag — metadata label with border */
   .tag {
     --tag-bg: var(--color-base-100);

@@ -1,4 +1,4 @@
-@layer nullui.components {
+@layer void-ui.components {
   .loading {
     --loading-size: 1.5rem;
     display: inline-block;

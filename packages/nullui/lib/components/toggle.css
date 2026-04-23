@@ -1,4 +1,4 @@
-@layer nullui.components {
+@layer void-ui.components {
   .toggle {
     --toggle-w: 2.75rem;
     --toggle-h: 1.5rem;

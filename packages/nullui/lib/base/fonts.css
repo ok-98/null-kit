@@ -1,7 +1,7 @@
 /* Google Fonts — Space Grotesk (display/sans) + JetBrains Mono */
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
 
-@layer nullui.base {
+@layer void-ui.base {
   :root {
     --font-display: "Space Grotesk", "Helvetica Neue", sans-serif;
     --font-sans: "Space Grotesk", system-ui, sans-serif;

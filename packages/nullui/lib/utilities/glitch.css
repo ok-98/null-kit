@@ -1,4 +1,4 @@
-@layer nullui.utilities {
+@layer void-ui.utilities {
   /* Glitch text effect — requires data-text attribute matching element text */
   .glitch {
     position: relative;

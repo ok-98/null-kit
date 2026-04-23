@@ -1,4 +1,4 @@
-@layer nullui.components {
+@layer void-ui.components {
   .input {
     --input-bg: var(--color-base-100);
     --input-fg: var(--color-base-content);

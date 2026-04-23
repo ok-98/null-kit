@@ -1,4 +1,4 @@
-# nullui · NULL//CORE
+# void-ui · NULL//CORE
 
 CSS-only Tailwind v4 plugin. Brutalist / cyberpunk aesthetic.  
 No JS components. No border radius. No rounded corners. Maximum signal.
@@ -14,10 +14,10 @@ pnpm install
 ```bash
 # From monorepo root:
 pnpm build                              # build all packages
-pnpm --filter nullui run build          # CSS library only → packages/nullui/dist/
-pnpm --filter nullui run build:watch    # watch mode
-pnpm --filter nullui run dev            # build + dev server (http://localhost:3000/demo/)
-pnpm --filter nullui run typecheck      # TypeScript check
+pnpm --filter void-ui run build          # CSS library only → packages/void-ui/dist/
+pnpm --filter void-ui run build:watch    # watch mode
+pnpm --filter void-ui run dev            # build + dev server (http://localhost:3000/demo/)
+pnpm --filter void-ui run typecheck      # TypeScript check
 pnpm storybook                          # Storybook dev at :6006
 pnpm docs:dev                           # VitePress docs dev at :5173
 ```
@@ -26,16 +26,16 @@ pnpm docs:dev                           # VitePress docs dev at :5173
 
 ```css
 @import "tailwindcss";
-@plugin "nullui";
+@plugin "void-ui";
 
 /* Exclude specific components: */
-@plugin "nullui" { exclude: "modal, avatar"; }
+@plugin "void-ui" { exclude: "modal, avatar"; }
 ```
 
 Custom theme:
 
 ```css
-@plugin "nullui/theme" {
+@plugin "void-ui/theme" {
   name: "mybrand";
   default: true;
   color-scheme: "light";

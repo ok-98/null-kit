@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "nullui"
+  name: "void-ui"
   text: "CSS-only design system"
   tagline: "Tailwind v4 plugin. Brutalist. Cyberpunk. Zero radii. Maximum signal."
   actions:

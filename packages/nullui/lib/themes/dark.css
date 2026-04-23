@@ -51,7 +51,7 @@
 }
 
 /* OS preference fallback — same tokens, activated when no data-theme is set.
-   Lives in nullui.themes layer so it correctly overrides light.css :root rules. */
+   Lives in void-ui.themes layer so it correctly overrides light.css :root rules. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;

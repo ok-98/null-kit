@@ -6210,7 +6210,7 @@ function toJs(cssString) {
   return postcss_js_default.objectify(root2);
 }
 var src_default = plugin2.withOptions(
-  function nulluiPlugin(options = {}) {
+  function voidUiPlugin(options = {}) {
     const exclude = parseExclude(options.exclude);
     return function({ addBase }) {
       addBase(toJs(readCss("base/fonts.css")));
@@ -6228,7 +6228,7 @@ var src_default = plugin2.withOptions(
       }
     };
   },
-  function nulluiConfig(_options = {}) {
+  function voidUiConfig(_options = {}) {
     return {};
   }
 );

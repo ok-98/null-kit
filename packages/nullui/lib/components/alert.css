@@ -1,5 +1,5 @@
 /* Alert — 3-column grid: [48px icon | 1fr content | 48px close] */
-@layer nullui.components {
+@layer void-ui.components {
   .alert {
     --alert-icon-bg: var(--concrete-100, #c9c9c1);
     --alert-icon-fg: var(--concrete-900);

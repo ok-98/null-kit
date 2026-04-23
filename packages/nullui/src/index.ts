@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 
-export interface NulluiOptions {
+export interface VoidUiOptions {
   exclude?: string | string[]
 }
 
@@ -34,7 +34,7 @@ function readGroup(dir: string): SourceFile[] {
   }))
 }
 
-function parseExclude(opt: NulluiOptions["exclude"]): string[] {
+function parseExclude(opt: VoidUiOptions["exclude"]): string[] {
   if (!opt) return []
   if (Array.isArray(opt)) return opt
   return opt.split(",").map((s) => s.trim())
@@ -60,13 +60,13 @@ function toJs(cssString: string) {
   return postcssJs.objectify(root)
 }
 
-export default plugin.withOptions<NulluiOptions>(
-  function nulluiPlugin(options = {}) {
+export default plugin.withOptions<VoidUiOptions>(
+  function voidUiPlugin(options = {}) {
     const exclude = parseExclude(options.exclude)
 
     // addBase is the only add* that correctly handles @layer wrappers in CSS-in-JS.
     // addComponents/addUtilities strip or ignore @layer declarations inside their input.
-    // Since every CSS file in lib/ already carries its own @layer nullui.* wrapper,
+    // Since every CSS file in lib/ already carries its own @layer void-ui.* wrapper,
     // routing everything through addBase preserves the layer structure correctly.
     return function ({ addBase }) {
       addBase(toJs(readCss("base/fonts.css")))
@@ -86,7 +86,7 @@ export default plugin.withOptions<NulluiOptions>(
       }
     }
   },
-  function nulluiConfig(_options = {}) {
+  function voidUiConfig(_options = {}) {
     return {}
   }
 )

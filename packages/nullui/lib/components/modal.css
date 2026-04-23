@@ -1,5 +1,5 @@
 /* CSS-only modal via native <dialog> element */
-@layer nullui.components {
+@layer void-ui.components {
   .modal {
     --modal-bg: var(--color-base-100);
     --modal-border: var(--rule-color, var(--color-base-content));

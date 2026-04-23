@@ -1,4 +1,4 @@
 import DefaultTheme from 'vitepress/theme'
-import 'nullui/css'
+import 'void-ui/css'
 
 export default DefaultTheme

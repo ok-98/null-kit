@@ -8,8 +8,8 @@
       "Bash(bun add *)",
       "Bash(bun run *)",
       "Bash(pnpm install *)",
-      "Bash(pnpm --filter nullui run build)",
-      "Bash(pnpm --filter @nullui/storybook run build-storybook)",
+      "Bash(pnpm --filter void-ui run build)",
+      "Bash(pnpm --filter @void-ui/storybook run build-storybook)",
       "Bash(grep -v \"^\\\\s*//\")",
       "WebSearch",
       "WebFetch(domain:nicolasbouliane.com)",
@@ -17,7 +17,9 @@
       "WebFetch(domain:snook.ca)",
       "Bash(pnpm build *)",
       "Bash(grep -E \"\\\\.json$|\\\\.yaml$|\\\\.yml$|\\\\.rc$\")",
-      "Bash(pnpm add *)"
+      "Bash(pnpm add *)",
+      "Bash(git mv *)",
+      "Bash(xargs sed *)"
     ]
   }
 }

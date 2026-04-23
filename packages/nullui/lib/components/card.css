@@ -1,5 +1,5 @@
 /* Panel + Labelbar — core container components */
-@layer nullui.components {
+@layer void-ui.components {
   .panel {
     --panel-bg: var(--color-base-100);
     --panel-border: var(--rule-color, var(--color-base-content));

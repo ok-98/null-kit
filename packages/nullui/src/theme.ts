@@ -1,9 +1,9 @@
 /**
- * nullui/theme — define custom themes inline in CSS
+ * void-ui/theme — define custom themes inline in CSS
  *
  * @example
  * ```css
- * @plugin "nullui/theme" {
+ * @plugin "void-ui/theme" {
  *   name: "mybrand";
  *   default: true;
  *   color-scheme: "light";
@@ -15,15 +15,15 @@ import plugin from "tailwindcss/plugin"
 
 export type ColorScheme = "light" | "dark"
 
-export interface NulluiThemeOptions {
+export interface VoidUiThemeOptions {
   name: string
   default?: boolean
   "color-scheme"?: ColorScheme
   [token: `--${string}`]: string | undefined
 }
 
-export default plugin.withOptions<NulluiThemeOptions>(
-  function nulluiThemePlugin(options) {
+export default plugin.withOptions<VoidUiThemeOptions>(
+  function voidUiThemePlugin(options) {
     return function ({ addBase }) {
       const {
         name,
@@ -33,7 +33,7 @@ export default plugin.withOptions<NulluiThemeOptions>(
       } = options ?? {}
 
       if (!name) {
-        console.warn("[nullui/theme] `name` option is required — theme skipped")
+        console.warn("[void-ui/theme] `name` option is required — theme skipped")
         return
       }
 

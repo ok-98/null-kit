@@ -1,4 +1,4 @@
-@layer nullui.utilities {
+@layer void-ui.utilities {
   /* Hatched diagonal pattern — light: black lines, dark: acid lines */
   .hatched {
     background-image: repeating-linear-gradient(

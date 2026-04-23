@@ -1,7 +1,7 @@
 // src/theme.ts
 import plugin from "tailwindcss/plugin";
 var theme_default = plugin.withOptions(
-  function nulluiThemePlugin(options) {
+  function voidUiThemePlugin(options) {
     return function({ addBase }) {
       const {
         name,
@@ -10,7 +10,7 @@ var theme_default = plugin.withOptions(
         ...tokens
       } = options ?? {};
       if (!name) {
-        console.warn("[nullui/theme] `name` option is required \u2014 theme skipped");
+        console.warn("[void-ui/theme] `name` option is required \u2014 theme skipped");
         return;
       }
       const declarations = {};

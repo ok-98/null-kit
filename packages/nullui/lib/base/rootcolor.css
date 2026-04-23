@@ -1,4 +1,4 @@
-@layer nullui.base {
+@layer void-ui.base {
   html, body {
     background-color: var(--color-base-100);
     color: var(--color-base-content);

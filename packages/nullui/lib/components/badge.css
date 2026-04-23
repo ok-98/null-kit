@@ -1,4 +1,4 @@
-@layer nullui.components {
+@layer void-ui.components {
   .badge {
     --badge-bg: var(--color-base-100);
     --badge-fg: var(--color-base-content);

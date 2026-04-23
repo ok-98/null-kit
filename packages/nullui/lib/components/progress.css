@@ -1,5 +1,5 @@
 /* Progress — hatched diagonal progress bar via native <progress> */
-@layer nullui.components {
+@layer void-ui.components {
   .progress {
     --progress-bg: var(--color-base-100);
     --progress-border: var(--rule-color, var(--color-base-content));

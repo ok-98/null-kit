@@ -1,4 +1,4 @@
-@layer nullui.components {
+@layer void-ui.components {
   .tabs {
     display: flex;
     border-bottom: 3px solid var(--rule-color, var(--color-base-content));

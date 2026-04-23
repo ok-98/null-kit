@@ -1,5 +1,5 @@
 /**
- * nullui color helpers — bg-*, text-*, border-*, ring-*, fill-*, stroke-*
+ * void-ui color helpers — bg-*, text-*, border-*, ring-*, fill-*, stroke-*
  *
  * Semantic tokens (primary/secondary/success/etc.) respond to theme switching.
  * Raw accent names (acid/magenta/cyan/amber/blood) are fixed — never change.
@@ -13,7 +13,7 @@
  *   error              → blood    (#ff2a00)
  *   info               → cyan     (#00f0ff)
  */
-@layer nullui.utilities {
+@layer void-ui.utilities {
 
   /* ============================================================
      BACKGROUND

@@ -68,15 +68,15 @@ async function build(): Promise<void> {
   ])
 
   await Promise.all([
-    writeFile(path.join(DIST, "nullui.css"), full),
-    writeFile(path.join(DIST, "nullui.min.css"), minified),
+    writeFile(path.join(DIST, "void-ui.css"), full),
+    writeFile(path.join(DIST, "void-ui.min.css"), minified),
     writeFile(path.join(DIST, "themes.css"), themesOnly),
   ])
 
   const kb = (s: string): string => (Buffer.byteLength(s, "utf8") / 1024).toFixed(1) + " kB"
-  console.log(`\nnullui build — ${Date.now() - start}ms`)
-  console.log(`  dist/nullui.css       ${kb(full)}`)
-  console.log(`  dist/nullui.min.css   ${kb(minified)}`)
+  console.log(`\nvoid-ui build — ${Date.now() - start}ms`)
+  console.log(`  dist/void-ui.css       ${kb(full)}`)
+  console.log(`  dist/void-ui.min.css   ${kb(minified)}`)
   console.log(`  dist/themes.css       ${kb(themesOnly)}`)
   console.log(`  index.js + theme.js   compiled\n`)
 }
@@ -125,7 +125,7 @@ function startServer(): void {
       res.end(`404 — ${pathname}`)
     }
   }).listen(PORT, () => {
-    console.log(`nullui dev → http://localhost:${PORT}/demo/\n`)
+    console.log(`void-ui dev → http://localhost:${PORT}/demo/\n`)
   })
 }
 
