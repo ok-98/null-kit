@@ -1,5 +1,11 @@
 # null-kit
 
+## 0.0.3
+
+### Patch Changes
+
+- 849364e: fix tailwinds overrides
+
 ## 0.0.2
 
 ### Patch Changes
