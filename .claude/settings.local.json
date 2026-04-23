@@ -8,8 +8,8 @@
       "Bash(bun add *)",
       "Bash(bun run *)",
       "Bash(pnpm install *)",
-      "Bash(pnpm --filter void-ui run build)",
-      "Bash(pnpm --filter @void-ui/storybook run build-storybook)",
+      "Bash(pnpm --filter null-kit run build)",
+      "Bash(pnpm --filter @null-kit/storybook run build-storybook)",
       "Bash(grep -v \"^\\\\s*//\")",
       "WebSearch",
       "WebFetch(domain:nicolasbouliane.com)",
@@ -20,12 +20,12 @@
       "Bash(pnpm add *)",
       "Bash(git mv *)",
       "Bash(xargs sed *)",
-      "PowerShell(Rename-Item -Path \"C:\\\\dev\\\\design-systems\\\\nullui\\\\packages\\\\nullui\" -NewName \"null-kit\" -ErrorAction Stop)",
+      "PowerShell(Rename-Item -Path \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" -NewName \"null-kit\" -ErrorAction Stop)",
       "PowerShell($processes = Get-Process | Where-Object { $_.MainWindowTitle -ne \"\" -or $_.ProcessName -match \"code|cursor|rider|webstorm|idea\" }; $processes | Select-Object ProcessName, Id | Format-Table -AutoSize)",
-      "PowerShell(robocopy \"C:\\\\dev\\\\design-systems\\\\nullui\\\\packages\\\\nullui\" \"C:\\\\dev\\\\design-systems\\\\nullui\\\\packages\\\\null-kit\" /E /NFL /NDL /NJH /NJS /NC /NS /NP 2>&1 | Select-Object -Last 3; Write-Host \"exit: $LASTEXITCODE\")",
-      "PowerShell(robocopy \"C:\\\\dev\\\\design-systems\\\\nullui\\\\packages\\\\nullui\" \"C:\\\\dev\\\\design-systems\\\\nullui\\\\packages\\\\null-kit\" /E /NFL /NDL /NJH /NJS /NC /NS /NP; Write-Host \"Robocopy exit: $LASTEXITCODE\")",
-      "PowerShell(Remove-Item -Path \"C:\\\\dev\\\\design-systems\\\\nullui\\\\packages\\\\nullui\" -Recurse -Force -ErrorAction Continue; Write-Host \"done: $?\")",
-      "Bash(git -C /c/dev/design-systems/nullui status --short)",
+      "PowerShell(robocopy \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" /E /NFL /NDL /NJH /NJS /NC /NS /NP 2>&1 | Select-Object -Last 3; Write-Host \"exit: $LASTEXITCODE\")",
+      "PowerShell(robocopy \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" /E /NFL /NDL /NJH /NJS /NC /NS /NP; Write-Host \"Robocopy exit: $LASTEXITCODE\")",
+      "PowerShell(Remove-Item -Path \"C:\\\\dev\\\\design-systems\\\\null-kit\\\\packages\\\\null-kit\" -Recurse -Force -ErrorAction Continue; Write-Host \"done: $?\")",
+      "Bash(git -C /c/dev/design-systems/null-kit status --short)",
       "Bash(pnpm --filter null-kit run build)"
     ]
   }

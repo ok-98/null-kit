@@ -1,6 +1,6 @@
 # Changesets
 
-This directory manages versioning and changelogs for void-ui.
+This directory manages versioning and changelogs for null-kit.
 
 ## Workflow
 
