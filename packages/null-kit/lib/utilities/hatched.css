@@ -1,0 +1,28 @@
+@layer null-kit.utilities {
+  /* Hatched diagonal pattern — light: black lines, dark: acid lines */
+  .hatched {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--color-base-content, #000) 0 2px,
+      transparent 2px 8px
+    );
+  }
+
+  :root[data-theme="dark"] .hatched {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--acid, #c6ff00) 0 2px,
+      transparent 2px 8px
+    );
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .hatched {
+      background-image: repeating-linear-gradient(
+        45deg,
+        var(--acid, #c6ff00) 0 2px,
+        transparent 2px 8px
+      );
+    }
+  }
+}

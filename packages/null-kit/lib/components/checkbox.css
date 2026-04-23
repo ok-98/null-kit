@@ -1,0 +1,47 @@
+@layer null-kit.components {
+  .checkbox {
+    --checkbox-size: 1.25rem;
+    --checkbox-bg: transparent;
+    --checkbox-border: var(--rule-color, var(--color-base-content));
+    --checkbox-check: var(--concrete-900);
+
+    appearance: none;
+    display: inline-block;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    border: 3px solid var(--checkbox-border);
+    background-color: var(--checkbox-bg);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    vertical-align: middle;
+    transition: background-color 100ms, border-color 100ms;
+  }
+
+  .checkbox:checked {
+    --checkbox-bg: var(--acid);
+    --checkbox-border: var(--rule-color, var(--color-base-content));
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='2,8 6,12 14,4 12,2 6,8 4,6' fill='%23000'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 75%;
+  }
+
+  .checkbox:focus-visible {
+    outline: 2px solid var(--acid);
+    outline-offset: 2px;
+  }
+
+  .checkbox:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .checkbox-error:checked {
+    --checkbox-bg: var(--blood);
+  }
+
+  .checkbox-success:checked {
+    --checkbox-bg: var(--green);
+  }
+}

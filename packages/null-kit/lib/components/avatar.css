@@ -1,0 +1,83 @@
+/* Avatar — square by design. No rounded corners. */
+@layer null-kit.components {
+  .avatar {
+    --avatar-size: 3rem;
+    --avatar-ring-color: var(--color-primary);
+    --avatar-ring-width: 2px;
+    --avatar-ring-offset: 2px;
+    --avatar-status-size: 0.75rem;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar > div,
+  .avatar > span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    overflow: hidden;
+    background-color: var(--color-neutral);
+    color: var(--color-neutral-content);
+    font-weight: 700;
+    font-size: calc(var(--avatar-size) * 0.4);
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Ring */
+  .avatar-ring > div,
+  .avatar-ring > span {
+    box-shadow:
+      0 0 0 var(--avatar-ring-offset) var(--color-base-100),
+      0 0 0 calc(var(--avatar-ring-offset) + var(--avatar-ring-width)) var(--avatar-ring-color);
+  }
+
+  /* Status indicator — square, not round */
+  .avatar-online::after,
+  .avatar-offline::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: var(--avatar-status-size);
+    height: var(--avatar-status-size);
+    border: 2px solid var(--color-base-100);
+    border-radius: 0;
+  }
+
+  .avatar-online::after  { background-color: var(--acid); }
+  .avatar-offline::after { background-color: var(--concrete-400, #4a4a42); }
+
+  /* Size variants */
+  .avatar-xs { --avatar-size: 1.5rem; --avatar-status-size: 0.5rem; }
+  .avatar-sm { --avatar-size: 2rem;   --avatar-status-size: 0.625rem; }
+  .avatar-md { --avatar-size: 3rem;   --avatar-status-size: 0.75rem; }
+  .avatar-lg { --avatar-size: 4rem;   --avatar-status-size: 1rem; }
+  .avatar-xl { --avatar-size: 6rem;   --avatar-status-size: 1.25rem; }
+
+  /* Avatar group */
+  .avatar-group {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .avatar-group .avatar {
+    margin-inline-end: calc(var(--avatar-size) * -0.25);
+  }
+
+  .avatar-group .avatar > div,
+  .avatar-group .avatar > span {
+    box-shadow: 0 0 0 2px var(--color-base-100);
+  }
+}

@@ -1,4 +1,4 @@
-# nullui · NULL//CORE
+# null-kit · NULL//CORE
 
 CSS-only Tailwind v4 plugin. Brutalist / cyberpunk aesthetic.
 No JS components. No border radius. No rounded corners. Maximum signal.
@@ -8,10 +8,10 @@ No JS components. No border radius. No rounded corners. Maximum signal.
 ```bash
 # From monorepo root:
 pnpm build              # build all packages
-pnpm --filter nullui run build          # CSS library only → packages/nullui/dist/
-pnpm --filter nullui run build:watch    # watch mode
-pnpm --filter nullui run dev            # build + dev server (http://localhost:3000/demo/)
-pnpm --filter nullui run typecheck      # TypeScript check
+pnpm --filter null-kit run build          # CSS library only → packages/null-kit/dist/
+pnpm --filter null-kit run build:watch    # watch mode
+pnpm --filter null-kit run dev            # build + dev server (http://localhost:3000/demo/)
+pnpm --filter null-kit run typecheck      # TypeScript check
 pnpm storybook          # Storybook dev at :6006
 pnpm docs:dev           # VitePress docs dev at :5173
 ```
@@ -19,12 +19,12 @@ pnpm docs:dev           # VitePress docs dev at :5173
 ## Monorepo Structure
 
 ```
-nullui/                         (pnpm monorepo root)
+null-kit/                         (pnpm monorepo root)
 ├── pnpm-workspace.yaml
 ├── package.json                (private, workspace scripts)
 ├── tsconfig.base.json          (shared TS config)
 └── packages/
-    ├── nullui/                 CSS library — publishable
+    ├── null-kit/                 CSS library — publishable
     │   ├── src/                TypeScript build scripts + Tailwind plugins
     │   │   ├── build.ts        Build script (Node.js, esbuild, PostCSS)
     │   │   ├── index.ts        Tailwind v4 plugin
@@ -102,7 +102,7 @@ box-shadow: var(--shadow-slab-mag);  /* 8px, always magenta */
 
 ### Layer order
 ```css
-@layer nullui.base, nullui.themes, nullui.components, nullui.utilities;
+@layer null-kit.base, null-kit.themes, null-kit.components, null-kit.utilities;
 ```
 Tailwind's own layers wrap these. Tailwind utilities always win.
 
@@ -115,7 +115,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 
 ### Component pattern
 ```css
-@layer nullui.components {
+@layer null-kit.components {
   .btn {
     /* 1. Define --{name}-* vars using theme tokens as defaults */
     --btn-bg: var(--color-base-100);
@@ -155,15 +155,15 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 ### Main plugin (`index.js`)
 ```css
 @import "tailwindcss";
-@plugin "nullui";
+@plugin "null-kit";
 
 /* Exclude specific components: */
-@plugin "nullui" { exclude: "modal, avatar"; }
+@plugin "null-kit" { exclude: "modal, avatar"; }
 ```
 
 ### Theme plugin (`theme.js`)
 ```css
-@plugin "nullui/theme" {
+@plugin "null-kit/theme" {
   name: "mybrand";
   default: true;
   color-scheme: "light";
@@ -174,13 +174,13 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 ## Adding a New Component — Checklist
 
 1. Create `src/components/{name}.css`
-2. Wrap all rules in `@layer nullui.components { ... }`
+2. Wrap all rules in `@layer null-kit.components { ... }`
 3. Define `--{name}-*` vars at the top, default to theme tokens
 4. Border: always `3px solid var(--rule-color, ...)`
 5. Radius: none (enforced globally, but don't add it)
 6. Color variants using single-dash: `.{name}-primary`, `.{name}-error` etc.
 7. Dark theme overrides via `:root[data-theme="dark"] .{name}` + media query block
-8. Run `bun run build` — verify in `dist/nullui.css`
+8. Run `bun run build` — verify in `dist/null-kit.css`
 9. Add to inventory below
 
 ## Component Inventory

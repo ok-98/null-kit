@@ -3,10 +3,10 @@
 ## Install
 
 ```bash
-pnpm add void-ui
+pnpm add null-kit
 ```
 
-void-ui requires **Tailwind CSS v4** as a peer dependency:
+null-kit requires **Tailwind CSS v4** as a peer dependency:
 
 ```bash
 pnpm add -D tailwindcss
@@ -18,7 +18,7 @@ In your main CSS file:
 
 ```css
 @import "tailwindcss";
-@plugin "void-ui";
+@plugin "null-kit";
 ```
 
 That's it. All components and utilities are available.
@@ -29,7 +29,7 @@ To load only what you need:
 
 ```css
 @import "tailwindcss";
-@plugin "void-ui" {
+@plugin "null-kit" {
   exclude: "modal, avatar";
 }
 ```
@@ -39,18 +39,18 @@ To load only what you need:
 If you're not using Tailwind, you can import the compiled stylesheet directly:
 
 ```css
-@import "void-ui/css";
+@import "null-kit/css";
 ```
 
 Or in HTML:
 
 ```html
-<link rel="stylesheet" href="node_modules/void-ui/dist/void-ui.css">
+<link rel="stylesheet" href="node_modules/null-kit/dist/null-kit.css">
 ```
 
 ## Theme switching
 
-void-ui ships light and dark themes. Toggle via the `data-theme` attribute on `<html>`:
+null-kit ships light and dark themes. Toggle via the `data-theme` attribute on `<html>`:
 
 ```html
 <!-- Light (default) -->
@@ -67,7 +67,7 @@ System preference is automatically respected when no `data-theme` is set.
 Use the theme plugin to define custom themes:
 
 ```css
-@plugin "void-ui/theme" {
+@plugin "null-kit/theme" {
   name: "mybrand";
   default: true;
   color-scheme: "light";

@@ -1,5 +1,5 @@
 {
-  "name": "@void-ui/docs",
+  "name": "@null-kit/docs",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "void-ui": "workspace:*",
+    "null-kit": "workspace:*",
     "typescript": "^5.8.3",
     "vitepress": "^1.6.3"
   }

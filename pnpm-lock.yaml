@@ -20,17 +20,17 @@ importers:
 
   packages/docs:
     devDependencies:
+      null-kit:
+        specifier: workspace:*
+        version: link:../null-kit
       typescript:
         specifier: ^5.8.3
         version: 5.9.3
       vitepress:
         specifier: ^1.6.3
         version: 1.6.4(@algolia/client-search@5.50.2)(@types/node@22.19.17)(axios@1.15.2)(lightningcss@1.32.0)(postcss@8.5.10)(search-insights@2.17.3)(typescript@5.9.3)
-      void-ui:
-        specifier: workspace:*
-        version: link:../nullui
 
-  packages/nullui:
+  packages/null-kit:
     dependencies:
       postcss:
         specifier: ^8.5.10
@@ -103,6 +103,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.1.2
         version: 19.2.3(@types/react@19.2.14)
+      null-kit:
+        specifier: workspace:*
+        version: link:../null-kit
       storybook:
         specifier: ^8.6.18
         version: 8.6.18(prettier@3.8.3)
@@ -115,9 +118,6 @@ importers:
       vite:
         specifier: ^6.3.4
         version: 6.4.2(@types/node@22.19.17)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)
-      void-ui:
-        specifier: workspace:*
-        version: link:../nullui
 
 packages:
 

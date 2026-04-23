@@ -1,0 +1,95 @@
+@layer null-kit.utilities {
+  /* Glitch text effect — requires data-text attribute matching element text */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .glitch::before {
+    color: var(--magenta);
+    transform: translate(-2px, 0);
+    mix-blend-mode: multiply;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    animation: g1 1.2s steps(1) infinite;
+  }
+
+  .glitch::after {
+    color: var(--cyan);
+    transform: translate(2px, 0);
+    mix-blend-mode: multiply;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+    animation: g2 1.2s steps(1) infinite;
+  }
+
+  /* Stroke text — hollow outline letters */
+  .stroke-text {
+    -webkit-text-stroke: 2px var(--color-base-content, #000);
+    color: transparent;
+  }
+
+  /* Dark: stroke uses acid */
+  :root[data-theme="dark"] .stroke-text {
+    -webkit-text-stroke-color: var(--acid);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .stroke-text {
+      -webkit-text-stroke-color: var(--acid);
+    }
+  }
+
+  /* Animation helpers */
+  .animate-blink    { animation: blink 1.6s steps(2, end) infinite; }
+  .animate-marquee  { animation: marquee 28s linear infinite; }
+  .animate-glitch1  { animation: g1 1.2s steps(1) infinite; }
+  .animate-glitch2  { animation: g2 1.2s steps(1) infinite; }
+  .animate-crt      { animation: crt 2.2s steps(1) infinite; }
+
+  /* CRT screen overlay — apply to a container, position: relative required.
+     Flickers the whole element like an old CRT monitor. */
+  .crt {
+    position: relative;
+    animation: crt 2.2s steps(1) infinite;
+  }
+
+  /* Adds a moving horizontal scan line that sweeps down — position: relative required */
+  .crt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in oklch, var(--acid), transparent 60%) 50%,
+      transparent 100%
+    );
+    height: 60px;
+    width: 100%;
+    animation: sweep 3s linear infinite;
+    mix-blend-mode: screen;
+  }
+
+  /* Scanline grid on top of CRT sweep */
+  .crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      rgba(0, 0, 0, 0.18) 2px 3px
+    );
+  }
+}

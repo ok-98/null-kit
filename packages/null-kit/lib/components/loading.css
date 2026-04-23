@@ -1,0 +1,154 @@
+@layer null-kit.components {
+  .loading {
+    --loading-size: 1.5rem;
+    display: inline-block;
+    flex-shrink: 0;
+    color: currentColor;
+  }
+
+  /* ---- Size modifiers ---- */
+  .loading-xs { --loading-size: 0.875rem; }
+  .loading-sm { --loading-size: 1.125rem; }
+  .loading-lg { --loading-size: 2.5rem; }
+  .loading-xl { --loading-size: 4rem; }
+
+  /* ---- Spin — L-bracket (2 sides) rotating ---- */
+  .loading-spin {
+    width: var(--loading-size);
+    height: var(--loading-size);
+    border: calc(var(--loading-size) / 7) solid transparent;
+    border-top-color: currentColor;
+    border-right-color: currentColor;
+    animation: null-spin 500ms linear infinite;
+  }
+
+  /* ---- Ring — full square ring, one bright side ---- */
+  .loading-ring {
+    width: var(--loading-size);
+    height: var(--loading-size);
+    border: calc(var(--loading-size) / 7) solid color-mix(in srgb, currentColor 20%, transparent);
+    border-top-color: currentColor;
+    animation: null-spin 800ms linear infinite;
+  }
+
+  /* ---- Pulse — solid square, opacity cycle ---- */
+  .loading-pulse {
+    width: var(--loading-size);
+    height: var(--loading-size);
+    background: currentColor;
+    animation: null-pulse 900ms ease-in-out infinite;
+  }
+
+  /* ---- Dots — 3 blinking squares ---- */
+  /* Container is transparent. ::before = dot 1 + dot 2 (box-shadow). ::after = dot 3. */
+  .loading-dots {
+    --dot: calc(var(--loading-size) / 3);
+    --dot-gap: calc(var(--dot) * 0.55);
+    position: relative;
+    width: calc(var(--dot) * 3 + var(--dot-gap) * 2);
+    height: var(--dot);
+    background: transparent;
+  }
+
+  .loading-dots::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--dot);
+    height: var(--dot);
+    background: currentColor;
+    box-shadow: calc(var(--dot) + var(--dot-gap)) 0 0 0 currentColor;
+    animation: null-dot 1.4s 0s ease-in-out infinite;
+  }
+
+  .loading-dots::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc((var(--dot) + var(--dot-gap)) * 2);
+    width: var(--dot);
+    height: var(--dot);
+    background: currentColor;
+    animation: null-dot 1.4s 0.46s ease-in-out infinite;
+  }
+
+  /* ---- Bars — 3-bar equalizer ---- */
+  .loading-bars {
+    --bw: calc(var(--loading-size) / 4);
+    --bg: calc(var(--bw) * 0.55);
+    position: relative;
+    width: var(--bw);
+    height: var(--loading-size);
+    background: currentColor;
+    transform-origin: bottom center;
+    animation: null-bar 0.9s 0.18s ease-in-out infinite alternate;
+  }
+
+  .loading-bars::before,
+  .loading-bars::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: var(--bw);
+    height: var(--loading-size);
+    background: currentColor;
+    transform-origin: bottom center;
+  }
+
+  .loading-bars::before {
+    left: calc(-1 * (var(--bw) + var(--bg)));
+    animation: null-bar 0.9s 0s ease-in-out infinite alternate;
+  }
+
+  .loading-bars::after {
+    left: calc(var(--bw) + var(--bg));
+    animation: null-bar 0.9s 0.36s ease-in-out infinite alternate;
+  }
+
+  /* ---- Scan — square box with sweeping line ---- */
+  .loading-scan {
+    position: relative;
+    width: var(--loading-size);
+    height: var(--loading-size);
+    border: calc(var(--loading-size) / 10) solid currentColor;
+    overflow: hidden;
+  }
+
+  .loading-scan::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12%;
+    height: 12%;
+    background: currentColor;
+    opacity: 0.9;
+    animation: null-scanline 1s linear infinite;
+  }
+
+  /* ---- Keyframes ---- */
+  @keyframes null-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes null-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.12; }
+  }
+
+  @keyframes null-dot {
+    0%, 100% { opacity: 0.2; transform: scaleY(0.75); }
+    50%      { opacity: 1;   transform: scaleY(1); }
+  }
+
+  @keyframes null-bar {
+    from { transform: scaleY(0.25); }
+    to   { transform: scaleY(1); }
+  }
+
+  @keyframes null-scanline {
+    from { top: -12%; }
+    to   { top: 112%; }
+  }
+}

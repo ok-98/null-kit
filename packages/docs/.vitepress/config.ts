@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'void-ui',
+  title: 'null-kit',
   description: 'CSS-only design system — Tailwind v4 plugin. Brutalist. Cyberpunk. Zero radii.',
   base: '/',
 
@@ -59,11 +59,11 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/ok-98/nullui' },
+      { icon: 'github', link: 'https://github.com/ok-98/null-kit' },
     ],
 
     footer: {
-      message: 'NULL//CORE · void-ui · CSS-only · No radii were harmed.',
+      message: 'NULL//CORE · null-kit · CSS-only · No radii were harmed.',
     },
   },
 })

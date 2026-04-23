@@ -1,5 +1,5 @@
 {
-  "name": "@void-ui/storybook",
+  "name": "@null-kit/storybook",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -25,7 +25,7 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@tailwindcss/vite": "^4.2.4",
-    "void-ui": "workspace:*",
+    "null-kit": "workspace:*",
     "tailwindcss": "^4.2.4",
     "typescript": "^5.8.3",
     "vite": "^6.3.4"
