@@ -6,8 +6,11 @@ import postcss from "postcss"
 import postcssJs from "postcss-js"
 import plugin from "tailwindcss/plugin"
 
+import { buildThemeBlocks, parseThemesOption } from "./themes.js"
+
 export interface NullKitOptions {
   exclude?: string | string[]
+  themes?: string
 }
 
 interface SourceFile {
@@ -64,19 +67,39 @@ function toJs(cssString: string) {
 export default plugin.withOptions<NullKitOptions>(
   function nullKitPlugin(options = {}) {
     const exclude = parseExclude(options.exclude)
+    const themeEntries = parseThemesOption(options.themes)
 
     // addBase is the only add* that correctly handles @layer wrappers in CSS-in-JS.
     // addComponents/addUtilities strip or ignore @layer declarations inside their input.
     // Since every CSS file in lib/ already carries its own @layer null-kit.* wrapper,
     // routing everything through addBase preserves the layer structure correctly.
-    return function ({ addBase }) {
+    return function ({ addBase, addVariant }) {
       addBase(toJs(readCss("base/fonts.css")))
       addBase(toJs(readCss("base/animations.css")))
       addBase(toJs(readCss("base/properties.css")))
       addBase(toJs(readCss("base/reset.css")))
       addBase(toJs(readCss("base/rootcolor.css")))
-      addBase(toJs(readCss("themes/light.css")))
-      addBase(toJs(readCss("themes/dark.css")))
+
+      for (const entry of themeEntries) {
+        try {
+          const raw = readCss(`themes/${entry.name}.css`)
+          addBase(toJs(buildThemeBlocks(raw, entry)))
+        } catch {
+          console.warn(`[null-kit] theme "${entry.name}" not found`)
+        }
+      }
+
+      // Register dark: variant based on configured prefersdark theme
+      const prefersEntry = themeEntries.find((e) => e.isPrefersDark)
+      if (prefersEntry) {
+        addVariant("dark", [
+          `[data-theme="${prefersEntry.name}"] &`,
+          `@media (prefers-color-scheme: dark) { :root:not([data-theme]) & }`,
+        ])
+      } else {
+        const darkEntry = themeEntries.find((e) => !e.isDefault) ?? themeEntries[1]
+        if (darkEntry) addVariant("dark", `[data-theme="${darkEntry.name}"] &`)
+      }
 
       for (const { name, css: src } of readGroup("components")) {
         if (!exclude.includes(name)) addBase(toJs(src))
@@ -87,7 +110,18 @@ export default plugin.withOptions<NullKitOptions>(
       }
     }
   },
-  function nullKitConfig(_options = {}) {
+  function nullKitConfig(options = {}) {
+    const themeEntries = parseThemesOption(options?.themes)
+    const prefersEntry = themeEntries.find((e) => e.isPrefersDark)
+
+    if (prefersEntry) {
+      return {
+        darkMode: ["variant", [
+          `[data-theme="${prefersEntry.name}"] &`,
+          `@media (prefers-color-scheme: dark) { :root:not([data-theme]) & }`,
+        ]] as const,
+      }
+    }
     return {}
   }
 )

@@ -28,7 +28,8 @@
       "Bash(git -C /c/dev/design-systems/null-kit status --short)",
       "Bash(pnpm --filter null-kit run build)",
       "Bash(pnpm lint *)",
-      "Bash(pnpm lint:fix)"
+      "Bash(pnpm lint:fix)",
+      "Bash(pnpm --filter null-kit run typecheck)"
     ]
   }
 }

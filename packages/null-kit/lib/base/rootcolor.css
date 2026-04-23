@@ -4,12 +4,4 @@
     color: var(--color-base-content);
   }
 
-  /* Light default: subtle scan-line overlay */
-  body {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0 2px,
-      rgba(0, 0, 0, 0.028) 2px 3px
-    );
-  }
 }

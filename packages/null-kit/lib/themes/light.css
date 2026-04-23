@@ -2,7 +2,6 @@
    Canvas: concrete-0 (#f2f2ee)  ·  Ink: concrete-900 (#000)
    Rule lines: black  ·  Slab shadows: black  ·  Selection: acid
 */
-:root,
 :root[data-theme="light"] {
   color-scheme: light;
 
@@ -50,4 +49,12 @@
 
   --depth: 1;
   --noise: 0;
+}
+
+:root[data-theme="light"] body {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.028) 2px 3px
+  );
 }

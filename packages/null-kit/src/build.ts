@@ -11,6 +11,8 @@ import { build as esbuild } from "esbuild"
 import postcss from "postcss"
 import postcssImport from "postcss-import"
 
+import { buildThemeBlocks, parseThemesOption } from "./themes.js"
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, "..")
 const LIB = path.join(ROOT, "lib")
@@ -52,19 +54,25 @@ async function build(): Promise<void> {
 
   await mkdir(DIST, { recursive: true })
 
-  const [base, themes, components, utilities] = await Promise.all([
+  const defaultEntries = parseThemesOption(undefined)
+  const [base, themeChunks, components, utilities] = await Promise.all([
     readGroup("base"),
-    readGroup("themes"),
+    Promise.all(
+      defaultEntries.map(async (entry) => {
+        const css = await readFile(path.join(LIB, "themes", `${entry.name}.css`), "utf8")
+        return buildThemeBlocks(css, entry)
+      })
+    ),
     readGroup("components"),
     readGroup("utilities"),
   ])
 
-  const all = [base, themes, components, utilities]
+  const all = [base, themeChunks, components, utilities]
 
   const [full, minified, themesOnly] = await Promise.all([
     processCSS(all, [postcssImport({ root: LIB }), autoprefixer()]),
     processCSS(all, [postcssImport({ root: LIB }), autoprefixer(), cssnano({ preset: "default" })]),
-    processCSS([themes], [autoprefixer()]),
+    processCSS([themeChunks], [autoprefixer()]),
     compilePlugins(),
   ])
 
