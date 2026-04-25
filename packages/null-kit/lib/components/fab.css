@@ -1,0 +1,218 @@
+@layer null-kit.components {
+  /* ---- FAB: Floating Action Button ---- */
+  .fab {
+    --fab-size: 56px;
+    --fab-bg: var(--acid);
+    --fab-fg: var(--concrete-900);
+    --fab-border: var(--rule-color, var(--concrete-900));
+    --fab-shadow-color: var(--rule-color, var(--concrete-900));
+
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--fab-size);
+    height: var(--fab-size);
+    font-family: var(--font-mono, monospace);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    border: 3px solid var(--fab-border);
+    background-color: var(--fab-bg);
+    color: var(--fab-fg);
+    box-shadow: 4px 4px 0 0 var(--fab-shadow-color);
+    transition: transform 100ms, box-shadow 100ms, background-color 100ms, color 100ms;
+  }
+
+  .fab:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 0 var(--fab-shadow-color);
+  }
+
+  .fab:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  .fab:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px var(--acid);
+  }
+
+  /* ---- Color variants ---- */
+  .fab-secondary {
+    --fab-bg: var(--magenta);
+    --fab-fg: var(--concrete-0);
+    --fab-border: var(--rule-color, var(--concrete-900));
+    --fab-shadow-color: var(--rule-color, var(--concrete-900));
+  }
+
+  .fab-success {
+    --fab-bg: var(--green);
+    --fab-fg: var(--concrete-900);
+    --fab-border: var(--rule-color, var(--concrete-900));
+    --fab-shadow-color: var(--rule-color, var(--concrete-900));
+  }
+
+  .fab-error {
+    --fab-bg: var(--blood);
+    --fab-fg: var(--concrete-0);
+    --fab-border: var(--blood);
+    --fab-shadow-color: var(--rule-color, var(--concrete-900));
+  }
+
+  .fab-inv {
+    --fab-bg: var(--color-base-content);
+    --fab-fg: var(--color-base-100);
+    --fab-border: var(--color-base-content);
+    --fab-shadow-color: var(--rule-color, var(--concrete-900));
+  }
+
+  /* ---- Size variants ---- */
+  .fab-sm {
+    --fab-size: 44px;
+    font-size: 16px;
+  }
+
+  .fab-lg {
+    --fab-size: 72px;
+    font-size: 28px;
+  }
+
+  /* ---- Position variants (override default bottom-right) ---- */
+  .fab-bottom-left {
+    right: unset;
+    left: 24px;
+  }
+
+  .fab-top-right {
+    bottom: unset;
+    top: 24px;
+  }
+
+  .fab-top-left {
+    bottom: unset;
+    top: 24px;
+    right: unset;
+    left: 24px;
+  }
+
+  /* ---- Speed dial ---- */
+  .fab-group {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  /* Nested .fab loses fixed positioning — group owns it */
+  .fab-group > .fab {
+    position: relative;
+    bottom: unset;
+    right: unset;
+    z-index: unset;
+  }
+
+  .fab-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 8px;
+    opacity: 0;
+    pointer-events: none;
+    translate: 0 8px;
+    transition: opacity 120ms ease, translate 120ms ease;
+  }
+
+  .fab-group:focus-within .fab-actions {
+    opacity: 1;
+    pointer-events: auto;
+    translate: 0 0;
+  }
+
+  /* Action items */
+  .fab-item {
+    --fab-size: 44px;
+    --fab-bg: var(--color-base-100);
+    --fab-fg: var(--color-base-content);
+    --fab-border: var(--rule-color, var(--concrete-900));
+    --fab-shadow-color: var(--rule-color, var(--concrete-900));
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--fab-size);
+    height: var(--fab-size);
+    font-family: var(--font-mono, monospace);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    border: 3px solid var(--fab-border);
+    background-color: var(--fab-bg);
+    color: var(--fab-fg);
+    box-shadow: 4px 4px 0 0 var(--fab-shadow-color);
+    transition: transform 100ms, box-shadow 100ms, background-color 100ms, color 100ms;
+  }
+
+  .fab-item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 0 var(--fab-shadow-color);
+  }
+
+  .fab-item:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  .fab-item:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px var(--acid);
+  }
+
+  /* Position variants for .fab-group */
+  .fab-group.fab-bottom-left {
+    right: unset;
+    left: 24px;
+    align-items: flex-start;
+  }
+
+  .fab-group.fab-top-right {
+    bottom: unset;
+    top: 24px;
+    flex-direction: column;
+  }
+
+  /* Top positions: actions open downward */
+  .fab-group.fab-top-right .fab-actions,
+  .fab-group.fab-top-left .fab-actions {
+    flex-direction: column;
+    translate: 0 -8px;
+  }
+
+  .fab-group.fab-top-right:focus-within .fab-actions,
+  .fab-group.fab-top-left:focus-within .fab-actions {
+    translate: 0 0;
+  }
+
+  .fab-group.fab-top-left {
+    bottom: unset;
+    top: 24px;
+    right: unset;
+    left: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,2 +1,4 @@
 @import "tailwindcss";
-@import "null-kit/css";
+@plugin "null-kit" {
+  themes: light --default, dark --prefersdark;
+}

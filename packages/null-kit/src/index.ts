@@ -10,7 +10,7 @@ import { buildThemeBlocks, parseThemesOption } from "./themes.js"
 
 export interface NullKitOptions {
   exclude?: string | string[]
-  themes?: string
+  themes?: string | string[]
 }
 
 interface SourceFile {
@@ -44,36 +44,37 @@ function parseExclude(opt: NullKitOptions["exclude"]): string[] {
   return opt.split(",").map((s) => s.trim())
 }
 
-/**
- * Convert raw CSS string → CSS-in-JS object for Tailwind v4 plugin API.
- * addBase/addComponents/addUtilities in v4 require CssInJs objects, not strings.
- * postcss-js.objectify handles @layer, @property, @keyframes, @media, etc.
- *
- * @import at-rules are stripped — they must appear before any layers in CSS,
- * so they can't be injected via addBase. Fonts should be loaded separately.
- */
 function toJs(cssString: string) {
   const root = postcss.parse(cssString)
-  // Remove bare @import rules (no block body) — postcss-js mangles their URLs
-  // and they're invalid inside @layer blocks anyway.
+  root.each((node) => {
+    if (node.type === "atrule" && node.name === "import") node.remove()
+  })
+  return postcssJs.objectify(root)
+}
+
+// Strips the outer @layer null-kit.* wrapper so content lands as unlayered
+// styles inside @layer base. Unlayered-in-base wins over other unlayered-in-base
+// content (Tailwind preflight) via specificity: .btn [0,1,0] > * [0,0,0].
+// Tailwind utilities (@layer utilities, top-level) still beat us — correct.
+function toJsStripped(cssString: string) {
+  const root = postcss.parse(cssString)
   root.each((node) => {
     if (node.type === "atrule" && node.name === "import") {
       node.remove()
+    } else if (node.type === "atrule" && node.name === "layer" && node.nodes) {
+      node.replaceWith(...node.nodes)
     }
   })
   return postcssJs.objectify(root)
 }
+
 
 export default plugin.withOptions<NullKitOptions>(
   function nullKitPlugin(options = {}) {
     const exclude = parseExclude(options.exclude)
     const themeEntries = parseThemesOption(options.themes)
 
-    // addBase is the only add* that correctly handles @layer wrappers in CSS-in-JS.
-    // addComponents/addUtilities strip or ignore @layer declarations inside their input.
-    // Since every CSS file in lib/ already carries its own @layer null-kit.* wrapper,
-    // routing everything through addBase preserves the layer structure correctly.
-    return function ({ addBase, addComponents, addUtilities, addVariant }) {
+    return function ({ addBase, addVariant }) {
       addBase(toJs(readCss("base/fonts.css")))
       addBase(toJs(readCss("base/animations.css")))
       addBase(toJs(readCss("base/properties.css")))
@@ -102,11 +103,11 @@ export default plugin.withOptions<NullKitOptions>(
       }
 
       for (const { name, css: src } of readGroup("components")) {
-        if (!exclude.includes(name)) addComponents(toJs(src))
+        if (!exclude.includes(name)) addBase(toJsStripped(src))
       }
 
       for (const { name, css: src } of readGroup("utilities")) {
-        if (!exclude.includes(name)) addUtilities(toJs(src))
+        if (!exclude.includes(name)) addBase(toJsStripped(src))
       }
     }
   },

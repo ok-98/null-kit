@@ -8,8 +8,12 @@ export interface ThemeEntry {
 
 const DEFAULT_THEMES = "light --default, dark --prefersdark"
 
-export function parseThemesOption(input: string | undefined): ThemeEntry[] {
-  const str = input ?? DEFAULT_THEMES
+export function parseThemesOption(input: string | string[] | undefined): ThemeEntry[] {
+  const str = input == null
+    ? DEFAULT_THEMES
+    : Array.isArray(input)
+      ? input.join(",")
+      : String(input)
   return str
     .split(",")
     .map((part) => {
