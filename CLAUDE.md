@@ -208,6 +208,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Accordion | `lib/components/accordion.css` | `.accordion` `-plus` `-primary` `-secondary` `-info` `-success` `-warning` `-error` · `.accordion-title` `.accordion-content` | stable |
 | Stat | `lib/components/stat.css` | `.stats` `-vertical` `-slab` `-inv` · `.stat` `.stat-title` `.stat-value` `.stat-desc` `.stat-figure` · `.stat-value-primary/secondary/success/error/info/warning` | stable |
 | Skeleton | `lib/components/skeleton.css` | `.skeleton` `.skeleton-pulse` | stable |
+| Divider | `lib/components/divider.css` | `.divider` `-vertical` `-start` `-end` `-primary` `-secondary` `-success` `-error` `-info` `-warning` | stable |
 
 ## Utilities
 

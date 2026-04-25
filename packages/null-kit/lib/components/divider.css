@@ -1,0 +1,54 @@
+@layer null-kit.components {
+  .divider {
+    --divider-color: var(--rule-color, var(--color-base-content));
+    --divider-thickness: 3px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 1rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--divider-color);
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: var(--divider-thickness);
+    background-color: var(--divider-color);
+  }
+
+  /* ---- Vertical ---- */
+  .divider-vertical {
+    flex-direction: column;
+    margin-inline: 1rem;
+    margin-block: 0;
+    align-self: stretch;
+  }
+
+  .divider-vertical::before,
+  .divider-vertical::after {
+    height: unset;
+    width: var(--divider-thickness);
+    flex: 1;
+  }
+
+  /* ---- Label position variants ---- */
+  .divider-start::before { flex: 0 0 0; }
+  .divider-end::after    { flex: 0 0 0; }
+
+  /* ---- Color variants ---- */
+  .divider-primary   { --divider-color: var(--acid); }
+  .divider-secondary { --divider-color: var(--magenta); }
+  .divider-success   { --divider-color: var(--green); }
+  .divider-error     { --divider-color: var(--blood); }
+  .divider-info      { --divider-color: var(--cyan); }
+  .divider-warning   { --divider-color: var(--amber); }
+}
