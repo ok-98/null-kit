@@ -1,0 +1,33 @@
+@layer null-kit.components {
+  /* Sharp horizontal sweep — distinct from base `scan` (vertical bg-position scroll) */
+  @keyframes skeleton-sweep {
+    0%   { background-position: 200% center; }
+    100% { background-position: -100% center; }
+  }
+
+  .skeleton {
+    --skeleton-base: color-mix(in srgb, var(--color-base-content) 12%, var(--color-base-100));
+    --skeleton-shine: color-mix(in srgb, var(--color-base-content) 3%, var(--color-base-100));
+
+    display: block;
+    background-color: var(--skeleton-base);
+    background-image: linear-gradient(
+      105deg,
+      transparent 40%,
+      var(--skeleton-shine) 50%,
+      transparent 60%
+    );
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    animation: skeleton-sweep 1.6s linear infinite;
+    pointer-events: none;
+    user-select: none;
+    color: transparent;
+  }
+
+  /* Reuses base `blink` keyframe — glitchy flicker instead of smooth shimmer */
+  .skeleton-pulse {
+    background-image: none;
+    animation: blink 1.2s step-end infinite;
+  }
+}
