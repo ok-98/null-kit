@@ -1,0 +1,67 @@
+@layer null-kit.components {
+  /*
+   * Layout trick: flex-direction row-reverse so DOM order 1..N maps to visual right-to-left.
+   * CSS `~` sibling selector then naturally fills leftward (higher values) on hover/check.
+   * :not(:hover) on container hides checked state while previewing hover — clean UX.
+   */
+  .rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 4px;
+  }
+
+  .rating-item {
+    --rating-size: 24px;
+    --rating-color: var(--rule-color, var(--color-base-content));
+    --rating-fill: var(--acid);
+
+    appearance: none;
+    -webkit-appearance: none;
+    width: var(--rating-size);
+    height: var(--rating-size);
+    margin: 0;
+    cursor: pointer;
+    background-color: transparent;
+    border: 3px solid var(--rating-color);
+    transition: background-color 80ms, border-color 80ms;
+  }
+
+  .rating-item:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px var(--acid);
+  }
+
+  /* Checked state — only shown when container not being hovered */
+  .rating:not(:hover) .rating-item:checked,
+  .rating:not(:hover) .rating-item:checked ~ .rating-item {
+    background-color: var(--rating-fill);
+    border-color: var(--rating-fill);
+  }
+
+  /* Hover preview — fills hovered item + all following siblings (= visually higher values) */
+  .rating-item:hover,
+  .rating-item:hover ~ .rating-item {
+    background-color: var(--rating-fill);
+    border-color: var(--rating-fill);
+  }
+
+  /* Disabled */
+  .rating:has(.rating-item:disabled) {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* ---- Size variants ---- */
+  .rating-xs .rating-item { --rating-size: 16px; }
+  .rating-sm .rating-item { --rating-size: 20px; }
+  .rating-lg .rating-item { --rating-size: 32px; }
+  .rating-xl .rating-item { --rating-size: 40px; }
+
+  /* ---- Color variants ---- */
+  .rating-primary   .rating-item { --rating-fill: var(--acid); }
+  .rating-secondary .rating-item { --rating-fill: var(--magenta); }
+  .rating-success   .rating-item { --rating-fill: var(--green); }
+  .rating-error     .rating-item { --rating-fill: var(--blood); }
+  .rating-info      .rating-item { --rating-fill: var(--cyan); }
+  .rating-warning   .rating-item { --rating-fill: var(--amber); }
+}

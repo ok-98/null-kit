@@ -209,6 +209,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Stat | `lib/components/stat.css` | `.stats` `-vertical` `-slab` `-inv` · `.stat` `.stat-title` `.stat-value` `.stat-desc` `.stat-figure` · `.stat-value-primary/secondary/success/error/info/warning` | stable |
 | Skeleton | `lib/components/skeleton.css` | `.skeleton` `.skeleton-pulse` | stable |
 | Divider | `lib/components/divider.css` | `.divider` `-vertical` `-start` `-end` `-primary` `-secondary` `-success` `-error` `-info` `-warning` | stable |
+| Rating | `lib/components/rating.css` | `.rating` `-xs` `-sm` `-lg` `-xl` `-primary` `-secondary` `-success` `-error` `-info` `-warning` · `.rating-item` | stable |
 
 ## Utilities
 
