@@ -206,6 +206,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Loading | `lib/components/loading.css` | `.loading` `-spin` `-ring` `-pulse` `-dots` `-bars` `-scan` · `-xs` `-sm` `-lg` `-xl` | stable |
 | FAB | `lib/components/fab.css` | `.fab` `-secondary` `-success` `-error` `-inv` `-sm` `-lg` `-bottom-left` `-top-right` `-top-left` · `.fab-group` `.fab-actions` `.fab-item` | stable |
 | Accordion | `lib/components/accordion.css` | `.accordion` `-plus` `-primary` `-secondary` `-info` `-success` `-warning` `-error` · `.accordion-title` `.accordion-content` | stable |
+| Stat | `lib/components/stat.css` | `.stats` `-vertical` `-slab` `-inv` · `.stat` `.stat-title` `.stat-value` `.stat-desc` `.stat-figure` · `.stat-value-primary/secondary/success/error/info/warning` | stable |
 
 ## Utilities
 

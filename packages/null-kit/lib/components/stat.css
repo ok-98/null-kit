@@ -1,0 +1,104 @@
+@layer null-kit.components {
+  /* ---- Stats container ---- */
+  .stats {
+    --stats-border: var(--rule-color, var(--color-base-content));
+    --stats-bg: var(--color-base-100);
+
+    display: inline-flex;
+    background-color: var(--stats-bg);
+    border: 3px solid var(--stats-border);
+    overflow: hidden;
+  }
+
+  .stats-vertical {
+    flex-direction: column;
+  }
+
+  /* ---- Individual stat ---- */
+  .stat {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    row-gap: 4px;
+    padding: 20px 28px;
+    flex: 1;
+  }
+
+  /* Divider between stats */
+  .stats:not(.stats-vertical) > .stat + .stat {
+    border-inline-start: 3px solid var(--stats-border);
+  }
+
+  .stats-vertical > .stat + .stat {
+    border-block-start: 3px solid var(--stats-border);
+  }
+
+  /* When figure is present, shift to two-column grid */
+  .stat:has(.stat-figure) {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto auto;
+    column-gap: 20px;
+  }
+
+  /* ---- Stat parts ---- */
+  .stat-title {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    grid-column: 1;
+  }
+
+  .stat-value {
+    font-family: var(--font-mono, monospace);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-base-content);
+    grid-column: 1;
+  }
+
+  .stat-desc {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    opacity: 0.55;
+    grid-column: 1;
+  }
+
+  /* Figure spans all rows, right column */
+  .stat-figure {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    font-size: 2rem;
+    line-height: 1;
+    opacity: 0.75;
+  }
+
+  /* ---- Value color variants ---- */
+  .stat-value-primary   { color: var(--acid); }
+  .stat-value-secondary { color: var(--magenta); }
+  .stat-value-success   { color: var(--green); }
+  .stat-value-error     { color: var(--blood); }
+  .stat-value-info      { color: var(--cyan); }
+  .stat-value-warning   { color: var(--amber); }
+
+  /* ---- Container variants ---- */
+  .stats-slab {
+    box-shadow: var(--shadow-slab);
+  }
+
+  .stats-inv {
+    --stats-bg: var(--color-base-content);
+    --stats-border: var(--color-base-content);
+    color: var(--color-base-100);
+  }
+
+  .stats-inv .stat-value {
+    color: var(--color-base-100);
+  }
+}
