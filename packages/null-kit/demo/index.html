@@ -739,6 +739,97 @@
   </div>
 </section>
 
+<!-- ================================================================
+     010 — ACCORDION
+     ================================================================ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">010</div>
+    <h2 class="section-title">Accordion</h2>
+    <div class="section-meta"><span class="cap">DETAILS / SUMMARY · CSS ONLY · JOIN GROUP</span></div>
+  </div>
+
+  <!-- Basic -->
+  <div class="panel mt-6">
+    <div class="labelbar"><span>◆ BASIC</span></div>
+    <div class="p-8" style="display:flex;flex-direction:column;gap:16px;max-width:600px;">
+      <details class="accordion">
+        <summary class="accordion-title">SYS.INFO // NODE STATUS</summary>
+        <div class="accordion-content">All nodes operational. Last sync: 03:41:22 UTC. No anomalies detected in sector 7.</div>
+      </details>
+      <details class="accordion" open>
+        <summary class="accordion-title">SYS.INFO // PROCESS LIST</summary>
+        <div class="accordion-content">null-core: running · signal-daemon: idle · threat-scanner: active · entropy-sink: standby</div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Joined group -->
+  <div class="panel mt-6">
+    <div class="labelbar"><span>◆ JOINED GROUP</span><span>.join.join-vertical</span></div>
+    <div class="p-8" style="max-width:600px;">
+      <div class="join join-vertical" style="width:100%;">
+        <details class="accordion">
+          <summary class="accordion-title">CHAPTER 01 — INITIALIZATION</summary>
+          <div class="accordion-content">Boot sequence complete. All subsystems nominal. Awaiting operator input.</div>
+        </details>
+        <details class="accordion">
+          <summary class="accordion-title">CHAPTER 02 — SIGNAL ACQUISITION</summary>
+          <div class="accordion-content">Signal locked on 3 of 4 channels. Channel D degraded — interference pattern detected.</div>
+        </details>
+        <details class="accordion" open>
+          <summary class="accordion-title">CHAPTER 03 — EXECUTION</summary>
+          <div class="accordion-content">Primary directive loaded. Awaiting final authorization. Timer: 00:04:12</div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plus variant -->
+  <div class="panel mt-6">
+    <div class="labelbar"><span>◆ PLUS / MINUS VARIANT</span><span>.accordion-plus</span></div>
+    <div class="p-8" style="max-width:600px;">
+      <div class="join join-vertical" style="width:100%;">
+        <details class="accordion accordion-plus">
+          <summary class="accordion-title">WHAT IS NULL//CORE?</summary>
+          <div class="accordion-content">A brutalist CSS-only design system built on Tailwind v4. No JS. No border radius. Maximum signal.</div>
+        </details>
+        <details class="accordion accordion-plus" open>
+          <summary class="accordion-title">WHY NO BORDER RADIUS?</summary>
+          <div class="accordion-content">Rounded corners signal softness. Null-kit communicates precision, structure, and authority. Hard edges only.</div>
+        </details>
+        <details class="accordion accordion-plus">
+          <summary class="accordion-title">HOW TO INSTALL?</summary>
+          <div class="accordion-content"><code>pnpm add null-kit</code> then <code>@plugin "null-kit"</code> in your CSS.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color variants -->
+  <div class="panel mt-6">
+    <div class="labelbar"><span>◆ COLOR VARIANTS</span></div>
+    <div class="p-8" style="display:flex;flex-direction:column;gap:12px;max-width:600px;">
+      <details class="accordion accordion-primary">
+        <summary class="accordion-title">PRIMARY — ACID</summary>
+        <div class="accordion-content">Acid border. Themed shadow in dark mode.</div>
+      </details>
+      <details class="accordion accordion-secondary">
+        <summary class="accordion-title">SECONDARY — MAGENTA</summary>
+        <div class="accordion-content">Magenta border. High-alert aesthetic.</div>
+      </details>
+      <details class="accordion accordion-info">
+        <summary class="accordion-title">INFO — CYAN</summary>
+        <div class="accordion-content">Cyan border. Terminal glow reference.</div>
+      </details>
+      <details class="accordion accordion-error">
+        <summary class="accordion-title">ERROR — BLOOD</summary>
+        <div class="accordion-content">Critical state. Blood red border.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- ================================================================

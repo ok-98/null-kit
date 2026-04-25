@@ -1,0 +1,101 @@
+@layer null-kit.components {
+  /* ---- Accordion: <details> / <summary> ---- */
+  .accordion {
+    --accordion-bg: var(--color-base-100);
+    --accordion-border: var(--rule-color, var(--color-base-content));
+    --accordion-fg: var(--color-base-content);
+
+    border: 3px solid var(--accordion-border);
+    background-color: var(--accordion-bg);
+    color: var(--accordion-fg);
+    overflow: hidden;
+  }
+
+  .accordion-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 14px 18px;
+    font-family: var(--font-mono, monospace);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 80ms, color 80ms;
+  }
+
+  /* Remove browser default triangle */
+  .accordion-title::-webkit-details-marker { display: none; }
+  .accordion-title::marker { display: none; }
+
+  .accordion-title:hover {
+    background-color: var(--accordion-border);
+    color: var(--accordion-bg);
+  }
+
+  /* Arrow indicator — default variant */
+  .accordion-title::after {
+    content: '▶';
+    font-size: 10px;
+    flex-shrink: 0;
+    transition: transform 200ms ease;
+  }
+
+  .accordion[open] > .accordion-title::after {
+    transform: rotate(90deg);
+  }
+
+  .accordion-content {
+    padding: 16px 18px;
+    border-top: 3px solid var(--accordion-border);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .accordion-content > *:first-child { margin-top: 0; }
+  .accordion-content > *:last-child { margin-bottom: 0; }
+
+  /* ---- Plus/minus variant ---- */
+  .accordion-plus > .accordion-title::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
+    transition: none;
+  }
+
+  .accordion-plus[open] > .accordion-title::after {
+    content: '−';
+    transform: none;
+  }
+
+  /* ---- Color variants ---- */
+  .accordion-primary {
+    --accordion-border: var(--acid);
+  }
+
+  .accordion-secondary {
+    --accordion-border: var(--magenta);
+  }
+
+  .accordion-info {
+    --accordion-border: var(--cyan);
+  }
+
+  .accordion-success {
+    --accordion-border: var(--green);
+  }
+
+  .accordion-warning {
+    --accordion-border: var(--amber);
+  }
+
+  .accordion-error {
+    --accordion-border: var(--blood);
+  }
+}
