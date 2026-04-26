@@ -1,5 +1,11 @@
 # null-kit
 
+## 0.0.4
+
+### Patch Changes
+
+- ff68386: refactor css properties
+
 ## 0.0.3
 
 ### Patch Changes
