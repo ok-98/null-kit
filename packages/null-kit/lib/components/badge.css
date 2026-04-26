@@ -48,9 +48,9 @@
   }
 
   .badge-off {
-    --badge-bg: var(--concrete-700, #0e0e0d);
-    --badge-fg: var(--concrete-200, #a8a89f);
-    --badge-border: var(--concrete-400, #4a4a42);
+    --badge-bg: var(--concrete-700);
+    --badge-fg: var(--concrete-200);
+    --badge-border: var(--concrete-400);
   }
 
   /* Neutral (idle) — just default with a cyan dot */

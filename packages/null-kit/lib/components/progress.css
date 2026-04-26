@@ -3,7 +3,7 @@
   .progress {
     --progress-bg: var(--color-base-100);
     --progress-border: var(--rule-color, var(--color-base-content));
-    --progress-fill-a: var(--concrete-900, #000);
+    --progress-fill-a: var(--concrete-900);
     --progress-fill-b: var(--acid);
 
     appearance: none;
@@ -85,7 +85,7 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) .progress {
-      --progress-fill-a: var(--concrete-700, #0e0e0d);
+      --progress-fill-a: var(--concrete-700);
       --progress-border: var(--progress-fill-b);
     }
   }

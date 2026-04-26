@@ -56,7 +56,7 @@
   }
 
   .avatar-online::after  { background-color: var(--acid); }
-  .avatar-offline::after { background-color: var(--concrete-400, #4a4a42); }
+  .avatar-offline::after { background-color: var(--concrete-400); }
 
   /* Size variants */
   .avatar-xs { --avatar-size: 1.5rem; --avatar-status-size: 0.5rem; }

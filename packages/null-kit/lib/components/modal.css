@@ -3,7 +3,7 @@
   .modal {
     --modal-bg: var(--color-base-100);
     --modal-border: var(--rule-color, var(--color-base-content));
-    --modal-backdrop: oklch(0% 0 0 / 0.5);
+    --modal-backdrop: color-mix(in srgb, var(--concrete-900) 50%, transparent);
     --modal-max-width: 32rem;
     --modal-p: 24px;
     --modal-shadow: var(--shadow-slab-lg);
@@ -56,7 +56,7 @@
   .modal-desc {
     font-family: var(--font-mono, monospace);
     font-size: 13px;
-    color: var(--concrete-400, #4a4a42);
+    color: var(--concrete-400);
   }
 
   .modal-actions {
@@ -100,7 +100,7 @@
 
   /* Dark modal */
   :root[data-theme="dark"] .modal-desc {
-    color: var(--concrete-200, #a8a89f);
+    color: var(--concrete-200);
   }
 
   @keyframes modal-in {

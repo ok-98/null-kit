@@ -72,7 +72,7 @@ Use the theme plugin to define custom themes:
   default: true;
   color-scheme: "light";
   --color-primary: #c6ff00;
-  --color-accent: #ff00a8;
+  --color-secondary: #ff00a8;
 }
 ```
 

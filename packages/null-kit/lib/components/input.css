@@ -4,7 +4,7 @@
     --input-fg: var(--color-base-content);
     --input-border: var(--rule-color, var(--color-base-content));
     --input-focus-shadow: inset 0 0 0 3px var(--acid);
-    --input-placeholder: var(--concrete-300, #76766c);
+    --input-placeholder: var(--concrete-300);
 
     display: block;
     width: 100%;

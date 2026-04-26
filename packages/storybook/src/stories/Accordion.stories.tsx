@@ -22,7 +22,9 @@ export const Open: Story = {
   render: () => (
     <details className="accordion" open style={{ width: 480 }}>
       <summary className="accordion-title">SYS.INFO // PROCESS LIST</summary>
-      <div className="accordion-content">null-core: running · signal-daemon: idle · threat-scanner: active</div>
+      <div className="accordion-content">
+        null-core: running · signal-daemon: idle · threat-scanner: active
+      </div>
     </details>
   ),
 }
@@ -30,17 +32,19 @@ export const Open: Story = {
 export const JoinedGroup: Story = {
   render: () => (
     <div className="join join-vertical" style={{ width: 480 }}>
-      <details className="accordion">
+      <details className="accordion" name="accordion-group-name">
         <summary className="accordion-title">CHAPTER 01 — INITIALIZATION</summary>
         <div className="accordion-content">Boot sequence complete. All subsystems nominal.</div>
       </details>
-      <details className="accordion">
+      <details className="accordion" name="accordion-group-name">
         <summary className="accordion-title">CHAPTER 02 — SIGNAL ACQUISITION</summary>
         <div className="accordion-content">Signal locked on 3 of 4 channels.</div>
       </details>
-      <details className="accordion" open>
+      <details className="accordion" name="accordion-group-name" open>
         <summary className="accordion-title">CHAPTER 03 — EXECUTION</summary>
-        <div className="accordion-content">Primary directive loaded. Awaiting final authorization.</div>
+        <div className="accordion-content">
+          Primary directive loaded. Awaiting final authorization.
+        </div>
       </details>
     </div>
   ),
@@ -49,17 +53,23 @@ export const JoinedGroup: Story = {
 export const PlusMinus: Story = {
   render: () => (
     <div className="join join-vertical" style={{ width: 480 }}>
-      <details className="accordion accordion-plus">
+      <details className="accordion accordion-plus" name="accordion-group-name">
         <summary className="accordion-title">WHAT IS NULL//CORE?</summary>
-        <div className="accordion-content">A brutalist CSS-only design system. No JS. No border radius.</div>
+        <div className="accordion-content">
+          A brutalist CSS-only design system. No JS. No border radius.
+        </div>
       </details>
-      <details className="accordion accordion-plus" open>
+      <details className="accordion accordion-plus" name="accordion-group-name" open>
         <summary className="accordion-title">WHY NO BORDER RADIUS?</summary>
-        <div className="accordion-content">Hard edges signal precision. Null-kit communicates structure and authority.</div>
+        <div className="accordion-content">
+          Hard edges signal precision. Null-kit communicates structure and authority.
+        </div>
       </details>
-      <details className="accordion accordion-plus">
+      <details className="accordion accordion-plus" name="accordion-group-name">
         <summary className="accordion-title">HOW TO INSTALL?</summary>
-        <div className="accordion-content"><code>pnpm add null-kit</code> then <code>@plugin "null-kit"</code> in your CSS.</div>
+        <div className="accordion-content">
+          <code>pnpm add null-kit</code> then <code>@plugin "null-kit"</code> in your CSS.
+        </div>
       </details>
     </div>
   ),

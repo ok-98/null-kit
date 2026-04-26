@@ -24,8 +24,6 @@
   .bg-primary-content   { background-color: var(--color-primary-content); }
   .bg-secondary         { background-color: var(--color-secondary); }
   .bg-secondary-content { background-color: var(--color-secondary-content); }
-  .bg-accent            { background-color: var(--color-accent); }
-  .bg-accent-content    { background-color: var(--color-accent-content); }
   .bg-neutral           { background-color: var(--color-neutral); }
   .bg-neutral-content   { background-color: var(--color-neutral-content); }
 
@@ -47,6 +45,7 @@
 
   /* Raw accent colors — theme-invariant */
   .bg-acid              { background-color: var(--acid); }
+  .bg-green             { background-color: var(--green); }
   .bg-magenta           { background-color: var(--magenta); }
   .bg-cyan              { background-color: var(--cyan); }
   .bg-amber             { background-color: var(--amber); }
@@ -73,8 +72,6 @@
   .text-primary-content   { color: var(--color-primary-content); }
   .text-secondary         { color: var(--color-secondary); }
   .text-secondary-content { color: var(--color-secondary-content); }
-  .text-accent            { color: var(--color-accent); }
-  .text-accent-content    { color: var(--color-accent-content); }
   .text-neutral           { color: var(--color-neutral); }
   .text-neutral-content   { color: var(--color-neutral-content); }
 
@@ -94,6 +91,7 @@
   .text-base-content      { color: var(--color-base-content); }
 
   .text-acid              { color: var(--acid); }
+  .text-green             { color: var(--green); }
   .text-magenta           { color: var(--magenta); }
   .text-cyan              { color: var(--cyan); }
   .text-amber             { color: var(--amber); }
@@ -119,7 +117,6 @@
   .border-primary-content   { border-color: var(--color-primary-content); }
   .border-secondary         { border-color: var(--color-secondary); }
   .border-secondary-content { border-color: var(--color-secondary-content); }
-  .border-accent            { border-color: var(--color-accent); }
   .border-neutral           { border-color: var(--color-neutral); }
 
   .border-success           { border-color: var(--color-success); }
@@ -137,6 +134,7 @@
   .border-rule              { border-color: var(--rule-color); }
 
   .border-acid              { border-color: var(--acid); }
+  .border-green             { border-color: var(--green); }
   .border-magenta           { border-color: var(--magenta); }
   .border-cyan              { border-color: var(--cyan); }
   .border-amber             { border-color: var(--amber); }
@@ -160,7 +158,6 @@
 
   .ring-primary    { outline: 3px solid var(--color-primary);   outline-offset: 0; }
   .ring-secondary  { outline: 3px solid var(--color-secondary); outline-offset: 0; }
-  .ring-accent     { outline: 3px solid var(--color-accent);    outline-offset: 0; }
   .ring-success    { outline: 3px solid var(--color-success);   outline-offset: 0; }
   .ring-warning    { outline: 3px solid var(--color-warning);   outline-offset: 0; }
   .ring-warn       { outline: 3px solid var(--color-warning);   outline-offset: 0; }
@@ -168,6 +165,7 @@
   .ring-info       { outline: 3px solid var(--color-info);      outline-offset: 0; }
   .ring-rule       { outline: 3px solid var(--rule-color);      outline-offset: 0; }
   .ring-acid       { outline: 3px solid var(--acid);    outline-offset: 0; }
+  .ring-green      { outline: 3px solid var(--green);   outline-offset: 0; }
   .ring-magenta    { outline: 3px solid var(--magenta); outline-offset: 0; }
   .ring-cyan       { outline: 3px solid var(--cyan);    outline-offset: 0; }
   .ring-amber      { outline: 3px solid var(--amber);   outline-offset: 0; }
@@ -184,13 +182,13 @@
 
   .fill-primary    { fill: var(--color-primary); }
   .fill-secondary  { fill: var(--color-secondary); }
-  .fill-accent     { fill: var(--color-accent); }
   .fill-success    { fill: var(--color-success); }
   .fill-warning    { fill: var(--color-warning); }
   .fill-error      { fill: var(--color-error); }
   .fill-info       { fill: var(--color-info); }
   .fill-base-content { fill: var(--color-base-content); }
   .fill-acid       { fill: var(--acid); }
+  .fill-green      { fill: var(--green); }
   .fill-magenta    { fill: var(--magenta); }
   .fill-cyan       { fill: var(--cyan); }
   .fill-amber      { fill: var(--amber); }
@@ -200,13 +198,13 @@
 
   .stroke-primary  { stroke: var(--color-primary); }
   .stroke-secondary { stroke: var(--color-secondary); }
-  .stroke-accent   { stroke: var(--color-accent); }
   .stroke-success  { stroke: var(--color-success); }
   .stroke-warning  { stroke: var(--color-warning); }
   .stroke-error    { stroke: var(--color-error); }
   .stroke-info     { stroke: var(--color-info); }
   .stroke-base-content { stroke: var(--color-base-content); }
   .stroke-acid     { stroke: var(--acid); }
+  .stroke-green    { stroke: var(--green); }
   .stroke-magenta  { stroke: var(--magenta); }
   .stroke-cyan     { stroke: var(--cyan); }
   .stroke-amber    { stroke: var(--amber); }

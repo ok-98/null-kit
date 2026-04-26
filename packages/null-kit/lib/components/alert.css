@@ -1,7 +1,7 @@
 /* Alert — 3-column grid: [48px icon | 1fr content | 48px close] */
 @layer null-kit.components {
   .alert {
-    --alert-icon-bg: var(--concrete-100, #c9c9c1);
+    --alert-icon-bg: var(--concrete-100);
     --alert-icon-fg: var(--concrete-900);
     --alert-border: var(--rule-color, var(--concrete-900));
 
@@ -37,7 +37,7 @@
   }
 
   .alert-desc {
-    color: var(--concrete-400, #4a4a42);
+    color: var(--concrete-400);
     font-size: 13px;
   }
 
@@ -95,7 +95,7 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) .alert-desc {
-      color: var(--concrete-100, #c9c9c1);
+      color: var(--concrete-100);
     }
     :root:not([data-theme]) .alert-success   { --alert-border: var(--green); }
     :root:not([data-theme]) .alert-warning   { --alert-border: var(--amber); }

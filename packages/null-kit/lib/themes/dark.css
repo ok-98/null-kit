@@ -14,14 +14,12 @@
   --color-primary-content: var(--concrete-900);
   --color-secondary: var(--magenta);
   --color-secondary-content: var(--concrete-0);
-  --color-accent: var(--cyan);
-  --color-accent-content: var(--concrete-900);
   --color-neutral: var(--concrete-0);
   --color-neutral-content: var(--concrete-900);
 
   --color-base-100: var(--concrete-800);
-  --color-base-200: var(--concrete-700);
-  --color-base-300: var(--concrete-600);
+  --color-base-200: var(--concrete-600);
+  --color-base-300: var(--concrete-500);
   --color-base-content: var(--concrete-0);
 
   --color-info: var(--cyan);

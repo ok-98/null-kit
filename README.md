@@ -66,15 +66,23 @@ Theme switching: `<html data-theme="dark">` — no JS needed.
 | Breadcrumb | `lib/components/breadcrumb.css` | `.breadcrumb` | stable |
 | Dropdown | `lib/components/dropdown.css` | `.dropdown-content` `.dropdown-end` `.dropdown-top` `.dropdown-item-active` `.dropdown-divider` | stable |
 | Loading | `lib/components/loading.css` | `.loading` `-spin` `-ring` `-pulse` `-dots` `-bars` `-scan` · `-xs` `-sm` `-lg` `-xl` | stable |
+| FAB | `lib/components/fab.css` | `.fab` `-secondary` `-success` `-error` `-inv` `-sm` `-lg` `-bottom-left` `-top-right` `-top-left` · `.fab-group` `.fab-actions` `.fab-item` | stable |
+| Accordion | `lib/components/accordion.css` | `.accordion` `-plus` `-primary` `-secondary` `-info` `-success` `-warning` `-error` · `> summary` (native) `.accordion-content` | stable |
+| Stat | `lib/components/stat.css` | `.stats` `-vertical` `-slab` `-inv` · `.stat` `.stat-title` `.stat-value` `.stat-desc` `.stat-figure` · `.stat-value-primary/secondary/success/error/info/warning` | stable |
+| Skeleton | `lib/components/skeleton.css` | `.skeleton` `.skeleton-pulse` | stable |
+| Divider | `lib/components/divider.css` | `.divider` `-vertical` `-start` `-end` `-primary` `-secondary` `-success` `-error` `-info` `-warning` | stable |
+| Rating | `lib/components/rating.css` | `.rating` `-xs` `-sm` `-lg` `-xl` `-primary` `-secondary` `-success` `-error` `-info` `-warning` · `.rating-item` | stable |
 
 ## Utilities
 
 | Utility | File | Classes |
 |---|---|---|
+| Colors | `lib/utilities/colors.css` | `.bg-{color}` `.text-{color}` `.border-{color}` `.ring-{color}` `.fill-{color}` `.stroke-{color}` — all semantic tokens + raw accents + concrete ramp |
 | Glitch | `lib/utilities/glitch.css` | `.glitch` (needs `data-text`) · `.stroke-text` · `.animate-blink/marquee/glitch1/glitch2/crt` |
 | Scanlines | `lib/utilities/scanlines.css` | `.scanlines` (::after overlay) · `.noise` (::before texture) |
 | Hatched | `lib/utilities/hatched.css` | `.hatched` (45° diagonal lines, light: black, dark: acid) |
 | Join | `lib/utilities/join.css` | `.join` `.join-vertical` |
+| Radius | `lib/utilities/radius.css` | All map to `0` per zero-radius policy |
 | Glass | `lib/utilities/glass.css` | `.glass` |
 
 ## Design Tokens

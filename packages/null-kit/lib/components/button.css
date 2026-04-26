@@ -84,7 +84,7 @@
   .btn-ghost {
     --btn-bg: transparent;
     --btn-fg: var(--color-base-content);
-    --btn-border: var(--concrete-400, #4a4a42);
+    --btn-border: var(--concrete-400);
     --btn-shadow-color: transparent;
     box-shadow: none;
   }
@@ -134,7 +134,7 @@
   }
 
   .btn-link:hover {
-    --btn-fg: var(--acid);
+    --btn-fg: var(--color-secondary);
     transform: none;
     box-shadow: none;
     text-decoration: underline;
