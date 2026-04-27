@@ -29,7 +29,8 @@
       "Bash(pnpm --filter null-kit run build)",
       "Bash(pnpm lint *)",
       "Bash(pnpm lint:fix)",
-      "Bash(pnpm --filter null-kit run typecheck)"
+      "Bash(pnpm --filter null-kit run typecheck)",
+      "Bash(node --input-type=module)"
     ]
   }
 }
