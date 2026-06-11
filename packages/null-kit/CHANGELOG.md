@@ -1,5 +1,11 @@
 # null-kit
 
+## 0.0.5
+
+### Patch Changes
+
+- b39af76: Mark `postcss` and `postcss-js` as external in the build script so they are not bundled into the plugin output
+
 ## 0.0.4
 
 ### Patch Changes
