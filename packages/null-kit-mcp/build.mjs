@@ -10,5 +10,5 @@ await esbuild.build({
     js: '#!/usr/bin/env node',
   },
   target: 'node18',
-  external: ['@modelcontextprotocol/sdk', 'zod', /^node:/],
+  external: ['@modelcontextprotocol/sdk', 'zod', 'node:*'],
 });

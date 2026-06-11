@@ -1,0 +1,652 @@
+export type ComponentCSSVars = Record<string, string>;
+
+export type Component = {
+  name: string;
+  baseClass: string;
+  cssVars: ComponentCSSVars;
+  variants: string[];
+  modifiers: string[];
+  description: string;
+  usageExample: string;
+};
+
+export type Token = {
+  name: string;
+  value: string;
+  description: string;
+};
+
+export type TokenGroup = {
+  group: 'accents' | 'concrete' | 'semantic' | 'shadows' | 'fonts';
+  tokens: Token[];
+};
+
+export const COMPONENTS: Component[] = [
+  {
+    name: 'accordion',
+    baseClass: '.accordion',
+    cssVars: {
+      '--accordion-bg': 'var(--color-base-100)',
+      '--accordion-title-bg': 'var(--color-base-200)',
+      '--accordion-border': 'var(--rule-color, var(--color-base-content))',
+      '--accordion-fg': 'var(--color-base-content)',
+    },
+    variants: [
+      '.accordion-primary',
+      '.accordion-secondary',
+      '.accordion-info',
+      '.accordion-success',
+      '.accordion-warning',
+      '.accordion-error',
+      '.accordion-plus',
+    ],
+    modifiers: [],
+    description: 'Native details/summary accordion. No JS required.',
+    usageExample:
+      '<details class="accordion"><summary>Title</summary><div class="accordion-content">Content</div></details>',
+  },
+  {
+    name: 'alert',
+    baseClass: '.alert',
+    cssVars: {
+      '--alert-icon-bg': 'var(--concrete-100)',
+      '--alert-icon-fg': 'var(--concrete-900)',
+      '--alert-border': 'var(--rule-color, var(--concrete-900))',
+    },
+    variants: [
+      '.alert-success',
+      '.alert-warning',
+      '.alert-error',
+      '.alert-info',
+      '.alert-secondary',
+    ],
+    modifiers: [],
+    description: 'Alert/notification banner with optional icon slot.',
+    usageExample:
+      '<div class="alert alert-success"><span>Operation completed.</span></div>',
+  },
+  {
+    name: 'avatar',
+    baseClass: '.avatar',
+    cssVars: {
+      '--avatar-size': '3rem',
+      '--avatar-ring-color': 'var(--color-primary)',
+      '--avatar-ring-width': '2px',
+      '--avatar-ring-offset': '2px',
+      '--avatar-status-size': '0.75rem',
+    },
+    variants: ['.avatar-ring', '.avatar-online', '.avatar-offline'],
+    modifiers: ['.avatar-xs', '.avatar-sm', '.avatar-md', '.avatar-lg', '.avatar-xl'],
+    description:
+      'Avatar image container with optional ring and online/offline status.',
+    usageExample:
+      '<div class="avatar avatar-md avatar-online"><img src="photo.jpg" alt="User" /></div>',
+  },
+  {
+    name: 'badge',
+    baseClass: '.badge',
+    cssVars: {
+      '--badge-bg': 'var(--color-base-100)',
+      '--badge-fg': 'var(--color-base-content)',
+      '--badge-border': 'var(--rule-color, var(--color-base-content))',
+    },
+    variants: [
+      '.badge-dot',
+      '.badge-live',
+      '.badge-warn',
+      '.badge-warning',
+      '.badge-err',
+      '.badge-error',
+      '.badge-off',
+      '.badge-idle',
+      '.badge-sync',
+      '.badge-success',
+      '.badge-info',
+      '.badge-secondary',
+    ],
+    modifiers: [],
+    description: 'Small status indicator badge. Supports pulse animation via .badge-live.',
+    usageExample: '<span class="badge badge-live">LIVE</span>',
+  },
+  {
+    name: 'breadcrumb',
+    baseClass: '.breadcrumb',
+    cssVars: {},
+    variants: [],
+    modifiers: [],
+    description: 'Navigation breadcrumb trail using ol/li.',
+    usageExample:
+      '<ol class="breadcrumb"><li><a href="/">Home</a></li><li>Page</li></ol>',
+  },
+  {
+    name: 'button',
+    baseClass: '.btn',
+    cssVars: {
+      '--btn-bg': 'var(--color-base-100)',
+      '--btn-fg': 'var(--color-base-content)',
+      '--btn-border': 'var(--rule-color, var(--color-base-content))',
+      '--btn-shadow-color': 'var(--rule-color, var(--concrete-900))',
+      '--btn-px': '18px',
+      '--btn-py': '10px',
+      '--btn-fontsize': '13px',
+    },
+    variants: [
+      '.btn-primary',
+      '.btn-secondary',
+      '.btn-success',
+      '.btn-error',
+      '.btn-warn',
+      '.btn-info',
+      '.btn-ghost',
+      '.btn-inv',
+      '.btn-link',
+    ],
+    modifiers: ['.btn-sm', '.btn-lg', '.btn-wide', '.btn-block', '.btn-square'],
+    description:
+      'Button. Hover translates -2px/-2px and adds slab shadow. Never use rounded corners.',
+    usageExample: '<button class="btn btn-primary">Submit</button>',
+  },
+  {
+    name: 'card',
+    baseClass: '.panel',
+    cssVars: {
+      '--panel-bg': 'var(--color-base-100)',
+      '--panel-border': 'var(--rule-color, var(--color-base-content))',
+      '--labelbar-bg': 'var(--color-base-content)',
+      '--labelbar-fg': 'var(--color-base-100)',
+    },
+    variants: [
+      '.panel-inv',
+      '.panel-slab',
+      '.panel-slab-sm',
+      '.panel-slab-lg',
+      '.labelbar-acid',
+      '.labelbar-mag',
+      '.labelbar-success',
+      '.labelbar-warn',
+      '.labelbar-error',
+      '.labelbar-info',
+      '.labelbar-secondary',
+    ],
+    modifiers: [],
+    description:
+      'Container panel (.panel) with optional title bar (.labelbar). Use .labelbar inside .panel for a header strip.',
+    usageExample:
+      '<div class="panel"><div class="labelbar">Title</div><div class="p-4">Content</div></div>',
+  },
+  {
+    name: 'checkbox',
+    baseClass: '.checkbox',
+    cssVars: {
+      '--checkbox-size': '1.25rem',
+      '--checkbox-bg': 'transparent',
+      '--checkbox-border': 'var(--rule-color, var(--color-base-content))',
+      '--checkbox-check': 'var(--concrete-900)',
+    },
+    variants: ['.checkbox-error', '.checkbox-success'],
+    modifiers: [],
+    description: 'Custom-styled checkbox input.',
+    usageExample: '<input type="checkbox" class="checkbox" />',
+  },
+  {
+    name: 'divider',
+    baseClass: '.divider',
+    cssVars: {
+      '--divider-color': 'var(--rule-color, var(--color-base-content))',
+      '--divider-thickness': '3px',
+    },
+    variants: [
+      '.divider-primary',
+      '.divider-secondary',
+      '.divider-success',
+      '.divider-error',
+      '.divider-info',
+      '.divider-warning',
+    ],
+    modifiers: ['.divider-vertical', '.divider-start', '.divider-end'],
+    description:
+      'Horizontal or vertical divider line, optionally with centered text content.',
+    usageExample: '<div class="divider">OR</div>',
+  },
+  {
+    name: 'dropdown',
+    baseClass: '.dropdown-content',
+    cssVars: {},
+    variants: ['.dropdown-item-active'],
+    modifiers: ['.dropdown-end', '.dropdown-top', '.dropdown-divider'],
+    description:
+      'Popover dropdown menu. Uses CSS Anchor Positioning (Chrome 125+, Firefox 130+, Safari 18.4+). Requires popover API.',
+    usageExample:
+      '<button popovertarget="menu">Open</button><ul id="menu" class="dropdown-content" popover><li><a class="dropdown-item-active" href="#">Item</a></li></ul>',
+  },
+  {
+    name: 'fab',
+    baseClass: '.fab',
+    cssVars: {
+      '--fab-size': '56px',
+      '--fab-bg': 'var(--acid)',
+      '--fab-fg': 'var(--concrete-900)',
+      '--fab-border': 'var(--rule-color, var(--concrete-900))',
+      '--fab-shadow-color': 'var(--rule-color, var(--concrete-900))',
+    },
+    variants: ['.fab-secondary', '.fab-success', '.fab-error', '.fab-inv'],
+    modifiers: [
+      '.fab-sm',
+      '.fab-lg',
+      '.fab-bottom-left',
+      '.fab-top-right',
+      '.fab-top-left',
+    ],
+    description:
+      'Floating action button. Group with .fab-group + .fab-actions + .fab-item for expandable FAB menus.',
+    usageExample: '<button class="fab fab-bottom-left">+</button>',
+  },
+  {
+    name: 'input',
+    baseClass: '.input',
+    cssVars: {
+      '--input-bg': 'var(--color-base-100)',
+      '--input-fg': 'var(--color-base-content)',
+      '--input-border': 'var(--rule-color, var(--color-base-content))',
+      '--input-focus-shadow': 'inset 0 0 0 3px var(--acid)',
+      '--input-placeholder': 'var(--concrete-300)',
+    },
+    variants: ['.input-success', '.input-err'],
+    modifiers: [],
+    description: 'Text input field. Focus ring uses --acid inset shadow.',
+    usageExample: '<input type="text" class="input" placeholder="Enter value" />',
+  },
+  {
+    name: 'loading',
+    baseClass: '.loading',
+    cssVars: {
+      '--loading-size': '1.5rem',
+    },
+    variants: [
+      '.loading-spin',
+      '.loading-ring',
+      '.loading-pulse',
+      '.loading-dots',
+      '.loading-bars',
+      '.loading-scan',
+    ],
+    modifiers: ['.loading-xs', '.loading-sm', '.loading-lg', '.loading-xl'],
+    description: 'CSS-only loading spinners. Pick a variant for the animation type.',
+    usageExample: '<span class="loading loading-spin loading-sm"></span>',
+  },
+  {
+    name: 'modal',
+    baseClass: '.modal',
+    cssVars: {
+      '--modal-bg': 'var(--color-base-100)',
+      '--modal-border': 'var(--rule-color, var(--color-base-content))',
+      '--modal-backdrop':
+        'color-mix(in srgb, var(--concrete-900) 50%, transparent)',
+      '--modal-max-width': '32rem',
+      '--modal-p': '24px',
+      '--modal-shadow': 'var(--shadow-slab-lg)',
+    },
+    variants: ['.modal-error'],
+    modifiers: ['.modal-sm', '.modal-md', '.modal-lg', '.modal-xl', '.modal-full'],
+    description:
+      'Dialog modal. Uses @starting-style for open/close animations. Structure: .modal > .modal-box > .modal-title + .modal-desc + .modal-actions. Add .modal-backdrop for click-to-close.',
+    usageExample:
+      '<dialog class="modal modal-md" id="dlg"><div class="modal-box"><h2 class="modal-title">Title</h2><div class="modal-actions"><button class="btn" onclick="dlg.close()">Close</button></div></div><div class="modal-backdrop" onclick="dlg.close()"></div></dialog>',
+  },
+  {
+    name: 'progress',
+    baseClass: '.progress',
+    cssVars: {
+      '--progress-bg': 'var(--color-base-100)',
+      '--progress-border': 'var(--rule-color, var(--color-base-content))',
+      '--progress-fill-a': 'var(--concrete-900)',
+      '--progress-fill-b': 'var(--acid)',
+    },
+    variants: [
+      '.progress-secondary',
+      '.progress-success',
+      '.progress-error',
+      '.progress-warning',
+      '.progress-info',
+    ],
+    modifiers: ['.progress-animate'],
+    description: 'Progress bar using native <progress> element.',
+    usageExample: '<progress class="progress" value="60" max="100"></progress>',
+  },
+  {
+    name: 'radio',
+    baseClass: '.radio',
+    cssVars: {
+      '--radio-size': '1.25rem',
+      '--radio-border': 'var(--rule-color, var(--color-base-content))',
+      '--radio-fill': 'var(--acid)',
+    },
+    variants: ['.radio-error', '.radio-success'],
+    modifiers: [],
+    description: 'Custom radio button input.',
+    usageExample: '<input type="radio" class="radio" name="choice" />',
+  },
+  {
+    name: 'rating',
+    baseClass: '.rating',
+    cssVars: {
+      '--rating-size': '24px',
+      '--rating-color': 'var(--rule-color, var(--color-base-content))',
+      '--rating-fill': 'var(--acid)',
+    },
+    variants: [
+      '.rating-primary',
+      '.rating-secondary',
+      '.rating-success',
+      '.rating-error',
+      '.rating-info',
+      '.rating-warning',
+    ],
+    modifiers: ['.rating-xs', '.rating-sm', '.rating-lg', '.rating-xl'],
+    description:
+      'Star rating display. Use .rating-item on child elements (spans/labels).',
+    usageExample:
+      '<div class="rating rating-sm"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></div>',
+  },
+  {
+    name: 'skeleton',
+    baseClass: '.skeleton',
+    cssVars: {
+      '--skeleton-base':
+        'color-mix(in srgb, var(--color-base-content) 12%, var(--color-base-100))',
+      '--skeleton-shine':
+        'color-mix(in srgb, var(--color-base-content) 3%, var(--color-base-100))',
+    },
+    variants: [],
+    modifiers: ['.skeleton-pulse'],
+    description:
+      'Skeleton loading placeholder. Shimmer animation. Use .skeleton-pulse for pulse variant.',
+    usageExample: '<div class="skeleton h-4 w-48"></div>',
+  },
+  {
+    name: 'stat',
+    baseClass: '.stats',
+    cssVars: {
+      '--stats-border': 'var(--rule-color, var(--color-base-content))',
+      '--stats-bg': 'var(--color-base-100)',
+    },
+    variants: ['.stats-vertical', '.stats-slab', '.stats-inv'],
+    modifiers: [],
+    description:
+      'Statistics display. Structure: .stats > .stat > .stat-title + .stat-value + .stat-desc + .stat-figure. Value color variants: .stat-value-primary/secondary/success/error/info/warning.',
+    usageExample:
+      '<div class="stats"><div class="stat"><div class="stat-title">Revenue</div><div class="stat-value stat-value-primary">$12.4K</div></div></div>',
+  },
+  {
+    name: 'table',
+    baseClass: '.tbl',
+    cssVars: {},
+    variants: [],
+    modifiers: [],
+    description: 'Styled table. Apply .tbl to <table> element.',
+    usageExample:
+      '<table class="tbl"><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody><tr><td>Item</td><td>42</td></tr></tbody></table>',
+  },
+  {
+    name: 'tabs',
+    baseClass: '.tabs',
+    cssVars: {
+      '--tab-bg': 'transparent',
+      '--tab-fg': 'var(--color-base-content)',
+      '--tab-border': 'transparent',
+    },
+    variants: ['.tabs-boxed'],
+    modifiers: [],
+    description:
+      'Tab navigation. Use .tab on each tab item, .tab-active for the active tab.',
+    usageExample:
+      '<div class="tabs"><button class="tab tab-active">Tab 1</button><button class="tab">Tab 2</button></div>',
+  },
+  {
+    name: 'tag',
+    baseClass: '.tag',
+    cssVars: {
+      '--tag-bg': 'var(--color-base-100)',
+      '--tag-fg': 'var(--color-base-content)',
+      '--tag-border': 'var(--rule-color, var(--color-base-content))',
+    },
+    variants: [
+      '.tag-inv',
+      '.tag-acid',
+      '.tag-mag',
+      '.tag-success',
+      '.tag-warn',
+      '.tag-error',
+      '.tag-info',
+      '.tag-secondary',
+    ],
+    modifiers: [],
+    description: 'Inline tag/chip. .cap is a smaller monospace label variant.',
+    usageExample: '<span class="tag tag-acid">v1.0.0</span>',
+  },
+  {
+    name: 'toggle',
+    baseClass: '.toggle',
+    cssVars: {
+      '--toggle-w': '2.75rem',
+      '--toggle-h': '1.5rem',
+      '--toggle-bg': 'transparent',
+      '--toggle-border': 'var(--rule-color, var(--color-base-content))',
+      '--toggle-thumb': 'var(--rule-color, var(--color-base-content))',
+      '--toggle-active-bg': 'var(--acid)',
+      '--toggle-active-thumb': 'var(--concrete-900)',
+    },
+    variants: ['.toggle-error', '.toggle-success'],
+    modifiers: [],
+    description: 'Toggle switch using checkbox input.',
+    usageExample: '<input type="checkbox" class="toggle" />',
+  },
+];
+
+export const TOKEN_GROUPS: TokenGroup[] = [
+  {
+    group: 'accents',
+    tokens: [
+      {
+        name: '--acid',
+        value: '#c6ff00',
+        description: 'Primary CTA, focus rings, active states. Theme-invariant.',
+      },
+      {
+        name: '--green',
+        value: '#00ff88',
+        description: 'Success states. Theme-invariant.',
+      },
+      {
+        name: '--magenta',
+        value: '#ff00a8',
+        description:
+          'Danger, destructive actions, secondary brand color. Theme-invariant.',
+      },
+      {
+        name: '--cyan',
+        value: '#00f0ff',
+        description: 'Info, links, terminal glow effects. Theme-invariant.',
+      },
+      {
+        name: '--amber',
+        value: '#ffb800',
+        description: 'Warning, caution states. Theme-invariant.',
+      },
+      {
+        name: '--blood',
+        value: '#ff2a00',
+        description: 'Critical errors. Theme-invariant.',
+      },
+    ],
+  },
+  {
+    group: 'concrete',
+    tokens: [
+      {
+        name: '--concrete-0',
+        value: '#f2f2ee',
+        description: 'Lightest neutral. Off-white with slight warm tint.',
+      },
+      { name: '--concrete-50', value: '#e4e4de', description: 'Light neutral.' },
+      {
+        name: '--concrete-100',
+        value: '#c9c9c1',
+        description: 'Light-mid neutral.',
+      },
+      { name: '--concrete-200', value: '#a8a89f', description: 'Mid neutral.' },
+      {
+        name: '--concrete-300',
+        value: '#76766c',
+        description: 'Mid-dark neutral. Used for placeholder text.',
+      },
+      { name: '--concrete-400', value: '#4a4a42', description: 'Dark neutral.' },
+      { name: '--concrete-500', value: '#2a2a26', description: 'Darker neutral.' },
+      {
+        name: '--concrete-600',
+        value: '#1a1a18',
+        description: 'Very dark neutral.',
+      },
+      { name: '--concrete-700', value: '#0e0e0d', description: 'Near black.' },
+      {
+        name: '--concrete-800',
+        value: '#060605',
+        description: 'Almost black. Dark theme base background.',
+      },
+      {
+        name: '--concrete-900',
+        value: '#000000',
+        description: 'Pure black. Light theme text and borders.',
+      },
+    ],
+  },
+  {
+    group: 'semantic',
+    tokens: [
+      {
+        name: '--color-primary',
+        value: 'var(--acid)',
+        description: 'Primary brand color. #c6ff00 in both themes.',
+      },
+      {
+        name: '--color-primary-content',
+        value: 'var(--concrete-900)',
+        description: 'Text on primary color. Black.',
+      },
+      {
+        name: '--color-secondary',
+        value: 'var(--magenta)',
+        description: 'Secondary brand color. #ff00a8 in both themes.',
+      },
+      {
+        name: '--color-secondary-content',
+        value: 'var(--concrete-0) / var(--concrete-0)',
+        description: 'Text on secondary color.',
+      },
+      {
+        name: '--color-base-100',
+        value: 'var(--concrete-0) light / var(--concrete-800) dark',
+        description: 'Page/component background.',
+      },
+      {
+        name: '--color-base-200',
+        value: 'var(--concrete-50) light / var(--concrete-600) dark',
+        description: 'Slightly elevated surface.',
+      },
+      {
+        name: '--color-base-300',
+        value: 'var(--concrete-100) light / var(--concrete-500) dark',
+        description: 'Further elevated surface.',
+      },
+      {
+        name: '--color-base-content',
+        value: 'var(--concrete-900) light / var(--concrete-0) dark',
+        description: 'Main text/content color. Inverts between themes.',
+      },
+      {
+        name: '--color-info',
+        value: 'var(--cyan)',
+        description: 'Info state color.',
+      },
+      {
+        name: '--color-success',
+        value: 'var(--green)',
+        description: 'Success state color.',
+      },
+      {
+        name: '--color-warning',
+        value: 'var(--amber)',
+        description: 'Warning state color.',
+      },
+      {
+        name: '--color-error',
+        value: 'var(--blood)',
+        description: 'Error state color.',
+      },
+      {
+        name: '--rule-color',
+        value: 'var(--concrete-900) light / var(--acid) dark',
+        description:
+          'Border/rule color. Black in light theme, acid (#c6ff00) in dark theme. Key theme differentiator.',
+      },
+    ],
+  },
+  {
+    group: 'shadows',
+    tokens: [
+      {
+        name: '--shadow-slab-sm',
+        value: '4px 4px 0 0 (theme-color)',
+        description:
+          'Small slab shadow. Theme-aware: black in light, acid in dark.',
+      },
+      {
+        name: '--shadow-slab',
+        value: '8px 8px 0 0 (theme-color)',
+        description: 'Standard slab shadow. Theme-aware.',
+      },
+      {
+        name: '--shadow-slab-lg',
+        value: '14px 14px 0 0 (theme-color)',
+        description: 'Large slab shadow. Theme-aware.',
+      },
+      {
+        name: '--shadow-slab-acid',
+        value: '8px 8px 0 0 #c6ff00',
+        description:
+          'Acid-colored slab shadow. Always acid, theme-invariant.',
+      },
+      {
+        name: '--shadow-slab-mag',
+        value: '8px 8px 0 0 #ff00a8',
+        description: 'Magenta slab shadow. Always magenta, theme-invariant.',
+      },
+      {
+        name: '--shadow-slab-cyan',
+        value: '8px 8px 0 0 #00f0ff',
+        description: 'Cyan slab shadow. Always cyan, theme-invariant.',
+      },
+    ],
+  },
+  {
+    group: 'fonts',
+    tokens: [
+      {
+        name: '--font-display',
+        value: 'Space Grotesk',
+        description: 'Display/heading font family.',
+      },
+      {
+        name: '--font-sans',
+        value: 'Space Grotesk',
+        description: 'Body sans-serif font family.',
+      },
+      {
+        name: '--font-mono',
+        value: 'JetBrains Mono',
+        description:
+          'Monospace font family. Used for code, caps, terminal elements.',
+      },
+    ],
+  },
+];
