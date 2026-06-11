@@ -9,5 +9,6 @@ await esbuild.build({
   banner: {
     js: '#!/usr/bin/env node',
   },
-  external: ['@modelcontextprotocol/sdk', 'zod'],
+  target: 'node18',
+  external: ['@modelcontextprotocol/sdk', 'zod', /^node:/],
 });

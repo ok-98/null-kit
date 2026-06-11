@@ -16,9 +16,14 @@
   "files": [
     "dist"
   ],
+  "bugs": {
+    "url": "https://github.com/ok-98/null-kit/issues"
+  },
+  "homepage": "https://github.com/ok-98/null-kit#readme",
   "scripts": {
     "build": "node build.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
