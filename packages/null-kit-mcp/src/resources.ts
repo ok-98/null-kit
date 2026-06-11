@@ -2,7 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { COMPONENTS, TOKEN_GROUPS } from './catalog.js';
 
 export function registerResources(server: McpServer): void {
-  server.resource(
+  server.registerResource(
     'components',
     'null-kit://components',
     {
@@ -20,7 +20,7 @@ export function registerResources(server: McpServer): void {
     })
   );
 
-  server.resource(
+  server.registerResource(
     'tokens',
     'null-kit://tokens',
     {
