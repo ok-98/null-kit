@@ -1,0 +1,46 @@
+{
+  "name": "null-kit-mcp",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "MCP server for the null-kit design system — exposes component catalog and design tokens to AI coding assistants",
+  "license": "MIT",
+  "author": "Kacper Olszanski",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ok-98/null-kit.git",
+    "directory": "packages/null-kit-mcp"
+  },
+  "bin": {
+    "null-kit-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "esbuild": "^0.25.3",
+    "typescript": "^5.8.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "null-kit",
+    "design-system",
+    "tailwindcss",
+    "brutalist"
+  ]
+}
