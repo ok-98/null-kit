@@ -1,6 +1,6 @@
 {
   "name": "null-kit-mcp",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "type": "module",
   "description": "MCP server for the null-kit design system — exposes component catalog and design tokens to AI coding assistants",
   "license": "MIT",
