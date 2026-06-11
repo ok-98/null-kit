@@ -12,9 +12,33 @@ pnpm --filter null-kit run build          # CSS library only → packages/null-k
 pnpm --filter null-kit run build:watch    # watch mode
 pnpm --filter null-kit run dev            # build + dev server (http://localhost:3000/demo/)
 pnpm --filter null-kit run typecheck      # TypeScript check
+pnpm --filter null-kit-mcp run build      # MCP server → packages/null-kit-mcp/dist/
+pnpm --filter null-kit-mcp run typecheck  # TypeScript check
 pnpm storybook          # Storybook dev at :6006
 pnpm docs:dev           # VitePress docs dev at :5173
 ```
+
+## MCP Server
+
+`null-kit-mcp` exposes the component catalog and design tokens to AI coding assistants.
+
+User config (Claude Code `~/.claude/settings.json` or project `.claude/settings.json`):
+
+```json
+{
+  "mcpServers": {
+    "null-kit": { "command": "npx", "args": ["null-kit-mcp"] }
+  }
+}
+```
+
+Resources always in context:
+- `null-kit://components` — all 23 components with classes, variants, CSS vars
+- `null-kit://tokens` — all design tokens (accents, concrete ramp, semantic, shadows, fonts)
+
+Tools available on demand:
+- `get_component(name)` — full component detail
+- `get_token_group(group)` — token group values
 
 ## Monorepo Structure
 
@@ -36,6 +60,8 @@ null-kit/                         (pnpm monorepo root)
     │   │   └── utilities/      glass, glitch, hatched, join, radius, scanlines
     │   ├── demo/               Static HTML demo (dev server serves from here)
     │   └── dist/               Built output (gitignored)
+    ├── null-kit-mcp/           MCP server for AI coding assistants
+    │   └── src/                TypeScript source
     ├── storybook/              React + Storybook playground
     │   ├── .storybook/         main.ts, preview.ts
     │   └── src/stories/        One .stories.tsx per component (10 total)
