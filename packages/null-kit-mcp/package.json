@@ -10,6 +10,7 @@
     "url": "https://github.com/ok-98/null-kit.git",
     "directory": "packages/null-kit-mcp"
   },
+  "exports": "./dist/index.js",
   "bin": {
     "null-kit-mcp": "./dist/index.js"
   },

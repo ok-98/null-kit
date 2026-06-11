@@ -1,20 +1,22 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { z } from 'zod';
-import { COMPONENTS, TOKEN_GROUPS } from './catalog.js';
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { z } from 'zod'
+
+import { COMPONENTS, TOKEN_GROUPS } from './catalog.js'
 
 export function registerTools(server: McpServer): void {
   server.registerTool(
     'get_component',
     {
-      description: 'Get full details for a null-kit component: all CSS custom properties with defaults, every variant and modifier class, and a usage HTML example.',
-      inputSchema: { name: z.string().describe('Component name (e.g. "button", "badge", "card", "modal")') },
+      description:
+        'Get full details for a null-kit component: all CSS custom properties with defaults, every variant and modifier class, and a usage HTML example.',
+      inputSchema: {
+        name: z.string().describe('Component name (e.g. "button", "badge", "card", "modal")'),
+      },
     },
     async ({ name }) => {
-      const component = COMPONENTS.find(
-        (c) => c.name.toLowerCase() === name.toLowerCase()
-      );
+      const component = COMPONENTS.find((c) => c.name.toLowerCase() === name.toLowerCase())
       if (!component) {
-        const names = COMPONENTS.map((c) => c.name).join(', ');
+        const names = COMPONENTS.map((c) => c.name).join(', ')
         return {
           content: [
             {
@@ -23,7 +25,7 @@ export function registerTools(server: McpServer): void {
             },
           ],
           isError: true,
-        };
+        }
       }
       return {
         content: [
@@ -32,9 +34,9 @@ export function registerTools(server: McpServer): void {
             text: JSON.stringify(component, null, 2),
           },
         ],
-      };
+      }
     }
-  );
+  )
 
   server.registerTool(
     'get_token_group',
@@ -49,18 +51,7 @@ export function registerTools(server: McpServer): void {
       },
     },
     async ({ group }) => {
-      const tokenGroup = TOKEN_GROUPS.find((g) => g.group === group);
-      if (!tokenGroup) {
-        return {
-          content: [
-            {
-              type: 'text' as const,
-              text: `Token group "${group}" not found. Valid groups: accents, concrete, semantic, shadows, fonts`,
-            },
-          ],
-          isError: true,
-        };
-      }
+      const tokenGroup = TOKEN_GROUPS.find((g) => g.group === group)
       return {
         content: [
           {
@@ -68,7 +59,7 @@ export function registerTools(server: McpServer): void {
             text: JSON.stringify(tokenGroup, null, 2),
           },
         ],
-      };
+      }
     }
-  );
+  )
 }

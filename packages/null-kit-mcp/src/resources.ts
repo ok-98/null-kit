@@ -1,5 +1,6 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { COMPONENTS, TOKEN_GROUPS } from './catalog.js';
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+
+import { COMPONENTS, TOKEN_GROUPS } from './catalog.js'
 
 export function registerResources(server: McpServer): void {
   server.registerResource(
@@ -18,7 +19,7 @@ export function registerResources(server: McpServer): void {
         },
       ],
     })
-  );
+  )
 
   server.registerResource(
     'tokens',
@@ -36,5 +37,5 @@ export function registerResources(server: McpServer): void {
         },
       ],
     })
-  );
+  )
 }

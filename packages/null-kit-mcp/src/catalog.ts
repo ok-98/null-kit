@@ -540,8 +540,8 @@ export const TOKEN_GROUPS: TokenGroup[] = [
       },
       {
         name: '--color-secondary-content',
-        value: 'var(--concrete-0) / var(--concrete-0)',
-        description: 'Text on secondary color.',
+        value: 'var(--concrete-0)',
+        description: 'Text on secondary color. Same in both themes.',
       },
       {
         name: '--color-base-100',
