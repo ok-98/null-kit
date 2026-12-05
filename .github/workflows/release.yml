@@ -69,7 +69,7 @@ jobs:
       - name: Tag versions
         if: steps.changesets.outputs.has-changesets == 'false'
         run: |
-          pnpm changeset tag
+          pnpm changeset git-tag
           git push origin --tags
 
   # Publishes one package to npm when a GitHub release is published.
