@@ -1,5 +1,11 @@
 # null-kit-mcp
 
+## 0.1.1
+
+### Patch Changes
+
+- 22a825f: Release to verify the CI publish pipeline (npm trusted publishing). No code changes.
+
 ## 0.1.0
 
 ### Minor Changes
