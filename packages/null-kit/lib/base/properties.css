@@ -26,22 +26,24 @@
 /* -----------------------------------------------------------------------
    Typed CSS custom properties — enables CSS transitions on color vars
    and catches type errors early.
+   initial-value must be a literal (var() is invalid there and drops the
+   whole @property rule), so these mirror the :root values above.
    ----------------------------------------------------------------------- */
-@property --color-primary         { syntax: "<color>"; inherits: true; initial-value: var(--acid); }
-@property --color-primary-content { syntax: "<color>"; inherits: true; initial-value: var(--concrete-900); }
-@property --color-secondary         { syntax: "<color>"; inherits: true; initial-value: var(--magenta); }
-@property --color-secondary-content { syntax: "<color>"; inherits: true; initial-value: var(--concrete-0); }
-@property --color-neutral         { syntax: "<color>"; inherits: true; initial-value: var(--concrete-900); }
-@property --color-neutral-content { syntax: "<color>"; inherits: true; initial-value: var(--concrete-0); }
-@property --color-base-100     { syntax: "<color>"; inherits: true; initial-value: var(--concrete-0); }
-@property --color-base-200     { syntax: "<color>"; inherits: true; initial-value: var(--concrete-50); }
-@property --color-base-300     { syntax: "<color>"; inherits: true; initial-value: var(--concrete-100); }
-@property --color-base-content { syntax: "<color>"; inherits: true; initial-value: var(--concrete-900); }
-@property --color-info         { syntax: "<color>"; inherits: true; initial-value: var(--cyan); }
-@property --color-info-content { syntax: "<color>"; inherits: true; initial-value: var(--concrete-900); }
-@property --color-success         { syntax: "<color>"; inherits: true; initial-value: var(--green); }
-@property --color-success-content { syntax: "<color>"; inherits: true; initial-value: var(--concrete-900); }
-@property --color-warning         { syntax: "<color>"; inherits: true; initial-value: var(--amber); }
-@property --color-warning-content { syntax: "<color>"; inherits: true; initial-value: var(--concrete-900); }
-@property --color-error         { syntax: "<color>"; inherits: true; initial-value: var(--blood); }
-@property --color-error-content { syntax: "<color>"; inherits: true; initial-value: var(--concrete-0); }
+@property --color-primary         { syntax: "<color>"; inherits: true; initial-value: #c6ff00; /* --acid */ }
+@property --color-primary-content { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
+@property --color-secondary         { syntax: "<color>"; inherits: true; initial-value: #ff00a8; /* --magenta */ }
+@property --color-secondary-content { syntax: "<color>"; inherits: true; initial-value: #f2f2ee; /* --concrete-0 */ }
+@property --color-neutral         { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
+@property --color-neutral-content { syntax: "<color>"; inherits: true; initial-value: #f2f2ee; /* --concrete-0 */ }
+@property --color-base-100     { syntax: "<color>"; inherits: true; initial-value: #f2f2ee; /* --concrete-0 */ }
+@property --color-base-200     { syntax: "<color>"; inherits: true; initial-value: #e4e4de; /* --concrete-50 */ }
+@property --color-base-300     { syntax: "<color>"; inherits: true; initial-value: #c9c9c1; /* --concrete-100 */ }
+@property --color-base-content { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
+@property --color-info         { syntax: "<color>"; inherits: true; initial-value: #00f0ff; /* --cyan */ }
+@property --color-info-content { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
+@property --color-success         { syntax: "<color>"; inherits: true; initial-value: #00ff88; /* --green */ }
+@property --color-success-content { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
+@property --color-warning         { syntax: "<color>"; inherits: true; initial-value: #ffb800; /* --amber */ }
+@property --color-warning-content { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
+@property --color-error         { syntax: "<color>"; inherits: true; initial-value: #ff2a00; /* --blood */ }
+@property --color-error-content { syntax: "<color>"; inherits: true; initial-value: #f2f2ee; /* --concrete-0 */ }
