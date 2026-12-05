@@ -68,8 +68,13 @@ jobs:
       # version (<name>@<version>, e.g. null-kit@0.0.6) so a GitHub release can be created from it.
       - name: Tag versions
         if: steps.changesets.outputs.has-changesets == 'false'
+        # changeset git-tag creates annotated tags (needs a git identity) and ignores
+        # `git tag` failures, so set the identity and check the tags really exist.
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           pnpm changeset git-tag
+          git tag --points-at HEAD
           git push origin --tags
 
   # Publishes one package to npm when a GitHub release is published.
