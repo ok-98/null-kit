@@ -18,6 +18,17 @@ pnpm storybook          # Storybook dev at :6006
 pnpm docs:dev           # VitePress docs dev at :5173
 ```
 
+## Releasing
+
+CI-driven via `.github/workflows/release.yml` (same flow as `only-utils`):
+
+1. Every change that should ship gets a changeset: `pnpm changeset`. Commit it with the change.
+2. Push to `main` → `check` job (lint, typecheck, build) + `version` job, which opens/updates a **"Version Packages"** PR.
+3. Merge that PR → `version` job runs `changeset tag` and pushes one tag per bumped package: `null-kit@x.y.z`, `null-kit-mcp@x.y.z`.
+4. Create a **GitHub release from that tag** → `publish` job checks the tag matches `packages/<name>/package.json`, builds that package and runs `npm publish` via npm trusted publishing (OIDC, no token). Prereleases publish to the `next` dist-tag.
+
+Publish one release per package tag. Don't run `pnpm release` locally unless CI publishing is broken.
+
 ## MCP Server
 
 `null-kit-mcp` exposes the component catalog and design tokens to AI coding assistants.
