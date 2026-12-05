@@ -68,7 +68,7 @@ export const PlusMinus: Story = {
       <details className="accordion accordion-plus" name="accordion-group-name">
         <summary className="accordion-title">HOW TO INSTALL?</summary>
         <div className="accordion-content">
-          <code>pnpm add null-kit</code> then <code>@plugin "null-kit"</code> in your CSS.
+          <code>pnpm add null-kit</code> then <code>{'@plugin "null-kit"'}</code> in your CSS.
         </div>
       </details>
     </div>
