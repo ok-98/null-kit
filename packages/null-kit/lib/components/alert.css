@@ -84,23 +84,27 @@
   }
 
   /* Dark: desc text lighter + border matches icon bg per variant */
-  :root[data-theme="dark"] .alert-desc {
-    color: var(--concrete-100, #c9c9c1);
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .alert-desc {
+      color: var(--concrete-100, #c9c9c1);
+    }
+    :scope .alert-success  { --alert-border: var(--green); }
+    :scope .alert-warning  { --alert-border: var(--amber); }
+    :scope .alert-error    { --alert-border: var(--blood); }
+    :scope .alert-info     { --alert-border: var(--cyan); }
+    :scope .alert-secondary { --alert-border: var(--magenta); }
   }
-  :root[data-theme="dark"] .alert-success  { --alert-border: var(--green); }
-  :root[data-theme="dark"] .alert-warning  { --alert-border: var(--amber); }
-  :root[data-theme="dark"] .alert-error    { --alert-border: var(--blood); }
-  :root[data-theme="dark"] .alert-info     { --alert-border: var(--cyan); }
-  :root[data-theme="dark"] .alert-secondary { --alert-border: var(--magenta); }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .alert-desc {
-      color: var(--concrete-100);
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+      :scope .alert-desc {
+        color: var(--concrete-100);
+      }
+      :scope .alert-success   { --alert-border: var(--green); }
+      :scope .alert-warning   { --alert-border: var(--amber); }
+      :scope .alert-error     { --alert-border: var(--blood); }
+      :scope .alert-info      { --alert-border: var(--cyan); }
+      :scope .alert-secondary { --alert-border: var(--magenta); }
     }
-    :root:not([data-theme]) .alert-success   { --alert-border: var(--green); }
-    :root:not([data-theme]) .alert-warning   { --alert-border: var(--amber); }
-    :root:not([data-theme]) .alert-error     { --alert-border: var(--blood); }
-    :root:not([data-theme]) .alert-info      { --alert-border: var(--cyan); }
-    :root:not([data-theme]) .alert-secondary { --alert-border: var(--magenta); }
   }
 }

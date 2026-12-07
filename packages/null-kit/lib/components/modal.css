@@ -99,8 +99,10 @@
   }
 
   /* Dark modal */
-  :root[data-theme="dark"] .modal-desc {
-    color: var(--concrete-200);
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .modal-desc {
+      color: var(--concrete-200);
+    }
   }
 
   @keyframes modal-in {

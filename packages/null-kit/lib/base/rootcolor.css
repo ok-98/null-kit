@@ -1,5 +1,6 @@
 @layer null-kit.base {
-  html, body {
+  /* [data-theme] on any element scopes a theme to that subtree: paint its surface too */
+  html, body, [data-theme] {
     background-color: var(--color-base-100);
     color: var(--color-base-content);
   }

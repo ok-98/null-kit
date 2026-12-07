@@ -8,21 +8,25 @@
     );
   }
 
-  :root[data-theme="dark"] .hatched {
-    background-image: repeating-linear-gradient(
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .hatched {
+      background-image: repeating-linear-gradient(
       45deg,
       var(--acid, #c6ff00) 0 2px,
       transparent 2px 8px
     );
+    }
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .hatched {
-      background-image: repeating-linear-gradient(
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+      :scope .hatched {
+        background-image: repeating-linear-gradient(
         45deg,
         var(--acid, #c6ff00) 0 2px,
         transparent 2px 8px
       );
+      }
     }
   }
 }

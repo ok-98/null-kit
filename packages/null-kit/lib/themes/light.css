@@ -2,7 +2,8 @@
    Canvas: concrete-0 (#f2f2ee)  ·  Ink: concrete-900 (#000)
    Rule lines: black  ·  Slab shadows: black  ·  Selection: acid
 */
-:root[data-theme="light"] {
+:root[data-theme="light"],
+[data-theme="light"] {
   color-scheme: light;
 
   --color-primary: var(--acid);

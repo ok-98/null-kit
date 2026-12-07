@@ -36,13 +36,17 @@
   }
 
   /* Dark: stroke uses acid */
-  :root[data-theme="dark"] .stroke-text {
-    -webkit-text-stroke-color: var(--acid);
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .stroke-text {
+      -webkit-text-stroke-color: var(--acid);
+    }
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .stroke-text {
-      -webkit-text-stroke-color: var(--acid);
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+      :scope .stroke-text {
+        -webkit-text-stroke-color: var(--acid);
+      }
     }
   }
 

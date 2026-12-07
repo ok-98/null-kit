@@ -54,23 +54,29 @@
   }
 
   /* Dark overrides — text becomes acid */
-  :root[data-theme="dark"] .input {
-    --input-fg: var(--acid);
-    --input-focus-shadow: inset 0 0 0 3px var(--acid), 0 0 0 1px var(--acid), 0 0 24px 0 color-mix(in oklch, var(--acid), transparent 65%);
-    caret-color: var(--acid);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .input {
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .input {
       --input-fg: var(--acid);
       --input-focus-shadow: inset 0 0 0 3px var(--acid), 0 0 0 1px var(--acid), 0 0 24px 0 color-mix(in oklch, var(--acid), transparent 65%);
       caret-color: var(--acid);
     }
   }
 
-  :root[data-theme="dark"] .input-err {
-    --input-fg: var(--magenta);
-    --input-border: var(--magenta);
-    background-color: color-mix(in oklab, var(--magenta) 14%, var(--concrete-800));
+  @media (prefers-color-scheme: dark) {
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+      :scope .input {
+        --input-fg: var(--acid);
+        --input-focus-shadow: inset 0 0 0 3px var(--acid), 0 0 0 1px var(--acid), 0 0 24px 0 color-mix(in oklch, var(--acid), transparent 65%);
+        caret-color: var(--acid);
+      }
+    }
+  }
+
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .input-err {
+      --input-fg: var(--magenta);
+      --input-border: var(--magenta);
+      background-color: color-mix(in oklab, var(--magenta) 14%, var(--concrete-800));
+    }
   }
 }

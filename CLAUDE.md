@@ -183,6 +183,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 ## Theme Conventions
 
 - Theme switching: `<html data-theme="dark">` — no JS needed
+- Nested themes: `data-theme` on any element re-declares the theme tokens there (`:root[data-theme=x], [data-theme=x]`) and paints its surface (`rootcolor.css`); component dark overrides use `@scope … to (…)` so they stop at a nested theme
 - System preference fallback: `src/base/rootcolor.css` via `prefers-color-scheme: dark`
 - Every theme must set `color-scheme: light | dark`
 - `--rule-color` is the key theme differentiator:
@@ -218,7 +219,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 4. Border: always `3px solid var(--rule-color, ...)`
 5. Radius: none (enforced globally, but don't add it)
 6. Color variants using single-dash: `.{name}-primary`, `.{name}-error` etc.
-7. Dark theme overrides via `:root[data-theme="dark"] .{name}` + media query block
+7. Dark theme overrides inside `@scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) { :scope .{name} { … } }`, plus the same block under `@media (prefers-color-scheme: dark)` with scope root `:root:not([data-theme])`. Never `:root[data-theme="dark"] .{name}`: it leaks into nested `data-theme="light"` subtrees
 8. Run `pnpm --filter null-kit run build` — verify in `dist/null-kit.css`
 9. Add to inventory below
 
@@ -270,6 +271,7 @@ No polyfills. No IE. Modern only:
 |---|---|---|---|
 | `color-mix()` | 111 | 113 | 16.2 |
 | `@property` | 85 | 128 | 16.4 |
+| `@scope` (dark overrides) | 118 | 146 | 17.4 |
 | `@starting-style` (modal) | 117 | 129 | 17.5 |
 | `backdrop-filter` (glass) | 76 | 103 | 9 |
 | `clip-path` (glitch) | 55 | 54 | 9.1 |

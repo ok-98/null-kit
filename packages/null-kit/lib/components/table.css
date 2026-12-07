@@ -30,19 +30,21 @@
   }
 
   /* Dark: th bg stays dark, hover row uses acid mix on dark canvas */
-  :root[data-theme="dark"] .tbl th {
-    background-color: var(--acid);
-    color: var(--concrete-900);
-    font-weight: 700;
-  }
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .tbl th {
+      background-color: var(--acid);
+      color: var(--concrete-900);
+      font-weight: 700;
+    }
 
-  :root[data-theme="dark"] .tbl th,
-  :root[data-theme="dark"] .tbl td {
-    border-bottom-color: color-mix(in oklch, var(--acid), transparent 60%);
-  }
+    :scope .tbl th,
+    :scope .tbl td {
+      border-bottom-color: color-mix(in oklch, var(--acid), transparent 60%);
+    }
 
-  :root[data-theme="dark"] .tbl tbody tr:hover td {
-    background-color: color-mix(in oklab, var(--acid) 12%, var(--concrete-800));
-    color: var(--acid);
+    :scope .tbl tbody tr:hover td {
+      background-color: color-mix(in oklab, var(--acid) 12%, var(--concrete-800));
+      color: var(--acid);
+    }
   }
 }

@@ -32,7 +32,9 @@
   }
 
   /* Dark: slightly more visible */
-  :root[data-theme="dark"] .noise::before {
-    opacity: 0.18;
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .noise::before {
+      opacity: 0.18;
+    }
   }
 }

@@ -34,11 +34,10 @@ export function buildThemeBlocks(themeCss: string, entry: ThemeEntry): string {
   const { name: themeName, isDefault, isPrefersDark } = entry
   const escaped = themeName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
-  function rewriteSelector(sel: string, replacement: string): string {
-    return sel.replace(
-      new RegExp(`(:root)?\\[data-theme="${escaped}"\\]`, "g"),
-      replacement,
-    )
+  // `:root[data-theme=x], [data-theme=x]` both rewrite to the same selector: dedupe
+  function rewriteSelector(rule: postcss.Rule, replacement: string): string[] {
+    const pattern = new RegExp(`(:root)?\\[data-theme="${escaped}"\\]`, "g")
+    return [...new Set(rule.selectors.map((sel) => sel.replace(pattern, replacement)))]
   }
 
   const defaultNodes: postcss.Rule[] = []
@@ -50,12 +49,12 @@ export function buildThemeBlocks(themeCss: string, entry: ThemeEntry): string {
 
     if (isDefault) {
       const clone = rule.clone()
-      clone.selector = rewriteSelector(rule.selector, ":root")
+      clone.selectors = rewriteSelector(rule, ":root")
       defaultNodes.push(clone)
     }
     if (isPrefersDark) {
       const clone = rule.clone()
-      clone.selector = rewriteSelector(rule.selector, ":root:not([data-theme])")
+      clone.selectors = rewriteSelector(rule, ":root:not([data-theme])")
       prefersNodes.push(clone)
     }
   })

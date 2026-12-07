@@ -62,6 +62,15 @@ null-kit ships light and dark themes. Toggle via the `data-theme` attribute on `
 
 System preference is automatically respected when no `data-theme` is set.
 
+`data-theme` also works on any element, to pin one part of the page to a theme. The element gets that theme's background and text color, and components inside it follow the nested theme:
+
+```html
+<html data-theme="dark">
+  …
+  <section data-theme="light">Always light, even in dark mode</section>
+</html>
+```
+
 ## Custom theme
 
 Use the theme plugin to define custom themes:

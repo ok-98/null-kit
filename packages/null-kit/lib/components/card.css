@@ -57,53 +57,61 @@
   .labelbar-success   { --labelbar-bg: var(--green);   --labelbar-fg: var(--concrete-900); }
 
   /* Dark: base labelbar flips to acid — must come before colored variant overrides */
-  :root[data-theme="dark"] .labelbar {
-    --labelbar-bg: var(--acid);
-    --labelbar-fg: var(--concrete-900);
-  }
-
-  /* Colored variants reassert after dark base rule — same specificity, later source wins */
-  :root[data-theme="dark"] .labelbar-acid      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
-  :root[data-theme="dark"] .labelbar-mag,
-  :root[data-theme="dark"] .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
-  :root[data-theme="dark"] .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
-  :root[data-theme="dark"] .labelbar-warn      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
-  :root[data-theme="dark"] .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
-  :root[data-theme="dark"] .labelbar-success   { --labelbar-bg: var(--green);   --labelbar-fg: var(--concrete-900); }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .labelbar {
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .labelbar {
       --labelbar-bg: var(--acid);
       --labelbar-fg: var(--concrete-900);
     }
 
-    :root:not([data-theme]) .labelbar-acid      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
-    :root:not([data-theme]) .labelbar-mag,
-    :root:not([data-theme]) .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
-    :root:not([data-theme]) .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
-    :root:not([data-theme]) .labelbar-warn      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
-    :root:not([data-theme]) .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
-    :root:not([data-theme]) .labelbar-success   { --labelbar-bg: var(--green);   --labelbar-fg: var(--concrete-900); }
-  }
-
-  /* Dark: panel border = acid */
-  :root[data-theme="dark"] .panel {
-    --panel-bg: var(--concrete-800);
-    --panel-border: var(--acid);
-  }
-
-  :root[data-theme="dark"] .panel-inv {
-    --panel-bg: var(--concrete-0);
+    /* Colored variants reassert after dark base rule — same specificity, later source wins */
+    :scope .labelbar-acid      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
+    :scope .labelbar-mag,
+    :scope .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
+    :scope .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
+    :scope .labelbar-warn      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
+    :scope .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
+    :scope .labelbar-success   { --labelbar-bg: var(--green);   --labelbar-fg: var(--concrete-900); }
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .panel {
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+      :scope .labelbar {
+        --labelbar-bg: var(--acid);
+        --labelbar-fg: var(--concrete-900);
+      }
+
+      :scope .labelbar-acid      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
+      :scope .labelbar-mag,
+      :scope .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
+      :scope .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
+      :scope .labelbar-warn      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
+      :scope .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
+      :scope .labelbar-success   { --labelbar-bg: var(--green);   --labelbar-fg: var(--concrete-900); }
+    }
+  }
+
+  /* Dark: panel border = acid */
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .panel {
       --panel-bg: var(--concrete-800);
       --panel-border: var(--acid);
     }
 
-    :root:not([data-theme]) .panel-inv {
+    :scope .panel-inv {
       --panel-bg: var(--concrete-0);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+      :scope .panel {
+        --panel-bg: var(--concrete-800);
+        --panel-border: var(--acid);
+      }
+
+      :scope .panel-inv {
+        --panel-bg: var(--concrete-0);
+      }
     }
   }
 }

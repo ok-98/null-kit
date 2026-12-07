@@ -49,7 +49,7 @@ export default plugin.withOptions<NullKitThemeOptions>(
         }
       }
 
-      addBase({ [`:root[data-theme="${name}"]`]: declarations })
+      addBase({ [`:root[data-theme="${name}"], [data-theme="${name}"]`]: declarations })
 
       if (isDefault) {
         addBase({ ":root": declarations })

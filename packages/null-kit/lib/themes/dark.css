@@ -3,11 +3,12 @@
    Rule lines: acid  ·  Slab shadows: acid  ·  Selection: magenta
 
    Two selectors apply dark tokens:
-     1. :root[data-theme="dark"]            — explicit toggle
+     1. [data-theme="dark"]                 — explicit toggle, on <html> or any subtree
      2. @media prefers-color-scheme: dark   — OS preference fallback (no data-theme set)
 */
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   color-scheme: dark;
 
   --color-primary: var(--acid);

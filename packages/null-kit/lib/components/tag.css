@@ -79,13 +79,17 @@
   }
 
   /* Dark override — cap text is lighter */
-  :root[data-theme="dark"] .cap {
-    color: var(--concrete-200, #a8a89f);
+  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+    :scope .cap {
+      color: var(--concrete-200, #a8a89f);
+    }
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .cap {
-      color: var(--concrete-200);
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+      :scope .cap {
+        color: var(--concrete-200);
+      }
     }
   }
 }
