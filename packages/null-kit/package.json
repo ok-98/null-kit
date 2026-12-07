@@ -1,6 +1,6 @@
 {
   "name": "null-kit",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "type": "module",
   "description": "CSS-only design system — Tailwind v4 plugin. Brutalist / cyberpunk aesthetic.",
   "license": "MIT",
