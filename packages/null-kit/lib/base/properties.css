@@ -33,6 +33,8 @@
 @property --color-primary-content { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
 @property --color-secondary         { syntax: "<color>"; inherits: true; initial-value: #ff00a8; /* --magenta */ }
 @property --color-secondary-content { syntax: "<color>"; inherits: true; initial-value: #f2f2ee; /* --concrete-0 */ }
+@property --color-accent { syntax: "<color>"; inherits: true; initial-value: #00f0ff; /* --cyan */ }
+@property --color-accent-content { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
 @property --color-neutral         { syntax: "<color>"; inherits: true; initial-value: #000000; /* --concrete-900 */ }
 @property --color-neutral-content { syntax: "<color>"; inherits: true; initial-value: #f2f2ee; /* --concrete-0 */ }
 @property --color-base-100     { syntax: "<color>"; inherits: true; initial-value: #f2f2ee; /* --concrete-0 */ }

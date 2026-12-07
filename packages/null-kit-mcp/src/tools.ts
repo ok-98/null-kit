@@ -46,7 +46,7 @@ export function registerTools(server: McpServer): void {
         group: z
           .enum(['accents', 'concrete', 'semantic', 'shadows', 'fonts'])
           .describe(
-            'Token group: "accents" (fixed brand colors), "concrete" (neutral ramp), "semantic" (theme-dependent tokens), "shadows" (slab shadow system), "fonts" (font family vars)'
+            'Token group: "semantic" (theme-dependent tokens; their "tailwind" field is the utility name to use in markup, e.g. bg-primary), "shadows" (slab shadow system), "accents" and "concrete" (raw palette for themes and component CSS only, never in markup), "fonts" (font family vars)'
           ),
       },
     },

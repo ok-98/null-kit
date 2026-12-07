@@ -109,7 +109,8 @@
     --btn-border: var(--acid);
   }
 
-  .btn-warn {
+  .btn-warn,
+  .btn-warning {
     --btn-bg: var(--amber);
     --btn-fg: var(--concrete-900);
     --btn-border: var(--amber);

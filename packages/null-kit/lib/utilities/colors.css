@@ -24,6 +24,8 @@
   .bg-primary-content   { background-color: var(--color-primary-content); }
   .bg-secondary         { background-color: var(--color-secondary); }
   .bg-secondary-content { background-color: var(--color-secondary-content); }
+  .bg-accent            { background-color: var(--color-accent); }
+  .bg-accent-content    { background-color: var(--color-accent-content); }
   .bg-neutral           { background-color: var(--color-neutral); }
   .bg-neutral-content   { background-color: var(--color-neutral-content); }
 
@@ -72,6 +74,8 @@
   .text-primary-content   { color: var(--color-primary-content); }
   .text-secondary         { color: var(--color-secondary); }
   .text-secondary-content { color: var(--color-secondary-content); }
+  .text-accent            { color: var(--color-accent); }
+  .text-accent-content    { color: var(--color-accent-content); }
   .text-neutral           { color: var(--color-neutral); }
   .text-neutral-content   { color: var(--color-neutral-content); }
 
@@ -117,6 +121,7 @@
   .border-primary-content   { border-color: var(--color-primary-content); }
   .border-secondary         { border-color: var(--color-secondary); }
   .border-secondary-content { border-color: var(--color-secondary-content); }
+  .border-accent             { border-color: var(--color-accent); }
   .border-neutral           { border-color: var(--color-neutral); }
 
   .border-success           { border-color: var(--color-success); }

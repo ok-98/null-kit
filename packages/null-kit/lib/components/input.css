@@ -47,7 +47,8 @@
   }
 
   /* Error state */
-  .input-err {
+  .input-err,
+  .input-error {
     --input-border: var(--magenta);
     --input-focus-shadow: inset 0 0 0 3px var(--magenta), 0 0 24px 0 color-mix(in oklch, var(--magenta), transparent 60%);
     background-color: color-mix(in oklab, var(--magenta) 12%, var(--color-base-100));
@@ -73,7 +74,8 @@
   }
 
   @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
-    :scope .input-err {
+    :scope .input-err,
+    :scope .input-error {
       --input-fg: var(--magenta);
       --input-border: var(--magenta);
       background-color: color-mix(in oklab, var(--magenta) 14%, var(--concrete-800));

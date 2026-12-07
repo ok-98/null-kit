@@ -14,6 +14,8 @@ export type Token = {
   name: string;
   value: string;
   description: string;
+  /** Tailwind theme name: colors pair with bg-/text-/border-/ring-… (bg-primary), shadows with shadow- (shadow-slab). Absent = not for markup. */
+  tailwind?: string;
 };
 
 export type TokenGroup = {
@@ -93,9 +95,7 @@ export const COMPONENTS: Component[] = [
     variants: [
       '.badge-dot',
       '.badge-live',
-      '.badge-warn',
       '.badge-warning',
-      '.badge-err',
       '.badge-error',
       '.badge-off',
       '.badge-idle',
@@ -135,7 +135,7 @@ export const COMPONENTS: Component[] = [
       '.btn-secondary',
       '.btn-success',
       '.btn-error',
-      '.btn-warn',
+      '.btn-warning',
       '.btn-info',
       '.btn-ghost',
       '.btn-inv',
@@ -160,10 +160,9 @@ export const COMPONENTS: Component[] = [
       '.panel-slab',
       '.panel-slab-sm',
       '.panel-slab-lg',
-      '.labelbar-acid',
-      '.labelbar-mag',
+      '.labelbar-primary',
       '.labelbar-success',
-      '.labelbar-warn',
+      '.labelbar-warning',
       '.labelbar-error',
       '.labelbar-info',
       '.labelbar-secondary',
@@ -251,7 +250,7 @@ export const COMPONENTS: Component[] = [
       '--input-focus-shadow': 'inset 0 0 0 3px var(--acid)',
       '--input-placeholder': 'var(--concrete-300)',
     },
-    variants: ['.input-success', '.input-err'],
+    variants: ['.input-success', '.input-error'],
     modifiers: [],
     description: 'Text input field. Focus ring uses --acid inset shadow.',
     usageExample: '<input type="text" class="input" placeholder="Enter value" />',
@@ -412,17 +411,16 @@ export const COMPONENTS: Component[] = [
     },
     variants: [
       '.tag-inv',
-      '.tag-acid',
-      '.tag-mag',
+      '.tag-primary',
       '.tag-success',
-      '.tag-warn',
+      '.tag-warning',
       '.tag-error',
       '.tag-info',
       '.tag-secondary',
     ],
     modifiers: [],
     description: 'Inline tag/chip. .cap is a smaller monospace label variant.',
-    usageExample: '<span class="tag tag-acid">v1.0.0</span>',
+    usageExample: '<span class="tag tag-primary">v1.0.0</span>',
   },
   {
     name: 'toggle',
@@ -544,6 +542,26 @@ export const TOKEN_GROUPS: TokenGroup[] = [
         description: 'Text on secondary color. Same in both themes.',
       },
       {
+        name: '--color-accent',
+        value: 'var(--cyan)',
+        description: 'Third accent color: links, info highlights. #00f0ff in both themes.',
+      },
+      {
+        name: '--color-accent-content',
+        value: 'var(--concrete-900)',
+        description: 'Text on accent color. Black.',
+      },
+      {
+        name: '--color-neutral',
+        value: 'var(--concrete-900) light / var(--concrete-0) dark',
+        description: 'Inverted, high-contrast block background.',
+      },
+      {
+        name: '--color-neutral-content',
+        value: 'var(--concrete-0) light / var(--concrete-900) dark',
+        description: 'Text on neutral color.',
+      },
+      {
         name: '--color-base-100',
         value: 'var(--concrete-0) light / var(--concrete-800) dark',
         description: 'Page/component background.',
@@ -582,6 +600,16 @@ export const TOKEN_GROUPS: TokenGroup[] = [
         name: '--color-error',
         value: 'var(--blood)',
         description: 'Error state color.',
+      },
+      ...(['info', 'success', 'warning'] as const).map((s) => ({
+        name: `--color-${s}-content`,
+        value: 'var(--concrete-900)',
+        description: `Text on ${s} color. Black.`,
+      })),
+      {
+        name: '--color-error-content',
+        value: 'var(--concrete-0)',
+        description: 'Text on error color. Off-white.',
       },
       {
         name: '--rule-color',
@@ -650,3 +678,15 @@ export const TOKEN_GROUPS: TokenGroup[] = [
     ],
   },
 ];
+
+// Markup uses semantic Tailwind names only (daisyUI-style). Raw palette tokens (accents, concrete)
+// get no `tailwind` name: they are for themes and component CSS, not for class attributes.
+for (const group of TOKEN_GROUPS) {
+  for (const token of group.tokens) {
+    if (group.group === 'semantic') {
+      token.tailwind = token.name === '--rule-color' ? 'rule' : token.name.replace('--color-', '');
+    } else if (group.group === 'shadows' && /^--shadow-slab(-sm|-lg)?$/.test(token.name)) {
+      token.tailwind = token.name.replace('--shadow-', '');
+    }
+  }
+}

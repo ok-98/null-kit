@@ -227,11 +227,13 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 
 | Component | File | Classes | Status |
 |---|---|---|---|
-| Button | `lib/components/button.css` | `.btn` `-primary` `-secondary` `-success` `-error` `-warn` `-info` `-ghost` `-inv` `-link` `-sm` `-lg` `-wide` `-block` `-square` | stable |
-| Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warn` `-warning` `-err` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
-| Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` · `.cap` | stable |
-| Input | `lib/components/input.css` | `.input` `-success` `-err` | stable |
-| Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` | stable |
+| Button | `lib/components/button.css` | `.btn` `-primary` `-secondary` `-success` `-error` `-warning` `-info` `-ghost` `-inv` `-link` `-sm` `-lg` `-wide` `-block` `-square` | stable |
+| Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warning` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
+| Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-primary` `-secondary` `-success` `-warning` `-error` `-info` · `.cap` | stable |
+| Input | `lib/components/input.css` | `.input` `-success` `-error` | stable |
+| Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-primary` `-secondary` `-success` `-warning` `-error` `-info` | stable |
+
+Variant names are semantic, as in daisyUI (`primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`). The legacy raw-color and short names (`-acid`, `-mag`, `-warn`, `-err`) remain as aliases for compatibility only; don't document or use them.
 | Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` | stable |
 | Avatar | `lib/components/avatar.css` | `.avatar` `-ring` `-online` `-offline` `-xs/sm/md/lg/xl` · `.avatar-group` | stable |
 | Modal | `lib/components/modal.css` | `.modal` `.modal-box` `.modal-title` `.modal-desc` `.modal-actions` `.modal-backdrop` `.modal-error` `-sm/md/lg/xl/full` | stable |
@@ -255,7 +257,8 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 
 | Utility | File | Classes |
 |---|---|---|
-| Colors | `lib/utilities/colors.css` | `.bg-{color}` `.text-{color}` `.border-{color}` `.ring-{color}` `.fill-{color}` `.stroke-{color}` — all semantic tokens + raw accents + concrete ramp |
+| Colors | `lib/utilities/colors.css` | `.bg-{color}` `.text-{color}` `.border-{color}` `.ring-{color}` `.fill-{color}` `.stroke-{color}` — plain-CSS fallback for the prebuilt `dist/null-kit.css` (no variants) |
+| Tailwind theme | `src/index.ts` (`TAILWIND_COLORS`, `TAILWIND_SHADOWS`) | The plugin registers semantic colors (`primary`, `secondary`, `accent`, `neutral`, `base-100/200/300`, `base-content`, `info`, `success`, `warning`, `error`, `*-content`, `rule`) and `shadow-slab-sm/slab/slab-lg` as real Tailwind utilities, so `hover:bg-primary`, `md:border-b-rule` and `bg-primary/50` work. Raw palette names (`acid`, `concrete-*`) are deliberately not registered |
 | Glitch | `lib/utilities/glitch.css` | `.glitch` (needs `data-text`) · `.stroke-text` · `.animate-blink/marquee/glitch1/glitch2/crt` |
 | Scanlines | `lib/utilities/scanlines.css` | `.scanlines` (::after overlay) · `.noise` (::before texture) |
 | Hatched | `lib/utilities/hatched.css` | `.hatched` (45° diagonal lines, light: black, dark: acid) |

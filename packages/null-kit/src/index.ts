@@ -20,6 +20,28 @@ interface SourceFile {
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 
+// Semantic names only (daisyUI-style): markup says what a color means, the theme says which color it is.
+// Raw palette vars (--acid, --concrete-*) stay out of the Tailwind theme on purpose.
+const SEMANTIC = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "error"]
+
+// Tailwind theme colors pointing at null-kit's runtime vars (theme switching keeps working)
+const TAILWIND_COLORS: Record<string, string> = {
+  ...Object.fromEntries(SEMANTIC.flatMap((c) => [
+    [c, `var(--color-${c})`],
+    [`${c}-content`, `var(--color-${c}-content)`],
+  ])),
+  "base-100": "var(--color-base-100)",
+  "base-200": "var(--color-base-200)",
+  "base-300": "var(--color-base-300)",
+  "base-content": "var(--color-base-content)",
+  // Theme-aware rule line: black in light, acid in dark
+  rule: "var(--rule-color)",
+}
+
+const TAILWIND_SHADOWS: Record<string, string> = Object.fromEntries(
+  ["slab-sm", "slab", "slab-lg"].map((s) => [s, `var(--shadow-${s})`]),
+)
+
 function libPath(...parts: string[]): string {
   return path.join(ROOT, "lib", ...parts)
 }
@@ -114,15 +136,18 @@ export default plugin.withOptions<NullKitOptions>(
   function nullKitConfig(options = {}) {
     const themeEntries = parseThemesOption(options?.themes)
     const prefersEntry = themeEntries.find((e) => e.isPrefersDark)
+    // Real Tailwind utilities for the tokens, so variants work: hover:bg-primary, md:border-rule, shadow-slab
+    const theme = { extend: { colors: TAILWIND_COLORS, boxShadow: TAILWIND_SHADOWS } }
 
     if (prefersEntry) {
       return {
+        theme,
         darkMode: ["variant", [
           `[data-theme="${prefersEntry.name}"] &`,
           `@media (prefers-color-scheme: dark) { :root:not([data-theme]) & }`,
         ]] as const,
       }
     }
-    return {}
+    return { theme }
   }
 )
