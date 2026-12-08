@@ -96,4 +96,23 @@
       rgba(0, 0, 0, 0.18) 2px 3px
     );
   }
+
+  /* Reduced motion: stop the decorative loops. Glitch keeps its static colour split,
+     CRT keeps its scanline grid; the sweep band is hidden so it doesn't park at the top. */
+  @media (prefers-reduced-motion: reduce) {
+    .glitch::before,
+    .glitch::after,
+    .crt,
+    .animate-blink,
+    .animate-marquee,
+    .animate-glitch1,
+    .animate-glitch2,
+    .animate-crt {
+      animation: none;
+    }
+
+    .crt::before {
+      display: none;
+    }
+  }
 }

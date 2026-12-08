@@ -30,4 +30,11 @@
     background-image: none;
     animation: blink 1.2s step-end infinite;
   }
+
+  /* Reduced motion: hold the placeholder still (the shine sits off-element at rest) */
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
 }

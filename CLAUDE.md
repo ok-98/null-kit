@@ -266,6 +266,9 @@ Variant names are semantic, as in daisyUI (`primary`, `secondary`, `accent`, `ne
 | Radius | `lib/utilities/radius.css` | All map to `0` per zero-radius policy |
 | Glass | `lib/utilities/glass.css` | `.glass` |
 
+### Reduced motion
+Decorative loops honour `prefers-reduced-motion: reduce`: `.glitch`, `.crt`, `.animate-*` and `.skeleton` stop (glitch keeps its static split, CRT its scanline grid). Loading spinners keep running because they signal status. Any new looping effect needs the same guard, in its own file.
+
 ## Browser Requirements
 
 No polyfills. No IE. Modern only:
