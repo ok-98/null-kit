@@ -164,3 +164,18 @@ test('dialog and dropdown support keyboard opening, navigation, and dismissal', 
   await page.locator('#dropdown:not(:popover-open)').waitFor({ state: 'attached' })
   assert.equal(await dropdownTrigger.evaluate((element) => element.matches(':focus')), true)
 })
+
+test('accordion summary marker reflects the open state', async (t) => {
+  const page = await openPage(t, standaloneCss, `
+    <details class="accordion" id="closed"><summary>A</summary></details>
+    <details class="accordion" id="open" open><summary>B</summary></details>
+    <details class="accordion accordion-plus" id="plus"><summary>C</summary></details>
+    <details class="accordion accordion-plus" id="minus" open><summary>D</summary></details>
+  `)
+
+  const marker = (id, property) => computed(page.locator(`${id} > summary`), property, '::after')
+  assert.equal(await marker('#closed', 'transform'), 'none')
+  assert.notEqual(await marker('#open', 'transform'), 'none')
+  assert.equal(await marker('#plus', 'content'), '"+"')
+  assert.equal(await marker('#minus', 'content'), '"−"')
+})
