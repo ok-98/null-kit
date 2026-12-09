@@ -48,7 +48,7 @@
   /* ---- Color variants ---- */
   .fab-secondary {
     --fab-bg: var(--magenta);
-    --fab-fg: var(--concrete-0);
+    --fab-fg: var(--concrete-900);
     --fab-border: var(--rule-color, var(--concrete-900));
     --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
@@ -62,7 +62,7 @@
 
   .fab-error {
     --fab-bg: var(--blood);
-    --fab-fg: var(--concrete-0);
+    --fab-fg: var(--concrete-900);
     --fab-border: var(--blood);
     --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }

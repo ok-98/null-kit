@@ -538,8 +538,8 @@ export const TOKEN_GROUPS: TokenGroup[] = [
       },
       {
         name: '--color-secondary-content',
-        value: 'var(--concrete-0)',
-        description: 'Text on secondary color. Same in both themes.',
+        value: 'var(--concrete-900)',
+        description: 'Text on secondary color. Black in both themes.',
       },
       {
         name: '--color-accent',
@@ -608,8 +608,8 @@ export const TOKEN_GROUPS: TokenGroup[] = [
       })),
       {
         name: '--color-error-content',
-        value: 'var(--concrete-0)',
-        description: 'Text on error color. Off-white.',
+        value: 'var(--concrete-900)',
+        description: 'Text on error color. Black.',
       },
       {
         name: '--rule-color',
