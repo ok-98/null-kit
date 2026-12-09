@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   title: 'null-kit',
   description: 'CSS-only design system — Tailwind v4 plugin. Brutalist. Cyberpunk. Zero radii.',
-  base: '/',
+  base: '/null-kit/',
   srcDir: 'src',
 
   head: [
