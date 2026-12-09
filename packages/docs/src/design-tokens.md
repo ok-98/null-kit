@@ -86,6 +86,12 @@ Slab shadows only — no blur, hard pixel offsets.
 Null Kit's radius tokens are `0px`. Add `data-null-kit-square` to opt into
 forcing square corners throughout a region.
 
+## Keyboard focus
+
+`--focus-ring` sets the keyboard focus outline for interactive components.
+It is black in the light theme and acid in the dark theme. For a custom theme,
+choose a color that contrasts with the surface surrounding its controls.
+
 ## Typography
 
 | Variable | Font | Role |

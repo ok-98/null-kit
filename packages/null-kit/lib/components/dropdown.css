@@ -76,6 +76,12 @@
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .dropdown-content[popover] {
+      transition: none;
+    }
+  }
+
   /* ---- Menu items ---- */
   .dropdown-content li {
     list-style: none;

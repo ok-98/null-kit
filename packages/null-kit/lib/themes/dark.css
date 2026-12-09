@@ -42,6 +42,7 @@
   --shadow-slab-cyan: 8px 8px 0 0 var(--cyan);
 
   --rule-color: var(--acid);
+  --focus-ring: var(--acid);
 
   --radius-box:      0px;
   --radius-field:    0px;

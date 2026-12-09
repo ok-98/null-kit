@@ -39,6 +39,7 @@
 
   /* Rule line color for panels/borders */
   --rule-color: var(--concrete-900);
+  --focus-ring: var(--concrete-900);
 
   /* Zero radius — non-negotiable */
   --radius-box:      0px;

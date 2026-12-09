@@ -74,11 +74,11 @@ export const InButton: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12 }}>
       <button className="btn btn-primary" disabled>
-        <span className="loading loading-spin loading-sm" />
+        <span className="loading loading-spin loading-sm" aria-hidden="true" />
         LOADING
       </button>
       <button className="btn" disabled>
-        <span className="loading loading-dots loading-sm" />
+        <span className="loading loading-dots loading-sm" aria-hidden="true" />
         SYNCING
       </button>
     </div>
@@ -88,8 +88,8 @@ export const InButton: Story = {
 export const InPanel: Story = {
   render: () => (
     <div className="panel" style={{ width: 280, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, padding: '2rem' }}>
-      <span className="loading loading-scan loading-xl text-acid" />
-      <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.1em', opacity: 0.6, margin: 0 }}>
+      <span className="loading loading-scan loading-xl text-acid" aria-hidden="true" />
+      <p role="status" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0 }}>
         SCANNING NETWORK...
       </p>
     </div>

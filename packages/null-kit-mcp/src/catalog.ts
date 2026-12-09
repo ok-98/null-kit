@@ -247,12 +247,12 @@ export const COMPONENTS: Component[] = [
       '--input-bg': 'var(--color-base-100)',
       '--input-fg': 'var(--color-base-content)',
       '--input-border': 'var(--rule-color, var(--color-base-content))',
-      '--input-focus-shadow': 'inset 0 0 0 3px var(--acid)',
+      '--input-focus-shadow': 'inset 0 0 0 3px var(--focus-ring, var(--color-base-content))',
       '--input-placeholder': 'var(--concrete-300)',
     },
     variants: ['.input-success', '.input-error'],
     modifiers: [],
-    description: 'Text input field. Focus ring uses --acid inset shadow.',
+    description: 'Text input field with a theme-aware keyboard focus outline.',
     usageExample: '<input type="text" class="input" placeholder="Enter value" />',
   },
   {
@@ -270,8 +270,8 @@ export const COMPONENTS: Component[] = [
       '.loading-scan',
     ],
     modifiers: ['.loading-xs', '.loading-sm', '.loading-lg', '.loading-xl'],
-    description: 'CSS-only loading spinners. Pick a variant for the animation type.',
-    usageExample: '<span class="loading loading-spin loading-sm"></span>',
+    description: 'Loading indicators. Shapes remain visible with reduced motion. Pair an indicator with status text.',
+    usageExample: '<span role="status"><span class="loading loading-spin loading-sm" aria-hidden="true"></span> Loading…</span>',
   },
   {
     name: 'modal',
@@ -348,6 +348,19 @@ export const COMPONENTS: Component[] = [
       '<div class="rating rating-sm"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></div>',
   },
   {
+    name: 'select',
+    baseClass: '.select',
+    cssVars: {
+      '--select-bg': 'var(--color-base-100)',
+      '--select-fg': 'var(--color-base-content)',
+      '--select-border': 'var(--rule-color, var(--color-base-content))',
+    },
+    variants: ['.select-error'],
+    modifiers: [],
+    description: 'Styled native select with native keyboard behavior, disabled state, and an error border for aria-invalid or user-invalid fields.',
+    usageExample: '<label for="frequency">Email frequency</label><select class="select" id="frequency" name="frequency" required><option value="">Choose a frequency</option><option value="weekly">Weekly</option></select>',
+  },
+  {
     name: 'skeleton',
     baseClass: '.skeleton',
     cssVars: {
@@ -397,9 +410,9 @@ export const COMPONENTS: Component[] = [
     variants: ['.tabs-boxed'],
     modifiers: [],
     description:
-      'Tab navigation. Use .tab on each tab item, .tab-active for the active tab.',
+      'Use .tab on navigation links and aria-current="page" on the current link. Interactive tab panels require keyboard and selection behavior in the application.',
     usageExample:
-      '<div class="tabs"><button class="tab tab-active">Tab 1</button><button class="tab">Tab 2</button></div>',
+      '<nav class="tabs" aria-label="System pages"><a class="tab" href="/system" aria-current="page">Overview</a><a class="tab" href="/system/network">Network</a></nav>',
   },
   {
     name: 'tag',
@@ -616,6 +629,11 @@ export const TOKEN_GROUPS: TokenGroup[] = [
         value: 'var(--concrete-900) light / var(--acid) dark',
         description:
           'Border/rule color. Black in light theme, acid (#c6ff00) in dark theme. Key theme differentiator.',
+      },
+      {
+        name: '--focus-ring',
+        value: 'var(--concrete-900) light / var(--acid) dark',
+        description: 'Keyboard focus outline around interactive components.',
       },
     ],
   },
