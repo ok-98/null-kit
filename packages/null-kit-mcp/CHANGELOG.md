@@ -1,5 +1,18 @@
 # null-kit-mcp
 
+## 0.1.3
+
+### Patch Changes
+
+- b3fb909: Use black text on magenta and blood fills. Off-white on `--magenta` (3.2:1)
+  and `--blood` (3.4:1) failed WCAG AA for normal text; black reaches 5.8:1 and
+  5.6:1. Affects `--color-secondary-content`, `--color-error-content` and the
+  secondary/error variants of btn, badge, tag, fab, alert and labelbar.
+- c788ed1: Add a styled native select, theme-aware keyboard focus indicators, and
+  reduced-motion styles for loaders, dialogs, and dropdowns. Update the component
+  catalog and add working tabs and settings form examples.
+- 692d717: Remove `.progress-animate` from the Progress catalog entry. The class never existed in null-kit.
+
 ## 0.1.2
 
 ### Patch Changes
