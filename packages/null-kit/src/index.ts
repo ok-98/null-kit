@@ -112,16 +112,31 @@ export default plugin.withOptions<NullKitOptions>(
         }
       }
 
-      // Register dark: variant based on configured prefersdark theme
       const prefersEntry = themeEntries.find((e) => e.isPrefersDark)
-      if (prefersEntry) {
-        addVariant("dark", [
-          `[data-theme="${prefersEntry.name}"] &`,
-          `@media (prefers-color-scheme: dark) { :root:not([data-theme]) & }`,
-        ])
-      } else {
-        const darkEntry = themeEntries.find((e) => !e.isDefault) ?? themeEntries[1]
-        if (darkEntry) addVariant("dark", `[data-theme="${darkEntry.name}"] &`)
+      const darkEntry = prefersEntry ?? themeEntries.find((e) => !e.isDefault) ?? themeEntries[1]
+      if (darkEntry) {
+        const theme = `[data-theme="${darkEntry.name}"]`
+        const boundary = `[data-theme]:not(${theme})`
+        const darkMode = "--null-kit-dark-mode"
+        // The selector covers theme roots and uninterrupted dark sections.
+        // The inherited state handles dark sections that re-enter below a light boundary.
+        addBase({
+          ":where(:root, [data-theme])": { [darkMode]: "0" },
+          [`:where(${theme})`]: { [darkMode]: "1" },
+        })
+        const variants = [
+          `&:where(${theme}, ${theme} :not(${boundary}, ${theme} ${boundary} *))`,
+          `@container style(${darkMode}: 1) { &:not(:where([data-theme])) }`,
+        ]
+        if (prefersEntry) {
+          const systemRoot = ":root:not([data-theme])"
+          const darkMedia = "@media (prefers-color-scheme: dark)"
+          addBase({ [darkMedia]: { [`:where(${systemRoot})`]: { [darkMode]: "1" } } })
+          variants.push(
+            `${darkMedia} { &:where(${systemRoot}, ${systemRoot} :not([data-theme], [data-theme] *)) }`,
+          )
+        }
+        addVariant("dark", variants)
       }
 
       for (const { name, css: src } of readGroup("components")) {
@@ -133,21 +148,8 @@ export default plugin.withOptions<NullKitOptions>(
       }
     }
   },
-  function nullKitConfig(options = {}) {
-    const themeEntries = parseThemesOption(options?.themes)
-    const prefersEntry = themeEntries.find((e) => e.isPrefersDark)
+  function nullKitConfig() {
     // Real Tailwind utilities for the tokens, so variants work: hover:bg-primary, md:border-rule, shadow-slab
-    const theme = { extend: { colors: TAILWIND_COLORS, boxShadow: TAILWIND_SHADOWS } }
-
-    if (prefersEntry) {
-      return {
-        theme,
-        darkMode: ["variant", [
-          `[data-theme="${prefersEntry.name}"] &`,
-          `@media (prefers-color-scheme: dark) { :root:not([data-theme]) & }`,
-        ]] as const,
-      }
-    }
-    return { theme }
+    return { theme: { extend: { colors: TAILWIND_COLORS, boxShadow: TAILWIND_SHADOWS } } }
   }
 )

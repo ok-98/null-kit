@@ -21,6 +21,7 @@
     ".": "./index.js",
     "./theme": "./theme.js",
     "./css": "./dist/null-kit.css",
+    "./fonts": "./lib/fonts.css",
     "./themes": "./dist/themes.css"
   },
   "files": [
@@ -35,6 +36,7 @@
     "build:watch": "tsx src/build.ts --watch",
     "dev": "tsx src/build.ts --serve",
     "typecheck": "tsc --noEmit",
+    "test": "node --test test/browser.test.mjs",
     "prepublishOnly": "pnpm run build"
   },
   "keywords": [
@@ -59,6 +61,7 @@
     "autoprefixer": "^10.5.0",
     "cssnano": "^7.1.7",
     "esbuild": "^0.25.3",
+    "playwright": "1.59.1",
     "postcss-import": "^16.1.1",
     "tailwindcss": "^4.2.4",
     "tsx": "^4.19.4"

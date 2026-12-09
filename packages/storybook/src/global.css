@@ -1,3 +1,4 @@
+@import "null-kit/fonts";
 @import "tailwindcss";
 @plugin "null-kit" {
   themes: light --default, dark --prefersdark;

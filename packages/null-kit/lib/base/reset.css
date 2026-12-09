@@ -3,6 +3,11 @@
   *::before,
   *::after {
     box-sizing: border-box;
+  }
+
+  :where([data-null-kit-square], [data-null-kit-square] *),
+  :where([data-null-kit-square], [data-null-kit-square] *)::before,
+  :where([data-null-kit-square], [data-null-kit-square] *)::after {
     border-radius: 0 !important;
   }
 

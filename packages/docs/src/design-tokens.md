@@ -81,15 +81,10 @@ Slab shadows only — no blur, hard pixel offsets.
 | `--shadow-slab-mag` | `8px 8px 0 0 #ff00a8` | same |
 | `--shadow-slab-cyan` | `8px 8px 0 0 #00f0ff` | same |
 
-## Zero-radius policy
+## Corner radius
 
-All radii are `0px`. Enforced globally:
-
-```css
-* { border-radius: 0 !important; }
-```
-
-Never override this.
+Null Kit's radius tokens are `0px`. Add `data-null-kit-square` to opt into
+forcing square corners throughout a region.
 
 ## Typography
 

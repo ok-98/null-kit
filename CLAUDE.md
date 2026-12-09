@@ -121,7 +121,8 @@ Values: `#f2f2ee` / `#e4e4de` / `#c9c9c1` / `#a8a89f` / `#76766c` / `#4a4a42` / 
 
 ### Zero-radius policy
 `--radius-box`, `--radius-field`, `--radius-selector` are all **`0px`**.  
-`reset.css` enforces `border-radius: 0 !important` on `*`. **Never override this.**
+`reset.css` enforces `border-radius: 0 !important` within a region opted in
+with `data-null-kit-square`.
 
 ### Border widths
 - Default on components: **3px**
@@ -176,7 +177,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 **Rules:**
 - No raw color values — always reference `--acid`, `--concrete-*`, or `--color-*` tokens. No hex fallbacks in `var()` — tokens are defined in `properties.css` and are always available
 - No `border-radius` on anything — ever
-- No `!important` (except the global radius reset in reset.css)
+- No `!important` (except the opt-in radius reset in reset.css)
 - No element selectors in components (`.btn {}` yes, `button {}` no)
 - Variant naming: single-dash (`.btn-primary`, `.badge-live`)
 
@@ -263,7 +264,7 @@ Variant names are semantic, as in daisyUI (`primary`, `secondary`, `accent`, `ne
 | Scanlines | `lib/utilities/scanlines.css` | `.scanlines` (::after overlay) · `.noise` (::before texture) |
 | Hatched | `lib/utilities/hatched.css` | `.hatched` (45° diagonal lines, light: black, dark: acid) |
 | Join | `lib/utilities/join.css` | `.join` `.join-vertical` |
-| Radius | `lib/utilities/radius.css` | All map to `0` per zero-radius policy |
+| Radius | `lib/utilities/radius.css` | `.rounded-box` `.rounded-field` `.rounded-selector` `.rounded-none` |
 | Glass | `lib/utilities/glass.css` | `.glass` |
 
 ### Reduced motion
