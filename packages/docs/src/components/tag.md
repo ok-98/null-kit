@@ -7,8 +7,8 @@ Tags for categorization. Caps for field labels and metadata.
 ```html
 <span class="tag">NULL//CORE</span>
 <span class="tag tag-inv">INVERSE</span>
-<span class="tag tag-acid">ACID</span>
-<span class="tag tag-mag">MAGENTA</span>
+<span class="tag tag-primary">PRIMARY</span>
+<span class="tag tag-secondary">SECONDARY</span>
 ```
 
 ## Cap
@@ -25,6 +25,10 @@ Uppercase monospace label. Used above inputs, beside stats.
 |---|---|
 | `.tag` | Default tag — border, transparent bg |
 | `.tag-inv` | Inverted — filled background |
-| `.tag-acid` | Acid fill |
-| `.tag-mag` | Magenta fill |
+| `.tag-primary` | Acid fill |
+| `.tag-secondary` | Magenta fill |
+| `.tag-success` | Green fill |
+| `.tag-warning` | Amber fill |
+| `.tag-error` | Blood fill |
+| `.tag-info` | Cyan fill |
 | `.cap` | Small caps label, mono font |

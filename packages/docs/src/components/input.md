@@ -6,31 +6,27 @@ Text input field. 3px border. No radius. Full-width by default.
 
 ```html
 <input class="input" type="text" placeholder="ENTER VALUE...">
-<input class="input input-err" type="text" placeholder="INVALID">
+<input class="input input-success" type="text" placeholder="VALID">
+<input class="input input-error" type="text" placeholder="INVALID">
 ```
 
-## Sizes
+## Textarea and select
 
-```html
-<input class="input input-xs" type="text" placeholder="XS">
-<input class="input input-sm" type="text" placeholder="SM">
-<input class="input input-md" type="text" placeholder="MD">
-<input class="input input-lg" type="text" placeholder="LG">
-<input class="input input-xl" type="text" placeholder="XL">
-```
-
-## Textarea
-
-`.input` also works on `<textarea>`:
+`.input` also works on `<textarea>` and `<select>`:
 
 ```html
 <textarea class="input" rows="4" placeholder="MULTILINE..."></textarea>
+
+<select class="input">
+  <option>NOMINAL // 48 Hz</option>
+  <option>MAXIMUM // 240 Hz</option>
+</select>
 ```
 
 ## Classes
 
 | Class | Description |
 |---|---|
-| `.input` | Base input |
-| `.input-err` | Error state — blood/magenta border |
-| `.input-xs/sm/md/lg/xl` | Size variants |
+| `.input` | Base input, textarea or select |
+| `.input-success` | Success state, green border |
+| `.input-error` | Error state, blood border |

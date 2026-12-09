@@ -43,7 +43,7 @@ export default defineConfig({
           { text: 'Alert', link: '/components/alert' },
           { text: 'Avatar', link: '/components/avatar' },
           { text: 'Modal', link: '/components/modal' },
-          { text: 'Meter', link: '/components/meter' },
+          { text: 'Progress', link: '/components/progress' },
           { text: 'Table', link: '/components/table' },
           { text: 'Tabs', link: '/components/tabs' },
         ],
