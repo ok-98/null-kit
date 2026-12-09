@@ -10,23 +10,20 @@ Text input field. 3px border. No radius. Full-width by default.
 <input class="input input-error" type="text" placeholder="INVALID">
 ```
 
-## Textarea and select
+## Textarea
 
-`.input` also works on `<textarea>` and `<select>`:
+`.input` also works on `<textarea>`:
 
 ```html
 <textarea class="input" rows="4" placeholder="MULTILINE..."></textarea>
-
-<select class="input">
-  <option>NOMINAL // 48 Hz</option>
-  <option>MAXIMUM // 240 Hz</option>
-</select>
 ```
+
+For `<select>`, use [Select](/components/select).
 
 ## Classes
 
 | Class | Description |
 |---|---|
-| `.input` | Base input, textarea or select |
+| `.input` | Base input or textarea |
 | `.input-success` | Success state, green border |
 | `.input-error` | Error state, blood border |

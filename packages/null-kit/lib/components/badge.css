@@ -43,7 +43,7 @@
 
   .badge-err {
     --badge-bg: var(--blood);
-    --badge-fg: var(--concrete-0);
+    --badge-fg: var(--concrete-900);
     --badge-border: var(--blood);
   }
 
@@ -74,13 +74,13 @@
 
   .badge-secondary {
     --badge-bg: var(--magenta);
-    --badge-fg: var(--concrete-0);
+    --badge-fg: var(--concrete-900);
     --badge-border: var(--magenta);
   }
 
   .badge-error {
     --badge-bg: var(--blood);
-    --badge-fg: var(--concrete-0);
+    --badge-fg: var(--concrete-900);
     --badge-border: var(--blood);
   }
 

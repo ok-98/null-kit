@@ -51,8 +51,8 @@
   .labelbar-acid,
   .labelbar-primary      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
   .labelbar-mag,
-  .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
-  .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
+  .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-900); }
+  .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-900); }
   .labelbar-warn,
   .labelbar-warning      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
   .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
@@ -69,8 +69,8 @@
     :scope .labelbar-acid,
     :scope .labelbar-primary      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
     :scope .labelbar-mag,
-    :scope .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
-    :scope .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
+    :scope .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-900); }
+    :scope .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-900); }
     :scope .labelbar-warn,
     :scope .labelbar-warning      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
     :scope .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }
@@ -87,8 +87,8 @@
       :scope .labelbar-acid,
       :scope .labelbar-primary      { --labelbar-bg: var(--acid);    --labelbar-fg: var(--concrete-900); }
       :scope .labelbar-mag,
-      :scope .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-0); }
-      :scope .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-0); }
+      :scope .labelbar-secondary { --labelbar-bg: var(--magenta); --labelbar-fg: var(--concrete-900); }
+      :scope .labelbar-error     { --labelbar-bg: var(--blood);   --labelbar-fg: var(--concrete-900); }
       :scope .labelbar-warn,
       :scope .labelbar-warning      { --labelbar-bg: var(--amber);   --labelbar-fg: var(--concrete-900); }
       :scope .labelbar-info      { --labelbar-bg: var(--cyan);    --labelbar-fg: var(--concrete-900); }

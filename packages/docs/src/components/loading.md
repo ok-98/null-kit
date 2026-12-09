@@ -1,6 +1,6 @@
 # Loading
 
-Square status indicators drawn in CSS. They take the current text color. They keep running under reduced motion, because they signal status.
+Square status indicators drawn in CSS. They take the current text color. Under `prefers-reduced-motion: reduce` they hold still, so pair them with a text label or `aria-label` that says what is loading.
 
 ## Usage
 

@@ -62,6 +62,7 @@ corners throughout that region.
 | Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warn` `-warning` `-err` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-err` | stable |
+| Select | `lib/components/select.css` | `.select` `.select-error` | stable |
 | Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` | stable |
 | Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` | stable |
 | Avatar | `lib/components/avatar.css` | `.avatar` `-ring` `-online` `-offline` `-xs/sm/md/lg/xl` · `.avatar-group` | stable |

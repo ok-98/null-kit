@@ -35,6 +35,9 @@ your stylesheet. It works with the Tailwind plugin and the standalone CSS.
 The font stylesheet loads from Google Fonts. You can also load the fonts
 yourself and use the same typography tokens.
 
+For a complete form, see the [notification settings example](./components/select.md).
+For navigation links and interactive panels, see [Tabs](./components/tabs.md).
+
 ## Excluding components
 
 To load only what you need:

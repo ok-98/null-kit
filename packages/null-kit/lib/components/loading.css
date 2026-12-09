@@ -127,6 +127,18 @@
     animation: null-scanline 1s linear infinite;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .loading,
+    .loading::before,
+    .loading::after {
+      animation: none;
+    }
+
+    .loading-scan::after {
+      top: 44%;
+    }
+  }
+
   /* ---- Keyframes ---- */
   @keyframes null-spin {
     to { transform: rotate(360deg); }

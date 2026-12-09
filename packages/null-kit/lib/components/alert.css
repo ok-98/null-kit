@@ -70,7 +70,7 @@
 
   .alert-error {
     --alert-icon-bg: var(--blood);
-    --alert-icon-fg: var(--concrete-0);
+    --alert-icon-fg: var(--concrete-900);
   }
 
   .alert-info {
@@ -80,7 +80,7 @@
 
   .alert-secondary {
     --alert-icon-bg: var(--magenta);
-    --alert-icon-fg: var(--concrete-0);
+    --alert-icon-fg: var(--concrete-900);
   }
 
   /* Dark: desc text lighter + border matches icon bg per variant */

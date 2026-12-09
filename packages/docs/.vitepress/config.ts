@@ -52,6 +52,7 @@ export default defineConfig({
           { text: 'Progress', link: '/components/progress' },
           { text: 'Radio', link: '/components/radio' },
           { text: 'Rating', link: '/components/rating' },
+          { text: 'Select', link: '/components/select' },
           { text: 'Skeleton', link: '/components/skeleton' },
           { text: 'Stat', link: '/components/stat' },
           { text: 'Table', link: '/components/table' },

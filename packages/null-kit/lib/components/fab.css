@@ -40,15 +40,10 @@
     box-shadow: none;
   }
 
-  .fab:focus-visible {
-    outline: none;
-    box-shadow: inset 0 0 0 3px var(--acid);
-  }
-
   /* ---- Color variants ---- */
   .fab-secondary {
     --fab-bg: var(--magenta);
-    --fab-fg: var(--concrete-0);
+    --fab-fg: var(--concrete-900);
     --fab-border: var(--rule-color, var(--concrete-900));
     --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
@@ -62,7 +57,7 @@
 
   .fab-error {
     --fab-bg: var(--blood);
-    --fab-fg: var(--concrete-0);
+    --fab-fg: var(--concrete-900);
     --fab-border: var(--blood);
     --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
@@ -177,9 +172,10 @@
     box-shadow: none;
   }
 
+  .fab:focus-visible,
   .fab-item:focus-visible {
-    outline: none;
-    box-shadow: inset 0 0 0 3px var(--acid);
+    outline: 2px solid var(--focus-ring, var(--color-base-content));
+    outline-offset: 3px;
   }
 
   /* Position variants for .fab-group */

@@ -44,7 +44,7 @@ User config (Claude Code `~/.claude/settings.json` or project `.claude/settings.
 ```
 
 Resources always in context:
-- `null-kit://components` — all 23 components with classes, variants, CSS vars
+- `null-kit://components` — component catalog with classes, variants, and CSS vars
 - `null-kit://tokens` — all design tokens (accents, concrete ramp, semantic, shadows, fonts)
 
 Tools available on demand:
@@ -232,6 +232,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warning` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-primary` `-secondary` `-success` `-warning` `-error` `-info` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-error` | stable |
+| Select | `lib/components/select.css` | `.select` `.select-error` | stable |
 | Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-primary` `-secondary` `-success` `-warning` `-error` `-info` | stable |
 
 Variant names are semantic, as in daisyUI (`primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`). The legacy raw-color and short names (`-acid`, `-mag`, `-warn`, `-err`) remain as aliases for compatibility only; don't document or use them.
@@ -268,7 +269,7 @@ Variant names are semantic, as in daisyUI (`primary`, `secondary`, `accent`, `ne
 | Glass | `lib/utilities/glass.css` | `.glass` |
 
 ### Reduced motion
-Decorative loops honour `prefers-reduced-motion: reduce`: `.glitch`, `.crt`, `.animate-*` and `.skeleton` stop (glitch keeps its static split, CRT its scanline grid). Loading spinners keep running because they signal status. Any new looping effect needs the same guard, in its own file.
+Decorative loops honour `prefers-reduced-motion: reduce`: `.glitch`, `.crt`, `.animate-*`, `.skeleton` and `.loading` stop (glitch keeps its static split, CRT its scanline grid, scan its line mid-box). Any new looping effect needs the same guard, in its own file.
 
 ## Browser Requirements
 
