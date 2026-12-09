@@ -34,7 +34,7 @@
 
   .tag-mag {
     --tag-bg: var(--magenta);
-    --tag-fg: var(--concrete-0);
+    --tag-fg: var(--concrete-900);
     --tag-border: var(--magenta);
   }
 
@@ -47,13 +47,13 @@
 
   .tag-secondary {
     --tag-bg: var(--magenta);
-    --tag-fg: var(--concrete-0);
+    --tag-fg: var(--concrete-900);
     --tag-border: var(--magenta);
   }
 
   .tag-error {
     --tag-bg: var(--blood);
-    --tag-fg: var(--concrete-0);
+    --tag-fg: var(--concrete-900);
     --tag-border: var(--blood);
   }
 

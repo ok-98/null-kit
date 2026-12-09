@@ -70,14 +70,14 @@
 
   .btn-secondary {
     --btn-bg: var(--magenta);
-    --btn-fg: var(--concrete-0);
+    --btn-fg: var(--concrete-900);
     --btn-border: var(--rule-color, var(--concrete-900));
     --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-error {
     --btn-bg: var(--blood);
-    --btn-fg: var(--concrete-0);
+    --btn-fg: var(--concrete-900);
     --btn-border: var(--blood);
   }
 

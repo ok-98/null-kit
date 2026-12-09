@@ -62,7 +62,7 @@ Raw palette, fixed across all themes. Themes map the semantic names above onto t
 | `--color-base-300` | `#c9c9c1` | `#2a2a26` |
 | `--color-base-content` | `#000000` | `#f2f2ee` |
 | `--color-primary` / `-content` | `--acid` / `#000` | same |
-| `--color-secondary` / `-content` | `--magenta` / `#f2f2ee` | same |
+| `--color-secondary` / `-content` | `--magenta` / `#000` | same |
 | `--color-accent` / `-content` | `--cyan` / `#000` | same |
 | `--color-neutral` / `-content` | `#000` / `#f2f2ee` | `#f2f2ee` / `#000` |
 | `--color-info` / `success` / `warning` / `error` | `--cyan` / `--green` / `--amber` / `--blood` | same |

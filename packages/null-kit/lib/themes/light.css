@@ -9,7 +9,7 @@
   --color-primary: var(--acid);
   --color-primary-content: var(--concrete-900);
   --color-secondary: var(--magenta);
-  --color-secondary-content: var(--concrete-0);
+  --color-secondary-content: var(--concrete-900);
   --color-accent: var(--cyan);
   --color-accent-content: var(--concrete-900);
   --color-neutral: var(--concrete-900);
@@ -27,7 +27,7 @@
   --color-warning: var(--amber);
   --color-warning-content: var(--concrete-900);
   --color-error: var(--blood);
-  --color-error-content: var(--concrete-0);
+  --color-error-content: var(--concrete-900);
 
   /* Slab shadows — black offset, no blur */
   --shadow-slab-sm:  4px  4px 0 0 var(--concrete-900);
