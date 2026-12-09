@@ -23,6 +23,18 @@ In your main CSS file:
 
 That's it. All components and utilities are available.
 
+## Fonts
+
+For Space Grotesk and JetBrains Mono, add this optional import at the top of
+your stylesheet. It works with the Tailwind plugin and the standalone CSS.
+
+```css
+@import "null-kit/fonts";
+```
+
+The font stylesheet loads from Google Fonts. You can also load the fonts
+yourself and use the same typography tokens.
+
 ## Excluding components
 
 To load only what you need:
@@ -71,6 +83,14 @@ System preference is automatically respected when no `data-theme` is set.
 </html>
 ```
 
+Tailwind's `dark:` utilities also follow the nearest theme boundary.
+
+## Square corners
+
+Null Kit components use square corners by default. To force square corners
+on all elements and their pseudo-elements in a region, add
+`data-null-kit-square` to its container. Put it on `<html>` for the whole page.
+
 ## Custom theme
 
 Use the theme plugin to define custom themes:
@@ -86,6 +106,9 @@ Use the theme plugin to define custom themes:
 ```
 
 ## Browser support
+
+Re-entering a dark theme inside a light section of a dark page requires CSS
+container style queries for `dark:` utilities on its descendants.
 
 | Feature | Chrome | Firefox | Safari |
 |---|---|---|---|

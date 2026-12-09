@@ -9,7 +9,7 @@ on:
     types: [published]
 
 jobs:
-  # Lint, typecheck and build on every push to main and every PR.
+  # Verify the packages on every push to main and every PR.
   check:
     if: github.event_name != 'release'
     runs-on: ubuntu-latest
@@ -32,6 +32,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
+      - run: pnpm --filter null-kit exec playwright install --with-deps --only-shell chromium
+      - run: pnpm --filter null-kit test
 
   # Keeps the "Version Packages" PR up to date from pending changesets. Does not publish.
   version:

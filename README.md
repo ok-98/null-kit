@@ -18,6 +18,8 @@ pnpm --filter null-kit run build          # CSS library only → packages/null-k
 pnpm --filter null-kit run build:watch    # watch mode
 pnpm --filter null-kit run dev            # build + dev server (http://localhost:3000/demo/)
 pnpm --filter null-kit run typecheck      # TypeScript check
+pnpm --filter null-kit exec playwright install --only-shell chromium
+pnpm --filter null-kit test               # browser checks after building the library
 pnpm storybook                          # Storybook dev at :6006
 pnpm docs:dev                           # VitePress docs dev at :5173
 ```
@@ -44,6 +46,13 @@ Custom theme:
 ```
 
 Theme switching: `<html data-theme="dark">` — no JS needed.
+
+The nearest `data-theme` also controls Tailwind's `dark:` utilities. Load the
+design fonts with `@import "null-kit/fonts";` at the top of your stylesheet.
+This optional stylesheet loads fonts from Google Fonts.
+
+Use `data-null-kit-square` on a container or on `<html>` to force square
+corners throughout that region.
 
 ## Components
 
@@ -82,7 +91,7 @@ Theme switching: `<html data-theme="dark">` — no JS needed.
 | Scanlines | `lib/utilities/scanlines.css` | `.scanlines` (::after overlay) · `.noise` (::before texture) |
 | Hatched | `lib/utilities/hatched.css` | `.hatched` (45° diagonal lines, light: black, dark: acid) |
 | Join | `lib/utilities/join.css` | `.join` `.join-vertical` |
-| Radius | `lib/utilities/radius.css` | All map to `0` per zero-radius policy |
+| Radius | `lib/utilities/radius.css` | `.rounded-box` `.rounded-field` `.rounded-selector` `.rounded-none` |
 | Glass | `lib/utilities/glass.css` | `.glass` |
 
 ## Design Tokens
@@ -109,6 +118,9 @@ box-shadow: var(--shadow-slab-mag);  /* 8px, always magenta */
 ```
 
 ## Browser Requirements
+
+Re-entering a dark theme inside a light section of a dark page requires CSS
+container style queries for `dark:` utilities on its descendants.
 
 | Feature | Chrome | Firefox | Safari |
 |---|---|---|---|
