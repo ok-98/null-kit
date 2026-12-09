@@ -1,5 +1,24 @@
 # null-kit
 
+## 0.2.0
+
+### Minor Changes
+
+- b3fb909: Use black text on magenta and blood fills. Off-white on `--magenta` (3.2:1)
+  and `--blood` (3.4:1) failed WCAG AA for normal text; black reaches 5.8:1 and
+  5.6:1. Affects `--color-secondary-content`, `--color-error-content` and the
+  secondary/error variants of btn, badge, tag, fab, alert and labelbar.
+- c788ed1: Add a styled native select, theme-aware keyboard focus indicators, and
+  reduced-motion styles for loaders, dialogs, and dropdowns. Update the component
+  catalog and add working tabs and settings form examples.
+- 919d808: Make Tailwind dark variants honor nested theme boundaries. Load the design
+  fonts with the optional `null-kit/fonts` stylesheet. To keep the previous
+  page-wide square-corner reset, add `data-null-kit-square` to `<html>`.
+
+### Patch Changes
+
+- 692d717: Fix the accordion marker: the arrow now turns when an accordion opens, and `.accordion-plus` shows + and −. The selectors only matched nested accordions.
+
 ## 0.1.0
 
 ### Minor Changes
