@@ -308,7 +308,7 @@ export const COMPONENTS: Component[] = [
       '.progress-warning',
       '.progress-info',
     ],
-    modifiers: ['.progress-animate'],
+    modifiers: [],
     description: 'Progress bar using native <progress> element.',
     usageExample: '<progress class="progress" value="60" max="100"></progress>',
   },

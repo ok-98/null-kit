@@ -27,3 +27,12 @@ The interactive `WithContent` Storybook example implements click selection,
 Left and Right arrow navigation with wrapping, Home and End shortcuts, and a
 single tab stop in the tab list. Include that behavior in your application when
 using the panel pattern.
+
+## Classes
+
+| Class | Description |
+|---|---|
+| `.tabs` | Tab strip with bottom rule |
+| `.tabs-boxed` | Border wraps the whole strip |
+| `.tab` | Single tab, on a link or button |
+| `.tab-active` | Active tab; `aria-selected="true"` and `aria-current="page"` style it the same way |

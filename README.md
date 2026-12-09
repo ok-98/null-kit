@@ -67,7 +67,7 @@ corners throughout that region.
 | Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` | stable |
 | Avatar | `lib/components/avatar.css` | `.avatar` `-ring` `-online` `-offline` `-xs/sm/md/lg/xl` · `.avatar-group` | stable |
 | Modal | `lib/components/modal.css` | `.modal` `.modal-box` `.modal-title` `.modal-desc` `.modal-actions` `.modal-backdrop` `.modal-error` `-sm/md/lg/xl/full` | stable |
-| Progress | `lib/components/progress.css` | `.progress` `.progress-animate` `-secondary` `-success` `-error` `-warning` `-info` | stable |
+| Progress | `lib/components/progress.css` | `.progress` `-secondary` `-success` `-error` `-warning` `-info` | stable |
 | Table | `lib/components/table.css` | `.tbl` | stable |
 | Checkbox | `lib/components/checkbox.css` | `.checkbox` `-error` `-success` | stable |
 | Radio | `lib/components/radio.css` | `.radio` `-error` `-success` | stable |

@@ -1,0 +1,279 @@
+/* null-kit tokens only (accents + concrete ramp). The full stylesheet would
+   restyle the whole docs document, so components load in the homepage
+   preview iframe instead. */
+@import '../../../null-kit/lib/base/properties.css';
+
+:root {
+  --vp-font-family-base: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --nk-rule: var(--concrete-900);
+  --nk-slab: 4px 4px 0 0 var(--concrete-900);
+  --nk-slab-lg: 8px 8px 0 0 var(--concrete-900);
+  --nk-hatch: color-mix(in srgb, var(--concrete-900) 6%, transparent);
+
+  --vp-c-bg: var(--concrete-0);
+  --vp-c-bg-alt: var(--concrete-50);
+  --vp-c-bg-elv: var(--concrete-0);
+  --vp-c-bg-soft: var(--concrete-50);
+  --vp-c-text-1: var(--concrete-900);
+  --vp-c-text-2: var(--concrete-400);
+  --vp-c-text-3: var(--concrete-300);
+  --vp-c-divider: var(--concrete-100);
+  --vp-c-gutter: var(--concrete-100);
+  --vp-c-border: var(--concrete-900);
+
+  /* Acid fails contrast as text on light concrete: links stay black and
+     carry acid as underline and highlight. */
+  --vp-c-brand-1: var(--concrete-900);
+  --vp-c-brand-2: var(--concrete-500);
+  --vp-c-brand-3: var(--acid);
+  --vp-c-brand-soft: color-mix(in srgb, var(--acid) 35%, transparent);
+
+  --vp-button-brand-border: var(--concrete-900);
+  --vp-button-brand-text: var(--concrete-900);
+  --vp-button-brand-bg: var(--acid);
+  --vp-button-brand-hover-border: var(--concrete-900);
+  --vp-button-brand-hover-text: var(--concrete-900);
+  --vp-button-brand-hover-bg: var(--acid);
+
+  --vp-code-bg: var(--concrete-50);
+  --vp-code-color: var(--concrete-900);
+  --vp-code-block-bg: var(--concrete-50);
+  --vp-nav-bg-color: var(--concrete-0);
+  --vp-sidebar-bg-color: var(--concrete-0);
+}
+
+.dark {
+  --nk-rule: var(--acid);
+  --nk-slab: 4px 4px 0 0 var(--acid);
+  --nk-slab-lg: 8px 8px 0 0 var(--acid);
+  --nk-hatch: color-mix(in srgb, var(--acid) 5%, transparent);
+
+  --vp-c-bg: var(--concrete-800);
+  --vp-c-bg-alt: var(--concrete-700);
+  --vp-c-bg-elv: var(--concrete-700);
+  --vp-c-bg-soft: var(--concrete-600);
+  --vp-c-text-1: var(--concrete-0);
+  --vp-c-text-2: var(--concrete-100);
+  --vp-c-text-3: var(--concrete-200);
+  --vp-c-divider: var(--concrete-500);
+  --vp-c-gutter: var(--concrete-500);
+  --vp-c-border: var(--acid);
+
+  --vp-c-brand-1: var(--acid);
+  --vp-c-brand-2: var(--acid);
+  --vp-c-brand-soft: color-mix(in srgb, var(--acid) 18%, transparent);
+  --vp-button-brand-border: var(--acid);
+
+  --vp-code-bg: var(--concrete-600);
+  --vp-code-color: var(--acid);
+  --vp-code-block-bg: var(--concrete-700);
+  --vp-nav-bg-color: var(--concrete-800);
+  --vp-sidebar-bg-color: var(--concrete-800);
+}
+
+/* ---- Zero radius, site-wide (docs only; the library opts in per region) ---- */
+*, *::before, *::after { border-radius: 0 !important; }
+
+::selection { background: var(--acid); color: var(--concrete-900); }
+
+/* ---- Chrome: nav + sidebar ---- */
+.VPNavBar { border-bottom: 3px solid var(--nk-rule); }
+.VPNavBar .divider { display: none; }
+.VPNavBarTitle .title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 960px) {
+  .VPSidebar { border-right: 3px solid var(--nk-rule); }
+}
+
+.VPSidebarItem.level-0 > .item .text {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* VitePress's scoped rule sets color: var(--vp-c-brand-1) with higher
+   specificity, so retarget the variable on the element itself. */
+.VPSidebarItem.is-active > .item .link > .text {
+  --vp-c-brand-1: var(--concrete-900);
+  margin-inline: -6px;
+  padding-inline: 6px;
+  background: var(--acid);
+  font-weight: 700;
+}
+
+/* ---- Content ---- */
+.vp-doc h1,
+.vp-doc h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.vp-doc h2 { border-top: 5px solid var(--nk-rule); }
+
+.vp-doc a {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  text-decoration: underline 3px var(--acid);
+  text-underline-offset: 3px;
+}
+
+.vp-doc a:hover {
+  background: var(--acid);
+  color: var(--concrete-900);
+}
+
+.vp-doc :not(pre) > code { border: 1px solid var(--vp-c-divider); }
+.vp-doc a > code { color: inherit; }
+
+.vp-doc div[class*='language-'] {
+  border: 3px solid var(--nk-rule);
+  box-shadow: var(--nk-slab);
+}
+
+@media (max-width: 639px) {
+  .vp-doc div[class*='language-'] {
+    border-inline: 0;
+    box-shadow: none;
+  }
+}
+
+.vp-doc table { border: 3px solid var(--nk-rule); }
+
+.vp-doc th {
+  background: var(--nk-rule);
+  color: var(--vp-c-bg);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vp-doc tr:nth-child(2n) { background: var(--vp-c-bg-alt); }
+
+.custom-block { border: 0; border-left: 5px solid currentColor; }
+
+/* ---- Homepage hero ---- */
+.nk-hero {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  gap: 40px;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+/* Hatch texture behind the hero only — reference pages stay plain. */
+.nk-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(45deg, var(--nk-hatch) 0 2px, transparent 2px 10px);
+}
+
+@media (min-width: 960px) {
+  .nk-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    padding: 80px 48px 96px;
+  }
+}
+
+.nk-kicker,
+.nk-demo-label {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-2);
+}
+
+.nk-title {
+  margin: 12px 0 20px;
+  font-size: clamp(3.5rem, 12vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.nk-title::after {
+  content: '';
+  display: block;
+  width: 3ch;
+  height: 12px;
+  margin-top: 16px;
+  background: var(--acid);
+}
+
+.nk-tagline {
+  max-width: 34rem;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.nk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.nk-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border: 3px solid var(--nk-rule);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  box-shadow: var(--nk-slab);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 100ms, box-shadow 100ms;
+}
+
+.nk-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--nk-slab-lg);
+}
+
+.nk-btn:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 3px;
+}
+
+.nk-btn-primary {
+  border-color: var(--concrete-900);
+  background: var(--acid);
+  color: var(--concrete-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nk-btn { transition: none; }
+  .nk-btn:hover { transform: none; }
+}
+
+.nk-hero-demo { display: grid; gap: 8px; min-width: 0; }
+
+.nk-demo-frame {
+  display: block;
+  width: 100%;
+  height: 400px;
+  border: 3px solid var(--nk-rule);
+  background: var(--concrete-800);
+}

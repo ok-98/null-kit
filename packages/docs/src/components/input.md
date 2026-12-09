@@ -6,17 +6,8 @@ Text input field. 3px border. No radius. Full-width by default.
 
 ```html
 <input class="input" type="text" placeholder="ENTER VALUE...">
-<input class="input input-err" type="text" placeholder="INVALID">
-```
-
-## Sizes
-
-```html
-<input class="input input-xs" type="text" placeholder="XS">
-<input class="input input-sm" type="text" placeholder="SM">
-<input class="input input-md" type="text" placeholder="MD">
-<input class="input input-lg" type="text" placeholder="LG">
-<input class="input input-xl" type="text" placeholder="XL">
+<input class="input input-success" type="text" placeholder="VALID">
+<input class="input input-error" type="text" placeholder="INVALID">
 ```
 
 ## Textarea
@@ -27,10 +18,12 @@ Text input field. 3px border. No radius. Full-width by default.
 <textarea class="input" rows="4" placeholder="MULTILINE..."></textarea>
 ```
 
+For `<select>`, use [Select](/components/select).
+
 ## Classes
 
 | Class | Description |
 |---|---|
-| `.input` | Base input |
-| `.input-err` | Error state — blood/magenta border |
-| `.input-xs/sm/md/lg/xl` | Size variants |
+| `.input` | Base input or textarea |
+| `.input-success` | Success state, green border |
+| `.input-error` | Error state, blood border |

@@ -24,17 +24,17 @@ Header strip for panels and page sections.
 
 ```html
 <div class="labelbar">SYS.MODULE // STATUS</div>
-<div class="labelbar labelbar-acid">LIVE // MONITORING</div>
-<div class="labelbar labelbar-mag">DANGER // ZONE</div>
+<div class="labelbar labelbar-primary">LIVE // MONITORING</div>
+<div class="labelbar labelbar-secondary">DANGER // ZONE</div>
 ```
 
 ## Combined
 
 ```html
 <div class="panel">
-  <div class="labelbar labelbar-acid">MODULE // ALPHA</div>
+  <div class="labelbar labelbar-primary">MODULE // ALPHA</div>
   <div style="padding: 16px">
-    Panel content with acid labelbar.
+    Panel content with primary labelbar.
   </div>
 </div>
 ```
@@ -49,5 +49,6 @@ Header strip for panels and page sections.
 | `.panel-slab-sm` | 4px slab shadow |
 | `.panel-slab-lg` | 14px slab shadow |
 | `.labelbar` | Section header strip |
-| `.labelbar-acid` | Acid background labelbar |
-| `.labelbar-mag` | Magenta background labelbar |
+| `.labelbar-primary` | Acid background |
+| `.labelbar-secondary` | Magenta background |
+| `.labelbar-success` `-warning` `-error` `-info` | Green, amber, blood, cyan backgrounds |

@@ -24,7 +24,7 @@ Data table with hard borders, alternating row tint, sticky header support.
     <tr>
       <td><span class="cap">SYS-002</span></td>
       <td>DATA.PIPELINE</td>
-      <td><span class="badge badge-warn">WARN</span></td>
+      <td><span class="badge badge-warning">WARN</span></td>
       <td>98.1%</td>
     </tr>
   </tbody>

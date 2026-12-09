@@ -6,11 +6,19 @@ Status indicator. Inline chip with semantic color. 2px border.
 
 ```html
 <span class="badge badge-live">LIVE</span>
-<span class="badge badge-warn">WARN</span>
-<span class="badge badge-err">ERR</span>
+<span class="badge badge-warning">WARN</span>
+<span class="badge badge-error">ERR</span>
 <span class="badge badge-off">OFF</span>
 <span class="badge badge-idle">IDLE</span>
 <span class="badge badge-sync">SYNC</span>
+```
+
+## Semantic colors
+
+```html
+<span class="badge badge-success">OK</span>
+<span class="badge badge-info">INFO</span>
+<span class="badge badge-secondary">BETA</span>
 ```
 
 ## Classes
@@ -18,8 +26,12 @@ Status indicator. Inline chip with semantic color. 2px border.
 | Class | Color | Meaning |
 |---|---|---|
 | `.badge-live` | Acid (`#c6ff00`) | Active / online |
-| `.badge-warn` | Amber (`#ffb800`) | Warning / degraded |
-| `.badge-err` | Blood (`#ff2a00`) | Error / failed |
-| `.badge-off` | Concrete-300 | Inactive / disabled |
-| `.badge-idle` | Concrete-200 | Idle / standby |
+| `.badge-off` | Concrete-700 | Inactive / disabled |
+| `.badge-idle` | Outline only | Idle / standby |
 | `.badge-sync` | Cyan (`#00f0ff`) | Syncing / in-progress |
+| `.badge-success` | Green (`#00ff88`) | Success |
+| `.badge-warning` | Amber (`#ffb800`) | Warning / degraded |
+| `.badge-error` | Blood (`#ff2a00`) | Error / failed |
+| `.badge-info` | Cyan (`#00f0ff`) | Information |
+| `.badge-secondary` | Magenta (`#ff00a8`) | Secondary emphasis |
+| `.badge-dot` | — | Status dot inside a badge |

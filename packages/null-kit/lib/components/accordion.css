@@ -48,7 +48,7 @@
     transition: transform 200ms ease;
   }
 
-  .accordion[open] > .accordion > summary::after {
+  .accordion[open] > summary::after {
     transform: rotate(90deg);
   }
 
@@ -63,7 +63,7 @@
   .accordion-content > *:last-child { margin-bottom: 0; }
 
   /* ---- Plus/minus variant ---- */
-  .accordion-plus > .accordion > summary::after {
+  .accordion-plus > summary::after {
     content: '+';
     font-size: 20px;
     font-weight: 300;
@@ -71,7 +71,7 @@
     transition: none;
   }
 
-  .accordion-plus[open] > .accordion > summary::after {
+  .accordion-plus[open] > summary::after {
     content: '−';
     transform: none;
   }
