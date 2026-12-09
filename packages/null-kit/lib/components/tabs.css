@@ -34,11 +34,13 @@
   }
 
   .tab:focus-visible {
-    outline: 2px solid var(--acid);
-    outline-offset: -2px;
+    outline: 2px solid var(--focus-ring, var(--color-base-content));
+    outline-offset: 2px;
+    z-index: 1;
   }
 
   .tab-active,
+  .tab[aria-current='page'],
   .tab[aria-selected='true'] {
     --tab-bg: var(--color-base-100);
     --tab-fg: var(--rule-color, var(--color-base-content));
@@ -62,6 +64,7 @@
   }
 
   .tabs-boxed .tab-active,
+  .tabs-boxed .tab[aria-current='page'],
   .tabs-boxed .tab[aria-selected='true'] {
     --tab-border: var(--rule-color, var(--color-base-content));
   }

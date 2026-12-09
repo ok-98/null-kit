@@ -104,24 +104,107 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
-  test(`${name} CSS stops decorative animations under reduced motion`, async (t) => {
+  test(`${name} CSS shows keyboard focus in both themes and forced colors`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <section data-theme="dark">
+        <button class="btn btn-primary" id="dark">Dark action</button>
+        <section data-theme="light">
+          <label><input class="checkbox" type="checkbox" id="light">Light choice</label>
+          <button class="btn btn-primary" id="primary">Light action</button>
+          <button class="btn btn-secondary" id="secondary">Secondary action</button>
+        </section>
+      </section>
+    `)
+
+    for (const [id, color] of [
+      ['dark', 'rgb(198, 255, 0)'],
+      ['light', 'rgb(0, 0, 0)'],
+      ['primary', 'rgb(0, 0, 0)'],
+      ['secondary', 'rgb(0, 0, 0)'],
+    ]) {
+      await page.keyboard.press('Tab')
+      const control = page.locator(`#${id}:focus-visible`)
+      assert.equal(await computed(control, 'outline-style'), 'solid')
+      assert.equal(await computed(control, 'outline-color'), color)
+      assert.ok(parseFloat(await computed(control, 'outline-offset')) > 0)
+    }
+
+    await page.emulateMedia({ forcedColors: 'active' })
+    const focused = page.locator('#secondary:focus-visible')
+    assert.equal(await computed(focused, 'outline-style'), 'solid')
+    assert.equal(await computed(focused, 'outline-width'), '2px')
+    assert.notEqual(await computed(focused, 'outline-color'),
+      await computed(page.locator('[data-theme="light"]'), 'background-color'))
+  })
+
+  test(`${name} CSS styles a select without replacing native validation`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <section data-theme="light">
+        <form>
+          <label for="frequency">Email frequency</label>
+          <select class="select" id="frequency" name="frequency" required>
+            <option value="">Choose a frequency</option>
+            <option value="weekly">Weekly</option>
+          </select>
+          <label for="channel">Channel</label>
+          <select class="select" id="channel" name="channel" disabled>
+            <option value="email">Email</option>
+          </select>
+          <button class="btn" type="submit">Save settings</button>
+        </form>
+      </section>
+    `)
+
+    const frequency = page.getByRole('combobox', { name: 'Email frequency' })
+    assert.equal(await computed(frequency, 'border-top-color'), 'rgb(0, 0, 0)')
+    await page.getByRole('button', { name: 'Save settings' }).click()
+    assert.equal(await frequency.evaluate((element) => element.matches(':user-invalid')), true)
+    assert.equal(await computed(frequency, 'border-top-color'), 'rgb(255, 42, 0)')
+    await frequency.press('ArrowDown')
+    assert.equal(await frequency.inputValue(), 'weekly')
+    assert.equal(await computed(frequency, 'border-top-color'), 'rgb(0, 0, 0)')
+    assert.equal(await page.getByRole('combobox', { name: 'Channel' }).isDisabled(), true)
+    assert.deepEqual(await page.locator('form').evaluate((element) => (
+      [...new element.ownerDocument.defaultView.FormData(element)]
+    )), [['frequency', 'weekly']])
+  })
+
+  test(`${name} CSS stops decorative and loading animations under reduced motion`, async (t) => {
     const page = await openPage(t, getCss(), `
       <div class="skeleton"></div>
       <div class="skeleton skeleton-pulse"></div>
       <span class="glitch" data-text="Signal">Signal</span>
+      <span role="status">
+        <span class="loading loading-scan" aria-hidden="true"></span>
+        <span class="loading loading-dots" aria-hidden="true"></span>
+        <span class="loading loading-spin" aria-hidden="true"></span>
+        Loading settings
+      </span>
     `, { reducedMotion: 'no-preference' })
 
     const shimmer = page.locator('.skeleton').first()
     const pulse = page.locator('.skeleton-pulse')
     const glitch = page.locator('.glitch')
+    const scan = page.locator('.loading-scan')
+    const dots = page.locator('.loading-dots')
+    const spin = page.locator('.loading-spin')
     assert.equal(await computed(shimmer, 'animation-name'), 'skeleton-sweep')
     assert.equal(await computed(pulse, 'animation-name'), 'blink')
     assert.notEqual(await computed(glitch, 'animation-name', '::before'), 'none')
+    assert.equal(await computed(scan, 'animation-name', '::after'), 'null-scanline')
+    assert.equal(await computed(dots, 'animation-name', '::before'), 'null-dot')
+    assert.equal(await computed(spin, 'animation-name'), 'null-spin')
 
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await computed(shimmer, 'animation-name'), 'none')
     assert.equal(await computed(pulse, 'animation-name'), 'none')
     assert.equal(await computed(glitch, 'animation-name', '::before'), 'none')
+    assert.equal(await computed(scan, 'animation-name', '::after'), 'none')
+    assert.notEqual(await computed(scan, 'top', '::after'), 'auto')
+    assert.equal(await computed(dots, 'animation-name', '::before'), 'none')
+    assert.equal(await computed(dots, 'animation-name', '::after'), 'none')
+    assert.equal(await computed(spin, 'animation-name'), 'none')
+    assert.match(await page.getByRole('status').innerText(), /Loading settings/)
   })
 }
 
@@ -163,4 +246,13 @@ test('dialog and dropdown support keyboard opening, navigation, and dismissal', 
   await page.keyboard.press('Escape')
   await page.locator('#dropdown:not(:popover-open)').waitFor({ state: 'attached' })
   assert.equal(await dropdownTrigger.evaluate((element) => element.matches(':focus')), true)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await dialogTrigger.press('Enter')
+  assert.equal(await computed(page.locator('.modal-box'), 'animation-name'), 'none')
+  await page.keyboard.press('Escape')
+  await dropdownTrigger.press('Space')
+  const dropdown = page.locator('#dropdown:popover-open')
+  assert.equal(await computed(dropdown, 'transition-property'), 'none')
+  assert.equal(await computed(dropdown, 'opacity'), '1')
 })

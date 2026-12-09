@@ -3,7 +3,7 @@
     --input-bg: var(--color-base-100);
     --input-fg: var(--color-base-content);
     --input-border: var(--rule-color, var(--color-base-content));
-    --input-focus-shadow: inset 0 0 0 3px var(--acid);
+    --input-focus-shadow: inset 0 0 0 3px var(--focus-ring, var(--color-base-content));
     --input-placeholder: var(--concrete-300);
 
     display: block;
@@ -31,6 +31,11 @@
   .input:focus,
   .input:focus-within {
     box-shadow: var(--input-focus-shadow);
+  }
+
+  .input:focus-visible {
+    outline: 2px solid var(--focus-ring, var(--color-base-content));
+    outline-offset: 2px;
   }
 
   .input:disabled,
