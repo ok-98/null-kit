@@ -4,14 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev src",
-    "build": "vitepress build src",
-    "preview": "vitepress preview src",
+    "copy-css": "node -e \"require('fs').cpSync(require.resolve('null-kit/css').replace('null-kit.css','null-kit.min.css'),'src/public/preview/null-kit.min.css')\"",
+    "dev": "pnpm run copy-css && vitepress dev",
+    "build": "pnpm run copy-css && vitepress build",
+    "preview": "vitepress preview",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "null-kit": "workspace:*",
     "typescript": "^5.8.3",
-    "vitepress": "^1.6.3"
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.32"
   }
 }

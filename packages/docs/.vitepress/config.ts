@@ -4,6 +4,7 @@ export default defineConfig({
   title: 'null-kit',
   description: 'CSS-only design system — Tailwind v4 plugin. Brutalist. Cyberpunk. Zero radii.',
   base: '/',
+  srcDir: 'src',
 
   head: [
     ['link', {
@@ -44,16 +45,7 @@ export default defineConfig({
           { text: 'Modal', link: '/components/modal' },
           { text: 'Meter', link: '/components/meter' },
           { text: 'Table', link: '/components/table' },
-        ],
-      },
-      {
-        text: 'Utilities',
-        items: [
-          { text: 'Glitch + Stroke', link: '/utilities/glitch' },
-          { text: 'Scanlines + Noise', link: '/utilities/scanlines' },
-          { text: 'Hatched', link: '/utilities/hatched' },
-          { text: 'Glass', link: '/utilities/glass' },
-          { text: 'Join', link: '/utilities/join' },
+          { text: 'Tabs', link: '/components/tabs' },
         ],
       },
     ],

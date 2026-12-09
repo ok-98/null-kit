@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Homepage live demo. Runs in its own document (iframe) so its theme switch
+     and dialog stay inside the preview and null-kit's document styles never
+     reach the docs. null-kit.min.css is copied here by `pnpm run copy-css`. -->
+<html lang="en" data-theme="dark" data-null-kit-square>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>null-kit live preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="null-kit.min.css">
+<style>
+  body { margin: 0; padding: 20px 28px 28px 20px; font-family: var(--font-sans); }
+  .panel { display: grid; gap: 18px; padding: 0 0 20px; }
+  .row, fieldset, .foot { padding: 0 20px; }
+  .row { display: grid; gap: 8px; }
+  .lbl { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  fieldset { border: 0; margin: 0; display: grid; gap: 8px; }
+  legend { padding: 0; margin-bottom: 8px; }
+  .opts { display: flex; gap: 20px; }
+  .opt { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 13px; cursor: pointer; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+<section class="panel panel-slab" aria-labelledby="ttl">
+  <div class="labelbar labelbar-primary" id="ttl">NODE // SETTINGS</div>
+  <fieldset>
+    <legend class="lbl">Demo theme</legend>
+    <div class="opts">
+      <label class="opt"><input class="radio" type="radio" name="theme" value="light"> LIGHT</label>
+      <label class="opt"><input class="radio" type="radio" name="theme" value="dark" checked> DARK</label>
+    </div>
+  </fieldset>
+  <div class="row">
+    <label class="lbl" for="density">Signal density</label>
+    <select class="input" id="density">
+      <option>LOW // 12 Hz</option>
+      <option selected>NOMINAL // 48 Hz</option>
+      <option>MAXIMUM // 240 Hz</option>
+    </select>
+  </div>
+  <div class="row">
+    <label class="opt"><input class="toggle" type="checkbox" checked> BROADCAST TELEMETRY</label>
+  </div>
+  <div class="foot">
+    <span class="badge badge-live">ONLINE</span>
+    <button class="btn btn-error" type="button" id="open">RESET NODE</button>
+  </div>
+</section>
+<dialog class="modal" id="dlg" aria-labelledby="dlg-ttl" aria-describedby="dlg-desc">
+  <form class="modal-box" method="dialog">
+    <h2 class="modal-title" id="dlg-ttl">Reset node?</h2>
+    <p class="modal-desc" id="dlg-desc">All settings return to factory values. Telemetry drops for ~30 s.</p>
+    <div class="modal-actions">
+      <button class="btn" value="cancel" autofocus>CANCEL</button>
+      <button class="btn btn-error" value="reset">RESET</button>
+    </div>
+  </form>
+</dialog>
+<script>
+  for (const r of document.querySelectorAll('input[name=theme]'))
+    r.addEventListener('change', () => { document.documentElement.dataset.theme = r.value })
+  document.getElementById('open').addEventListener('click', () => document.getElementById('dlg').showModal())
+</script>
+</body>
+</html>
