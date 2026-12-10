@@ -21,7 +21,7 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/getting-started' },
       { text: 'Tokens', link: '/design-tokens' },
-      { text: 'Components', link: '/components/button' },
+      { text: 'Components', link: '/components/' },
     ],
 
     sidebar: [
@@ -34,6 +34,7 @@ export default defineConfig({
       },
       {
         text: 'Components',
+        link: '/components/',
         items: [
           { text: 'Accordion', link: '/components/accordion' },
           { text: 'Alert', link: '/components/alert' },

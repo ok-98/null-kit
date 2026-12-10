@@ -1,0 +1,54 @@
+# Components
+
+Every null-kit component is a set of CSS classes on plain HTML. No JavaScript: interactive parts use native elements such as `<details>`, `<dialog>`, `<input>` and the Popover API.
+
+All components share the same rules: 3px borders in `--rule-color`, zero radius, slab shadows with no blur, and semantic variants (`-primary`, `-secondary`, `-success`, `-warning`, `-error`, `-info`).
+
+## Actions
+
+| Component | Main class | What it is |
+|---|---|---|
+| [Button](./button) | `.btn` | Action trigger with a slab shadow on hover. |
+| [FAB](./fab) | `.fab` | Floating action button, fixed to a corner. |
+| [Dropdown](./dropdown) | `.dropdown-content` | Menu on the Popover API, placed with anchor positioning. |
+
+## Forms
+
+| Component | Main class | What it is |
+|---|---|---|
+| [Input](./input) | `.input` | Full-width text field. |
+| [Select](./select) | `.select` | Styled native `<select>`. |
+| [Checkbox](./checkbox) | `.checkbox` | Square checkbox with an acid fill. |
+| [Radio](./radio) | `.radio` | Square radio button. |
+| [Toggle](./toggle) | `.toggle` | Square switch on a checkbox. |
+| [Rating](./rating) | `.rating` | Square rating on radio inputs. |
+
+## Status and feedback
+
+| Component | Main class | What it is |
+|---|---|---|
+| [Alert](./alert) | `.alert` | Full-width notification bar in four severities. |
+| [Badge](./badge) | `.badge` | Inline status chip. |
+| [Progress](./progress) | `.progress` | Native `<progress>` with a hatched fill. |
+| [Loading](./loading) | `.loading` | Square spinners, dots, bars and scan lines. |
+| [Skeleton](./skeleton) | `.skeleton` | Placeholder block while content loads. |
+| [Modal](./modal) | `.modal` | Overlay dialog with an enter and exit animation. |
+
+## Data display
+
+| Component | Main class | What it is |
+|---|---|---|
+| [Table](./table) | `.tbl` | Data table with hard borders and striped rows. |
+| [Stat](./stat) | `.stats` | Big-number readouts in a bordered strip. |
+| [Avatar](./avatar) | `.avatar` | Square image with an optional status dot. |
+| [Tag + Cap](./tag) | `.tag` · `.cap` | Category tags and field labels. |
+
+## Layout and navigation
+
+| Component | Main class | What it is |
+|---|---|---|
+| [Panel + Labelbar](./panel) | `.panel` · `.labelbar` | Bordered container and section header. |
+| [Accordion](./accordion) | `.accordion` | Collapsible section on `<details>`. |
+| [Tabs](./tabs) | `.tabs` | Row of tabs, plain or boxed. |
+| [Breadcrumb](./breadcrumb) | `.breadcrumb` | Path trail in uppercase mono. |
+| [Divider](./divider) | `.divider` | Rule with an optional label. |
