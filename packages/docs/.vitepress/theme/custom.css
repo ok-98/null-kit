@@ -293,3 +293,22 @@
   border: 3px solid var(--nk-rule);
   background: transparent;
 }
+
+/* ---- Theme toggle: always in the navbar (ThemeToggle.vue) ---- */
+.VPNavBarAppearance { display: none !important; }
+.nk-theme-toggle {
+  margin-left: 12px;
+  padding: 4px 10px;
+  border: 2px solid var(--nk-rule);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 0 var(--nk-rule);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.nk-theme-toggle:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 0 var(--nk-rule); }
+.nk-theme-toggle:focus-visible { outline: 3px solid var(--acid); outline-offset: 2px; }
