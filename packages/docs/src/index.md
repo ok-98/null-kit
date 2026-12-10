@@ -35,4 +35,4 @@ Then write plain HTML:
 
 - [Getting started](/getting-started) covers fonts, themes, and excluding components.
 - [Design tokens](/design-tokens) lists the accents, concrete ramp, and slab shadows.
-- [Components](/components/button) documents every class and variant.
+- [Components](/components/) lists and documents every class and variant.
