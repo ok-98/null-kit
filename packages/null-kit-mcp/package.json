@@ -20,7 +20,7 @@
   "bugs": {
     "url": "https://github.com/ok-98/null-kit/issues"
   },
-  "homepage": "https://github.com/ok-98/null-kit#readme",
+  "homepage": "https://github.com/ok-98/null-kit/tree/main/packages/null-kit-mcp#readme",
   "scripts": {
     "build": "node build.mjs",
     "typecheck": "tsc --noEmit",
