@@ -19,6 +19,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Input](./input) | `.input` | Full-width text field. |
 | [File Input](./file-input) | `.file-input` | Styled native file picker. |
 | [Fieldset](./fieldset) | `.fieldset` | Bordered group of related controls. |
+| [Form Field](./form-field) | `.form-field` | Label, control, and supporting messages. |
 | [Range](./range) | `.range` | Native slider with a square thumb. |
 | [Select](./select) | `.select` | Styled native `<select>`. |
 | [Checkbox](./checkbox) | `.checkbox` | Square checkbox with an acid fill. |
@@ -35,6 +36,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Progress](./progress) | `.progress` | Native `<progress>` with a hatched fill. |
 | [Loading](./loading) | `.loading` | Square spinners, dots, bars and scan lines. |
 | [Skeleton](./skeleton) | `.skeleton` | Placeholder block while content loads. |
+| [Empty State](./empty-state) | `.empty-state` | Message and optional action for an empty view. |
 | [Modal](./modal) | `.modal` | Overlay dialog with an enter and exit animation. |
 | [Drawer](./drawer) | `.modal` + `.drawer` | Side-aligned dialog for navigation or settings. |
 | [Toast](./toast) | `.toast` | Corner stack of messages; your app adds and removes them. |
@@ -45,6 +47,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | Component | Main class | What it is |
 |---|---|---|
 | [Table](./table) | `.tbl` | Data table with hard borders and striped rows. |
+| [Description List](./description-list) | `.description-list` | Responsive term–value pairs for metadata. |
 | [Stat](./stat) | `.stats` | Big-number readouts in a bordered strip. |
 | [Avatar](./avatar) | `.avatar` | Square image with an optional status dot. |
 | [Tag + Cap](./tag) | `.tag` · `.cap` | Category tags and field labels. |

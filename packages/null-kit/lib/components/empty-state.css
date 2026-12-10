@@ -1,0 +1,38 @@
+@layer null-kit.components {
+  .empty-state {
+    --empty-state-padding: 2rem 1rem;
+    --empty-state-gap: 0.75rem;
+
+    justify-items: center;
+    gap: var(--empty-state-gap);
+    min-inline-size: 0;
+    padding: var(--empty-state-padding);
+    color: var(--color-base-content);
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .empty-state:where(:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .empty-state > .empty-state-title {
+    margin: 0;
+    font-family: var(--font-display, sans-serif);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .empty-state > .empty-state-desc {
+    max-inline-size: 48ch;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .empty-state > .btn {
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+}

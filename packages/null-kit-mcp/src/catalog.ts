@@ -203,6 +203,20 @@ export const COMPONENTS: Component[] = [
       '<figure class="panel code-block"><figcaption class="labelbar" id="terminal-caption">Terminal</figcaption><pre role="region" aria-labelledby="terminal-caption" tabindex="0"><code>pnpm --filter null-kit test</code></pre></figure>',
   },
   {
+    name: 'description-list',
+    baseClass: '.description-list',
+    cssVars: {
+      '--description-list-rule': 'var(--rule-color, var(--color-base-content))',
+      '--description-list-padding': '0.75rem',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Responsive metadata list. Use a native dl with each group of dt and dd elements wrapped in a div. Groups use two columns when the list is at least 24rem wide inside its border.',
+    usageExample:
+      '<dl class="description-list"><div><dt>Environment</dt><dd>Production</dd></div><div><dt>Region</dt><dd>Europe West</dd></div></dl>',
+  },
+  {
     name: 'divider',
     baseClass: '.divider',
     cssVars: {
@@ -245,6 +259,20 @@ export const COMPONENTS: Component[] = [
       'Popover dropdown menu. Uses CSS Anchor Positioning (Chrome 125+, Firefox 130+, Safari 18.4+). Requires popover API.',
     usageExample:
       '<button popovertarget="menu">Open</button><ul id="menu" class="dropdown-content" popover><li><a class="dropdown-item-active" href="#">Item</a></li></ul>',
+  },
+  {
+    name: 'empty-state',
+    baseClass: '.empty-state',
+    cssVars: {
+      '--empty-state-padding': '2rem 1rem',
+      '--empty-state-gap': '0.75rem',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Centered empty view with an .empty-state-title, optional .empty-state-desc, and optional action. Combine with .panel for a border.',
+    usageExample:
+      '<section class="panel empty-state"><h2 class="empty-state-title">No matching records</h2><p class="empty-state-desc">Try a different search term or remove a filter.</p></section>',
   },
   {
     name: 'fab',
@@ -297,6 +325,21 @@ export const COMPONENTS: Component[] = [
       'Styled native file picker. Pair it with a label. Set aria-invalid="true" and associate an error message when validation fails.',
     usageExample:
       '<label>Import a CSV <input class="file-input" type="file" name="import" accept=".csv,text/csv"></label>',
+  },
+  {
+    name: 'form-field',
+    baseClass: '.form-field',
+    cssVars: {
+      '--form-field-gap': '0.375rem',
+      '--form-field-hint': 'color-mix(in srgb, var(--color-base-content) 75%, var(--color-base-100))',
+      '--form-field-error': 'var(--color-error)',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Stacks a .form-label, a native form control, and optional .form-hint and .form-error messages. Associate the label with for and id, and connect messages with aria-describedby.',
+    usageExample:
+      '<div class="form-field"><label class="form-label" for="slug">Workspace slug</label><input class="input" type="text" id="slug" aria-describedby="slug-hint"><p class="form-hint" id="slug-hint">Use only lowercase letters, numbers, and hyphens.</p></div>',
   },
   {
     name: 'input',

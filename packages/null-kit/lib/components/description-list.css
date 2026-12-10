@@ -1,0 +1,52 @@
+@layer null-kit.components {
+  .description-list {
+    --description-list-rule: var(--rule-color, var(--color-base-content));
+    --description-list-padding: 0.75rem;
+
+    container: null-kit-description-list / inline-size;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--color-base-content);
+    background-color: var(--color-base-100);
+    border: 3px solid var(--description-list-rule);
+  }
+
+  .description-list > div {
+    display: grid;
+    gap: 0.25rem 1rem;
+    padding: var(--description-list-padding);
+    overflow-wrap: anywhere;
+  }
+
+  .description-list > div + div {
+    border-block-start: 3px solid var(--description-list-rule);
+  }
+
+  .description-list > div > dt {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .description-list > div > dd {
+    margin: 0;
+  }
+
+  @container null-kit-description-list (min-width: 24rem) {
+    .description-list > div {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      grid-auto-flow: row dense;
+    }
+
+    .description-list > div > dt {
+      grid-column: 1;
+    }
+
+    .description-list > div > dd {
+      grid-column: 2;
+    }
+  }
+}

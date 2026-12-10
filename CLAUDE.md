@@ -231,6 +231,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warning` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-primary` `-secondary` `-success` `-warning` `-error` `-info` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-error` | stable |
+| Form Field | `lib/components/form-field.css` | `.form-field` `.form-label` `.form-hint` `.form-error` | stable |
 | Fieldset | `lib/components/fieldset.css` | `.fieldset` | stable |
 | File Input | `lib/components/file-input.css` | `.file-input` | stable |
 | Range | `lib/components/range.css` | `.range` | stable |
@@ -244,7 +245,9 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Drawer | `lib/components/drawer.css` | `.drawer` `.drawer-end` with `.modal` | stable |
 | Meter | `lib/components/meter.css` | `.meter` | stable |
 | Terminal Code Block | `lib/components/code-block.css` | `.code-block` | stable |
+| Empty State | `lib/components/empty-state.css` | `.empty-state` `.empty-state-title` `.empty-state-desc` | stable |
 | Table | `lib/components/table.css` | `.tbl` | stable |
+| Description List | `lib/components/description-list.css` | `.description-list` | stable |
 | Checkbox | `lib/components/checkbox.css` | `.checkbox` `-error` `-success` | stable |
 | Radio | `lib/components/radio.css` | `.radio` `-error` `-success` | stable |
 | Toggle | `lib/components/toggle.css` | `.toggle` `-error` `-success` | stable |

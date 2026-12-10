@@ -105,6 +105,37 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
+  test(`${name} CSS stacks description lists within narrow containers and wraps long values`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <div id="metadata" style="width: 500px">
+        <dl class="description-list">
+          <div>
+            <dt>Build ID</dt>
+            <dd><code>sha256:4b825dc642cb6eb9a060e54bf8d69288fbee49044b825dc642cb6eb9a060e54bf8d69</code></dd>
+            <dd>Previous build available</dd>
+          </div>
+        </dl>
+      </div>
+    `, { viewport: { width: 900, height: 320 } })
+    const term = page.locator('dt')
+    const firstValue = page.locator('dd').first()
+    const secondValue = page.locator('dd').last()
+    const wideTerm = await term.boundingBox()
+    const wideValue = await firstValue.boundingBox()
+
+    assert.ok(wideValue.x > wideTerm.x)
+    assert.equal(wideValue.y, wideTerm.y)
+    assert.equal((await secondValue.boundingBox()).x, wideValue.x)
+
+    await page.locator('#metadata').evaluate((element) => { element.style.width = '200px' })
+    const narrowTerm = await term.boundingBox()
+    const narrowValue = await firstValue.boundingBox()
+
+    assert.equal(narrowValue.x, narrowTerm.x)
+    assert.ok(narrowValue.y > narrowTerm.y)
+    assert.equal(await firstValue.evaluate((element) => element.scrollWidth <= element.clientWidth), true)
+  })
+
   test(`${name} CSS places a native drawer at the logical edge and fits narrow screens`, async (t) => {
     const page = await openPage(t, getCss(), `
       <button class="btn" commandfor="drawer" command="show-modal">Open navigation</button>
