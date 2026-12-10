@@ -257,6 +257,31 @@ test('dialog and dropdown support keyboard opening, navigation, and dismissal', 
   assert.equal(await computed(dropdown, 'opacity'), '1')
 })
 
+test('modal backdrop closes on an outside click and stays under the box', async (t) => {
+  const page = await openPage(t, standaloneCss, `
+    <dialog class="modal" aria-label="Confirmation">
+      <form method="dialog" class="modal-backdrop"><button aria-label="Close">close</button></form>
+      <div class="modal-box"><button class="btn">Confirm</button></div>
+    </dialog>
+  `)
+
+  const dialog = page.locator('dialog')
+  await dialog.evaluate((element) => element.showModal())
+  // Once the open animation ends the box has no transform, so only its own
+  // positioning keeps it above the backdrop, so a click on its padding stays inside.
+  const box = page.locator('.modal-box')
+  await box.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
+  assert.equal(await box.evaluate((element) => {
+    const { x, y } = element.getBoundingClientRect()
+    return element.ownerDocument.elementFromPoint(x + 6, y + 6) === element
+  }), true)
+  // The backdrop button is invisible and covers the whole dialog.
+  const close = page.getByRole('button', { name: 'Close' })
+  assert.equal(await computed(close, 'color'), 'rgba(0, 0, 0, 0)')
+  await page.mouse.click(5, 5)
+  await page.locator('dialog:not([open])').waitFor({ state: 'attached' })
+})
+
 test('accordion summary marker reflects the open state', async (t) => {
   const page = await openPage(t, standaloneCss, `
     <details class="accordion" id="closed"><summary>A</summary></details>

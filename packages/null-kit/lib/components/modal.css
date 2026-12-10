@@ -66,11 +66,28 @@
     margin-top: 8px;
   }
 
-  /* Hatched backdrop — click to close pattern */
+  /* Click-outside-to-close: <form method="dialog" class="modal-backdrop">
+     with a <button> inside. The button fills the dialog behind the box. */
   .modal-backdrop {
     position: absolute;
     inset: 0;
     cursor: default;
+  }
+
+  .modal-backdrop > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    cursor: default;
+  }
+
+  /* Keep the box above the absolutely positioned backdrop. */
+  .modal-backdrop ~ .modal-box {
+    position: relative;
   }
 
   /* Size variants */
