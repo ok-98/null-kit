@@ -3,7 +3,7 @@
   .hatched {
     background-image: repeating-linear-gradient(
       45deg,
-      var(--color-base-content, #000) 0 2px,
+      var(--color-base-content) 0 2px,
       transparent 2px 8px
     );
   }
@@ -12,7 +12,7 @@
     :scope .hatched {
       background-image: repeating-linear-gradient(
       45deg,
-      var(--acid, #c6ff00) 0 2px,
+      var(--acid) 0 2px,
       transparent 2px 8px
     );
     }
@@ -23,7 +23,7 @@
       :scope .hatched {
         background-image: repeating-linear-gradient(
         45deg,
-        var(--acid, #c6ff00) 0 2px,
+        var(--acid) 0 2px,
         transparent 2px 8px
       );
       }

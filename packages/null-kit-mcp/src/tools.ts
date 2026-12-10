@@ -1,22 +1,26 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 
-import { COMPONENTS, TOKEN_GROUPS } from './catalog.js'
+import { COMPONENTS, TOKEN_GROUPS, UTILITIES } from './catalog.js'
+
+const ENTRIES = [...COMPONENTS, ...UTILITIES]
 
 export function registerTools(server: McpServer): void {
   server.registerTool(
     'get_component',
     {
       description:
-        'Get full details for a null-kit component: all CSS custom properties with defaults, every variant and modifier class, and a usage HTML example.',
+        'Get full details for a null-kit component or utility: all CSS custom properties with defaults, every variant and modifier class, and a usage HTML example.',
       inputSchema: {
-        name: z.string().describe('Component name (e.g. "button", "badge", "card", "modal")'),
+        name: z
+          .string()
+          .describe('Component or utility name (e.g. "button", "badge", "modal", "glitch", "join")'),
       },
     },
     async ({ name }) => {
-      const component = COMPONENTS.find((c) => c.name.toLowerCase() === name.toLowerCase())
+      const component = ENTRIES.find((c) => c.name.toLowerCase() === name.toLowerCase())
       if (!component) {
-        const names = COMPONENTS.map((c) => c.name).join(', ')
+        const names = ENTRIES.map((c) => c.name).join(', ')
         return {
           content: [
             {

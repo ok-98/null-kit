@@ -83,7 +83,7 @@
   /* Dark override — cap text is lighter */
   @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
     :scope .cap {
-      color: var(--concrete-200, #a8a89f);
+      color: var(--concrete-200);
     }
   }
 

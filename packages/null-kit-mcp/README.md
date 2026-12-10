@@ -29,13 +29,14 @@ Any other MCP client: run `npx null-kit-mcp` as a stdio server.
 | URI | Contents |
 |---|---|
 | `null-kit://components` | Every component with its classes, variants, modifiers and CSS custom properties |
+| `null-kit://utilities` | Every utility class (colors, glitch, scanlines, hatched, join, glass, radius) with usage notes |
 | `null-kit://tokens` | All design tokens: accent colors, concrete neutral ramp, semantic theme tokens, slab shadows, fonts |
 
 ## Tools
 
 | Tool | Input | Returns |
 |---|---|---|
-| `get_component` | `name`, e.g. `"button"`, `"modal"` | All CSS custom properties with defaults, every variant and modifier class, and a usage example |
+| `get_component` | `name`, e.g. `"button"`, `"modal"`, `"glitch"` | All CSS custom properties with defaults, every variant and modifier class, and a usage example |
 | `get_token_group` | `group`: `accents`, `concrete`, `semantic`, `shadows` or `fonts` | The group's tokens with values and descriptions |
 
 ## Requirements
