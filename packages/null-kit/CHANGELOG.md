@@ -1,5 +1,11 @@
 # null-kit
 
+## 0.2.2
+
+### Patch Changes
+
+- a500679: Add a package README, shown on npm, and point the package homepage at the documentation site, https://ok-98.github.io/null-kit/.
+
 ## 0.2.1
 
 ### Patch Changes

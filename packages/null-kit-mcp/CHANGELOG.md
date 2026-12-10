@@ -1,5 +1,11 @@
 # null-kit-mcp
 
+## 0.1.4
+
+### Patch Changes
+
+- b0f7c71: Add a package README, shown on npm, with setup instructions and the list of resources and tools.
+
 ## 0.1.3
 
 ### Patch Changes
