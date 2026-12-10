@@ -70,5 +70,8 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Steps](./steps) | `.steps` | Progress through a named sequence. |
 | [Divider](./divider) | `.divider` | Rule with an optional label. |
 | [Navbar](./navbar) | `.navbar` | Top bar with start, center and end slots. |
+| [App Shell](./app-shell) | `.app-shell` | Responsive top bar, sidebar, and main content. |
+| [Page Header](./page-header) | `.page-header` | Title, breadcrumbs, and wrapping page actions. |
+| [Skip Link](./skip-link) | `.skip-link` | Focus-revealed link to main content. |
 | [Menu](./menu) | `.menu` | Grouped navigation links with a current-page state. |
 | [Pagination](./pagination) | `.join` + `.btn` | Page links built from a join of buttons. |

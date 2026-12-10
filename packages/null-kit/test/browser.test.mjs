@@ -105,6 +105,58 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
+  test(`${name} CSS switches shell navigation and lets the skip link focus main content`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <div class="app-shell" style="inline-size: 30rem">
+        <a class="skip-link" href="#main-content">Skip to main content</a>
+        <header class="navbar app-shell-header">
+          <button type="button" class="btn app-shell-menu-toggle" commandfor="workspace-drawer" command="show-modal">Menu</button>
+        </header>
+        <aside class="app-shell-sidebar"><nav aria-label="Workspace"><a href="#main-content">Deployments</a></nav></aside>
+        <main class="app-shell-main" id="main-content" tabindex="-1">
+          <header class="page-header">
+            <div class="page-header-content"><h1 class="page-header-title">Deployments</h1></div>
+            <div class="page-header-actions"><a class="btn" href="#history">Deployment history</a></div>
+          </header>
+        </main>
+        <dialog class="modal drawer" id="workspace-drawer" aria-label="Workspace">
+          <div class="modal-box">
+            <form method="dialog"><button class="btn">Close</button></form>
+          </div>
+        </dialog>
+      </div>
+    `, { viewport: { width: 1200, height: 600 }, reducedMotion: 'reduce' })
+    const shell = page.locator('.app-shell')
+    const sidebar = page.locator('.app-shell-sidebar')
+    const menuButton = page.locator('.app-shell-menu-toggle')
+    const skipLink = page.getByRole('link', { name: 'Skip to main content' })
+    const main = page.getByRole('main')
+
+    assert.equal(await sidebar.isHidden(), true)
+    assert.equal(await menuButton.isVisible(), true)
+    assert.equal(await computed(skipLink, 'clip-path'), 'inset(50%)')
+    await page.keyboard.press('Tab')
+    assert.equal(await computed(skipLink, 'clip-path'), 'none')
+    await page.keyboard.press('Enter')
+    assert.equal(await main.evaluate((element) => element.matches(':focus')), true)
+
+    await menuButton.press('Enter')
+    const drawer = page.getByRole('dialog', { name: 'Workspace' })
+    assert.equal(await drawer.evaluate((element) => element.matches(':modal')), true)
+    await page.keyboard.press('Escape')
+    await drawer.waitFor({ state: 'hidden' })
+
+    await shell.evaluate((element) => { element.style.inlineSize = '60rem' })
+    assert.equal(await sidebar.isVisible(), true)
+    assert.equal(await menuButton.isHidden(), true)
+    assert.ok((await main.boundingBox()).x > (await sidebar.boundingBox()).x)
+
+    await shell.evaluate((element) => { element.style.inlineSize = '20rem' })
+    const title = await page.getByRole('heading', { name: 'Deployments' }).boundingBox()
+    const actions = await page.locator('.page-header-actions').boundingBox()
+    assert.ok(actions.y >= title.y + title.height)
+  })
+
   test(`${name} CSS keeps native filter chips operable and follows the header sort state`, async (t) => {
     const page = await openPage(t, getCss(), `
       <label class="filter-chip"><input type="checkbox" name="status"><span>Live</span></label>

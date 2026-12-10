@@ -88,6 +88,9 @@ corners throughout that region.
 | Radio | `lib/components/radio.css` | `.radio` `-error` `-success` | stable |
 | Toggle | `lib/components/toggle.css` | `.toggle` `-error` `-success` | stable |
 | Tabs | `lib/components/tabs.css` | `.tabs` `.tabs-boxed` `.tab` `.tab-active` | stable |
+| App Shell | `lib/components/app-shell.css` | `.app-shell` `-header` `-sidebar` `-main` `-menu-toggle` | stable |
+| Page Header | `lib/components/page-header.css` | `.page-header` `-content` `-title` `-actions` | stable |
+| Skip Link | `lib/components/skip-link.css` | `.skip-link` | stable |
 | Breadcrumb | `lib/components/breadcrumb.css` | `.breadcrumb` | stable |
 | Menu | `lib/components/menu.css` | `.menu` `.menu-title` | stable |
 | Steps | `lib/components/steps.css` | `.steps` `.steps-vertical` `.step` `.step-marker` `.step-complete` | stable |

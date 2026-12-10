@@ -1,0 +1,50 @@
+@layer null-kit.components {
+  .app-shell {
+    --app-shell-sidebar-width: 15rem;
+    --app-shell-padding: clamp(0.75rem, 3cqi, 2rem);
+    --app-shell-min-height: 100svh;
+    --app-shell-rule: var(--rule-color, var(--color-base-content));
+
+    container: null-kit-app-shell / inline-size;
+    min-block-size: var(--app-shell-min-height);
+    min-inline-size: 0;
+    grid-template:
+      "header header" auto
+      "sidebar main" 1fr / auto minmax(0, 1fr);
+    color: var(--color-base-content);
+    background-color: var(--color-base-100);
+  }
+
+  .app-shell:where(:not([hidden])) {
+    display: grid;
+  }
+
+  .app-shell > .app-shell-header {
+    grid-area: header;
+  }
+
+  .app-shell > .app-shell-sidebar {
+    display: none;
+    grid-area: sidebar;
+    inline-size: var(--app-shell-sidebar-width);
+    padding: 0.75rem;
+    background-color: var(--color-base-200);
+    border-inline-end: 3px solid var(--app-shell-rule);
+  }
+
+  .app-shell > .app-shell-main {
+    grid-area: main;
+    min-inline-size: 0;
+    padding: var(--app-shell-padding);
+  }
+
+  @container null-kit-app-shell (min-width: 56rem) {
+    .app-shell > .app-shell-sidebar:where(:not([hidden])) {
+      display: block;
+    }
+
+    .app-shell .app-shell-menu-toggle {
+      display: none;
+    }
+  }
+}

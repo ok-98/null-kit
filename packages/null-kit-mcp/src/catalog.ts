@@ -68,6 +68,22 @@ export const COMPONENTS: Component[] = [
       '<div class="alert alert-success"><span>Operation completed.</span></div>',
   },
   {
+    name: 'app-shell',
+    baseClass: '.app-shell',
+    cssVars: {
+      '--app-shell-sidebar-width': '15rem',
+      '--app-shell-padding': 'clamp(0.75rem, 3cqi, 2rem)',
+      '--app-shell-min-height': '100svh',
+      '--app-shell-rule': 'var(--rule-color, var(--color-base-content))',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Responsive layout for .app-shell-header, .app-shell-sidebar, and .app-shell-main. Below 56rem of shell width, use .app-shell-menu-toggle to open a Drawer for navigation.',
+    usageExample:
+      '<div class="app-shell"><a class="skip-link" href="#main-content">Skip to main content</a><header class="navbar app-shell-header"><button class="btn app-shell-menu-toggle" type="button" commandfor="workspace-drawer" command="show-modal">Menu</button>Workspace</header><aside class="app-shell-sidebar"><nav aria-label="Workspace"><a href="/deployments">Deployments</a></nav></aside><main class="app-shell-main" id="main-content" tabindex="-1">Deployments</main><dialog class="modal drawer" id="workspace-drawer" aria-label="Workspace"><div class="modal-box"><form method="dialog"><button class="btn">Close</button></form><nav aria-label="Workspace"><a href="/deployments">Deployments</a></nav></div></dialog></div>',
+  },
+  {
     name: 'avatar',
     baseClass: '.avatar',
     cssVars: {
@@ -457,6 +473,20 @@ export const COMPONENTS: Component[] = [
       '<dialog class="modal modal-md" id="dlg"><div class="modal-box"><h2 class="modal-title">Title</h2><div class="modal-actions"><button class="btn" onclick="dlg.close()">Close</button></div></div><div class="modal-backdrop" onclick="dlg.close()"></div></dialog>',
   },
   {
+    name: 'page-header',
+    baseClass: '.page-header',
+    cssVars: {
+      '--page-header-gap': '1rem',
+      '--page-header-rule': 'var(--rule-color, var(--color-base-content))',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Wrapping title and actions layout. Use .page-header-content for a .page-header-title and optional breadcrumbs, and .page-header-actions for buttons or links.',
+    usageExample:
+      '<header class="page-header"><div class="page-header-content"><h1 class="page-header-title">Deployments</h1></div><div class="page-header-actions"><a class="btn" href="/deployments/history">Deployment history</a></div></header>',
+  },
+  {
     name: 'progress',
     baseClass: '.progress',
     cssVars: {
@@ -540,6 +570,17 @@ export const COMPONENTS: Component[] = [
     modifiers: [],
     description: 'Styled native select with native keyboard behavior, disabled state, and an error border for aria-invalid or user-invalid fields.',
     usageExample: '<label for="frequency">Email frequency</label><select class="select" id="frequency" name="frequency" required><option value="">Choose a frequency</option><option value="weekly">Weekly</option></select>',
+  },
+  {
+    name: 'skip-link',
+    baseClass: '.skip-link',
+    cssVars: {},
+    variants: [],
+    modifiers: [],
+    description:
+      'Keyboard-visible skip navigation link. Place it before site navigation and point it at the matching id on a main element with tabindex="-1".',
+    usageExample:
+      '<a class="skip-link" href="#main-content">Skip to main content</a><main id="main-content" tabindex="-1">Deployments</main>',
   },
   {
     name: 'skeleton',

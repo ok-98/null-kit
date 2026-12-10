@@ -1,0 +1,51 @@
+@layer null-kit.components {
+  .page-header {
+    --page-header-gap: 1rem;
+    --page-header-rule: var(--rule-color, var(--color-base-content));
+
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--page-header-gap);
+    padding-block-end: 1rem;
+    color: var(--color-base-content);
+    border-block-end: 3px solid var(--page-header-rule);
+  }
+
+  .page-header:where(:not([hidden])) {
+    display: flex;
+  }
+
+  .page-header > .page-header-content {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+  }
+
+  .page-header .page-header-title {
+    margin: 0;
+    font-family: var(--font-display, sans-serif);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .page-header .breadcrumb + .page-header-title,
+  .page-header nav + .page-header-title {
+    margin-block-start: 0.5rem;
+  }
+
+  .page-header > .page-header-actions {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    min-inline-size: 0;
+  }
+
+  .page-header > .page-header-actions:where(:not([hidden])) {
+    display: flex;
+  }
+
+  .page-header > .page-header-actions > .btn {
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+}

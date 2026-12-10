@@ -58,6 +58,7 @@ export default defineConfig({
         items: [
           { text: 'Accordion', link: '/components/accordion' },
           { text: 'Alert', link: '/components/alert' },
+          { text: 'App Shell', link: '/components/app-shell' },
           { text: 'Avatar', link: '/components/avatar' },
           { text: 'Badge', link: '/components/badge' },
           { text: 'Breadcrumb', link: '/components/breadcrumb' },
@@ -81,6 +82,7 @@ export default defineConfig({
           { text: 'Meter', link: '/components/meter' },
           { text: 'Modal', link: '/components/modal' },
           { text: 'Navbar', link: '/components/navbar' },
+          { text: 'Page Header', link: '/components/page-header' },
           { text: 'Pagination', link: '/components/pagination' },
           { text: 'Panel + Labelbar', link: '/components/panel' },
           { text: 'Progress', link: '/components/progress' },
@@ -89,6 +91,7 @@ export default defineConfig({
           { text: 'Rating', link: '/components/rating' },
           { text: 'Select', link: '/components/select' },
           { text: 'Skeleton', link: '/components/skeleton' },
+          { text: 'Skip Link', link: '/components/skip-link' },
           { text: 'Sortable Headers', link: '/components/table-sort' },
           { text: 'Stat', link: '/components/stat' },
           { text: 'Steps', link: '/components/steps' },
