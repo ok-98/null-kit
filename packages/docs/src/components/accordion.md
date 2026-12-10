@@ -31,16 +31,44 @@ The arrow turns when the section opens.
 
 Give the `<details>` elements the same `name` so only one stays open:
 
-```html
-<details class="accordion" name="faq">…</details>
-<details class="accordion" name="faq">…</details>
+```html demo
+<details class="accordion" name="faq" open>
+  <summary>Q01 // WHAT IS NULL-KIT</summary>
+  <div class="accordion-content">A CSS-only component library.</div>
+</details>
+<details class="accordion" name="faq">
+  <summary>Q02 // DOES IT NEED JAVASCRIPT</summary>
+  <div class="accordion-content">No. Opening one of these closes the other.</div>
+</details>
 ```
 
 ## Colors
 
-```html
-<details class="accordion accordion-primary">…</details>
-<details class="accordion accordion-error">…</details>
+```html demo
+<details class="accordion accordion-primary">
+  <summary>PRIMARY</summary>
+  <div class="accordion-content">Hover the summary to see the fill.</div>
+</details>
+<details class="accordion accordion-secondary">
+  <summary>SECONDARY</summary>
+  <div class="accordion-content">Hover the summary to see the fill.</div>
+</details>
+<details class="accordion accordion-success">
+  <summary>SUCCESS</summary>
+  <div class="accordion-content">Hover the summary to see the fill.</div>
+</details>
+<details class="accordion accordion-warning">
+  <summary>WARNING</summary>
+  <div class="accordion-content">Hover the summary to see the fill.</div>
+</details>
+<details class="accordion accordion-error">
+  <summary>ERROR</summary>
+  <div class="accordion-content">Hover the summary to see the fill.</div>
+</details>
+<details class="accordion accordion-info">
+  <summary>INFO</summary>
+  <div class="accordion-content">Hover the summary to see the fill.</div>
+</details>
 ```
 
 ## Classes

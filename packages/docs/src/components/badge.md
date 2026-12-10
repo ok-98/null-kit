@@ -21,6 +21,13 @@ Status indicator. Inline chip with semantic color. 2px border.
 <span class="badge badge-secondary">BETA</span>
 ```
 
+## With a dot
+
+```html demo
+<span class="badge badge-live"><span class="badge-dot"></span>ONLINE</span>
+<span class="badge badge-error"><span class="badge-dot"></span>DOWN</span>
+```
+
 ## Classes
 
 | Class | Color | Meaning |

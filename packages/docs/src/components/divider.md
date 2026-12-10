@@ -32,7 +32,11 @@ Place it in a flex row:
 
 ```html demo
 <div class="divider divider-primary">LIVE</div>
+<div class="divider divider-secondary">BETA</div>
+<div class="divider divider-success">SYNCED</div>
+<div class="divider divider-warning">DEGRADED</div>
 <div class="divider divider-error">DANGER</div>
+<div class="divider divider-info">NOTE</div>
 ```
 
 ## Classes

@@ -21,9 +21,22 @@ Link the trigger and the menu with `popovertarget`, and give them the same ancho
 
 ## Position
 
-```html
-<ul popover class="dropdown-content dropdown-end" …>   <!-- align to the trigger's right edge -->
-<ul popover class="dropdown-content dropdown-top" …>   <!-- open above the trigger -->
+Add `.dropdown-end` to align the menu with the trigger's right edge, or `.dropdown-top` to open it above the trigger. Click the buttons below.
+
+```html demo height=300
+<div style="display: flex; justify-content: space-between; align-items: flex-end; height: 240px">
+  <button class="btn" popovertarget="up-menu" style="anchor-name: --up-menu">OPEN ABOVE ▴</button>
+  <ul id="up-menu" popover class="dropdown-content dropdown-top" style="position-anchor: --up-menu">
+    <li><button>EXPORT LOG</button></li>
+    <li><button>CLEAR LOG</button></li>
+  </ul>
+
+  <button class="btn" popovertarget="end-menu" style="anchor-name: --end-menu; align-self: flex-start">ALIGN END ▾</button>
+  <ul id="end-menu" popover class="dropdown-content dropdown-end" style="position-anchor: --end-menu">
+    <li><button>SETTINGS</button></li>
+    <li><button>SIGN OUT</button></li>
+  </ul>
+</div>
 ```
 
 ## Classes

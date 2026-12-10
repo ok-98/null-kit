@@ -9,6 +9,10 @@ Tags for categorization. Caps for field labels and metadata.
 <span class="tag tag-inv">INVERSE</span>
 <span class="tag tag-primary">PRIMARY</span>
 <span class="tag tag-secondary">SECONDARY</span>
+<span class="tag tag-success">SUCCESS</span>
+<span class="tag tag-warning">WARNING</span>
+<span class="tag tag-error">ERROR</span>
+<span class="tag tag-info">INFO</span>
 ```
 
 ## Cap

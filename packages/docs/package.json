@@ -8,7 +8,8 @@
     "dev": "pnpm run copy-css && vitepress dev",
     "build": "pnpm run copy-css && vitepress build",
     "preview": "vitepress preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:demos": "node scripts/check-demos.mjs"
   },
   "devDependencies": {
     "null-kit": "workspace:*",
