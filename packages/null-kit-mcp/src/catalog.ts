@@ -454,6 +454,77 @@ export const COMPONENTS: Component[] = [
   },
 ];
 
+export const UTILITIES: Component[] = [
+  {
+    name: 'colors',
+    baseClass: '.bg-{color}',
+    cssVars: {},
+    variants: ['.bg-{color}', '.text-{color}', '.border-{color}', '.ring-{color}', '.fill-{color}', '.stroke-{color}'],
+    modifiers: [],
+    description:
+      'Plain-CSS color helpers for the prebuilt dist/null-kit.css (no hover:/md: variants). {color} is a semantic name: primary, secondary, accent, neutral, info, success, warning, error, their -content pairs, base-100/200/300, base-content. With the Tailwind plugin, prefer the registered Tailwind utilities (bg-primary, hover:bg-primary, bg-primary/50).',
+    usageExample: '<div class="bg-primary text-primary-content border-rule">ONLINE</div>',
+  },
+  {
+    name: 'glitch',
+    baseClass: '.glitch',
+    cssVars: {},
+    variants: ['.stroke-text', '.crt'],
+    modifiers: ['.animate-blink', '.animate-marquee', '.animate-glitch1', '.animate-glitch2', '.animate-crt'],
+    description:
+      'Glitch text: .glitch needs a data-text attribute equal to the element text. .stroke-text draws hollow outline letters (acid in dark). .crt adds a sweeping scan line and scanline grid (parent needs position: relative). Animations stop under prefers-reduced-motion.',
+    usageExample: '<h1 class="glitch" data-text="NULL//CORE">NULL//CORE</h1>',
+  },
+  {
+    name: 'scanlines',
+    baseClass: '.scanlines',
+    cssVars: {},
+    variants: ['.noise'],
+    modifiers: [],
+    description:
+      '.scanlines adds a horizontal scanline overlay (::after); .noise adds a noise texture (::before). Both need position: relative on the element.',
+    usageExample: '<section class="panel scanlines relative">…</section>',
+  },
+  {
+    name: 'hatched',
+    baseClass: '.hatched',
+    cssVars: {},
+    variants: [],
+    modifiers: [],
+    description: '45° diagonal line fill. Black lines in light theme, acid in dark.',
+    usageExample: '<div class="hatched h-24"></div>',
+  },
+  {
+    name: 'join',
+    baseClass: '.join',
+    cssVars: {},
+    variants: ['.join-vertical'],
+    modifiers: [],
+    description: 'Groups adjacent buttons or inputs into one connected unit with shared borders.',
+    usageExample:
+      '<div class="join"><button class="btn">A</button><button class="btn">B</button><button class="btn">C</button></div>',
+  },
+  {
+    name: 'glass',
+    baseClass: '.glass',
+    cssVars: {},
+    variants: [],
+    modifiers: [],
+    description: 'Frosted backdrop-filter panel, mostly for overlays.',
+    usageExample: '<div class="glass p-6">…</div>',
+  },
+  {
+    name: 'radius',
+    baseClass: '.rounded-box',
+    cssVars: {},
+    variants: ['.rounded-field', '.rounded-selector', '.rounded-none'],
+    modifiers: [],
+    description:
+      'Semantic radius helpers, all 0 (null-kit has no rounded corners). Exist so daisyUI-style markup keeps working.',
+    usageExample: '<div class="panel rounded-box">…</div>',
+  },
+];
+
 export const TOKEN_GROUPS: TokenGroup[] = [
   {
     group: 'accents',

@@ -86,7 +86,7 @@
   /* Dark: desc text lighter + border matches icon bg per variant */
   @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
     :scope .alert-desc {
-      color: var(--concrete-100, #c9c9c1);
+      color: var(--concrete-100);
     }
     :scope .alert-success  { --alert-border: var(--green); }
     :scope .alert-warning  { --alert-border: var(--amber); }

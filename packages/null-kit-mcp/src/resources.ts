@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 
-import { COMPONENTS, TOKEN_GROUPS } from './catalog.js'
+import { COMPONENTS, TOKEN_GROUPS, UTILITIES } from './catalog.js'
 
 export function registerResources(server: McpServer): void {
   server.registerResource(
@@ -15,6 +15,24 @@ export function registerResources(server: McpServer): void {
         {
           uri: 'null-kit://components',
           text: JSON.stringify(COMPONENTS, null, 2),
+          mimeType: 'application/json',
+        },
+      ],
+    })
+  )
+
+  server.registerResource(
+    'utilities',
+    'null-kit://utilities',
+    {
+      description:
+        'All null-kit utility classes (colors, glitch, scanlines, hatched, join, glass, radius) with usage notes',
+    },
+    async (_uri) => ({
+      contents: [
+        {
+          uri: 'null-kit://utilities',
+          text: JSON.stringify(UTILITIES, null, 2),
           mimeType: 'application/json',
         },
       ],
