@@ -71,9 +71,12 @@ corners throughout that region.
 | Select | `lib/components/select.css` | `.select` `.select-error` | stable |
 | Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` | stable |
 | Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` | stable |
+| Terminal Code Block | `lib/components/code-block.css` | `.code-block` | stable |
 | Avatar | `lib/components/avatar.css` | `.avatar` `-ring` `-online` `-offline` `-xs/sm/md/lg/xl` · `.avatar-group` | stable |
 | Modal | `lib/components/modal.css` | `.modal` `.modal-box` `.modal-title` `.modal-desc` `.modal-actions` `.modal-backdrop` `.modal-error` `-sm/md/lg/xl/full` | stable |
 | Progress | `lib/components/progress.css` | `.progress` `-secondary` `-success` `-error` `-warning` `-info` | stable |
+| Drawer | `lib/components/drawer.css` | `.drawer` `.drawer-end` with `.modal` | stable |
+| Meter | `lib/components/meter.css` | `.meter` | stable |
 | Table | `lib/components/table.css` | `.tbl` | stable |
 | Checkbox | `lib/components/checkbox.css` | `.checkbox` `-error` `-success` | stable |
 | Radio | `lib/components/radio.css` | `.radio` `-error` `-success` | stable |

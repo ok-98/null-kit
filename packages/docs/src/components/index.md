@@ -36,6 +36,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Loading](./loading) | `.loading` | Square spinners, dots, bars and scan lines. |
 | [Skeleton](./skeleton) | `.skeleton` | Placeholder block while content loads. |
 | [Modal](./modal) | `.modal` | Overlay dialog with an enter and exit animation. |
+| [Drawer](./drawer) | `.modal` + `.drawer` | Side-aligned dialog for navigation or settings. |
 | [Toast](./toast) | `.toast` | Corner stack of messages; your app adds and removes them. |
 | [Tooltip](./tooltip) | `.tooltip` | Hover and focus label from `data-tip`. |
 
@@ -49,6 +50,8 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Tag + Cap](./tag) | `.tag` · `.cap` | Category tags and field labels. |
 | [Keyboard Shortcuts](./kbd) | `.kbd` | Keycaps for keyboard instructions. |
 | [Timeline](./timeline) | `.timeline` | Chronological list of events. |
+| [Meter](./meter) | `.meter` | Bounded measurement with native thresholds. |
+| [Terminal Code Block](./code-block) | `.code-block` | Monospace panel for commands, config, and logs. |
 
 ## Layout and navigation
 

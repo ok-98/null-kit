@@ -1,0 +1,44 @@
+@layer null-kit.components {
+  .modal.drawer {
+    --drawer-width: 22rem;
+    --drawer-enter-offset: -100%;
+
+    align-items: stretch;
+    justify-items: start;
+  }
+
+  .modal.drawer.drawer-end {
+    --drawer-enter-offset: 100%;
+
+    justify-items: end;
+  }
+
+  .modal.drawer:dir(rtl) {
+    --drawer-enter-offset: 100%;
+  }
+
+  .modal.drawer.drawer-end:dir(rtl) {
+    --drawer-enter-offset: -100%;
+  }
+
+  .modal.drawer > .modal-box {
+    inline-size: min(100%, var(--drawer-width));
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    box-shadow: none;
+    overscroll-behavior: contain;
+    animation: drawer-in 0.15s ease-out;
+  }
+
+  @keyframes drawer-in {
+    from { transform: translateX(var(--drawer-enter-offset)); }
+    to { transform: translateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal.drawer > .modal-box {
+      animation: none;
+    }
+  }
+}

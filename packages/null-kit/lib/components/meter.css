@@ -1,0 +1,62 @@
+@layer null-kit.components {
+  .meter {
+    --meter-track: var(--color-base-200);
+    --meter-border: var(--rule-color, var(--color-base-content));
+    --meter-optimum: var(--color-success);
+    --meter-warning: var(--color-warning);
+    --meter-error: var(--color-error);
+    --meter-stripes: repeating-linear-gradient(
+      45deg,
+      transparent 0 4px,
+      color-mix(in srgb, var(--concrete-900) 55%, transparent) 4px 8px
+    );
+
+    display: block;
+    inline-size: 100%;
+    block-size: 1rem;
+  }
+
+  @media (forced-colors: none) {
+    .meter {
+      appearance: none;
+      background-color: var(--meter-track);
+      border: 3px solid var(--meter-border);
+    }
+
+    .meter::-webkit-meter-bar {
+      background: var(--meter-track);
+      border: 0;
+      border-radius: 0;
+    }
+
+    .meter::-webkit-meter-optimum-value,
+    .meter::-webkit-meter-suboptimum-value,
+    .meter::-webkit-meter-even-less-good-value {
+      border-radius: 0;
+    }
+
+    .meter::-webkit-meter-optimum-value {
+      background: var(--meter-stripes) var(--meter-optimum);
+    }
+
+    .meter::-webkit-meter-suboptimum-value {
+      background: var(--meter-stripes) var(--meter-warning);
+    }
+
+    .meter::-webkit-meter-even-less-good-value {
+      background: var(--meter-stripes) var(--meter-error);
+    }
+
+    .meter:-moz-meter-optimum::-moz-meter-bar {
+      background: var(--meter-stripes) var(--meter-optimum);
+    }
+
+    .meter:-moz-meter-sub-optimum::-moz-meter-bar {
+      background: var(--meter-stripes) var(--meter-warning);
+    }
+
+    .meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+      background: var(--meter-stripes) var(--meter-error);
+    }
+  }
+}

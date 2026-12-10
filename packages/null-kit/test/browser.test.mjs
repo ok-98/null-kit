@@ -105,6 +105,38 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
+  test(`${name} CSS places a native drawer at the logical edge and fits narrow screens`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <button class="btn" commandfor="drawer" command="show-modal">Open navigation</button>
+      <dialog class="modal drawer" id="drawer" aria-label="Navigation">
+        <div class="modal-box">
+          <form method="dialog"><button class="btn">Close</button></form>
+        </div>
+      </dialog>
+    `, { viewport: { width: 640, height: 320 }, reducedMotion: 'reduce' })
+    const trigger = page.getByRole('button', { name: 'Open navigation' })
+    const dialog = page.locator('#drawer')
+    const panel = dialog.locator('.modal-box')
+
+    await trigger.press('Enter')
+    assert.equal(await dialog.evaluate((element) => element.matches(':modal')), true)
+    assert.equal(await computed(panel, 'animation-name'), 'none')
+    assert.deepEqual(await panel.boundingBox(), { x: 0, y: 0, width: 352, height: 320 })
+
+    await dialog.evaluate((element) => element.classList.add('drawer-end'))
+    assert.deepEqual(await panel.boundingBox(), { x: 288, y: 0, width: 352, height: 320 })
+
+    await page.locator('html').evaluate((element) => { element.dir = 'rtl' })
+    assert.deepEqual(await panel.boundingBox(), { x: 0, y: 0, width: 352, height: 320 })
+
+    await page.setViewportSize({ width: 280, height: 320 })
+    assert.deepEqual(await panel.boundingBox(), { x: 0, y: 0, width: 280, height: 320 })
+
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    assert.equal(await trigger.evaluate((element) => element.matches(':focus')), true)
+  })
+
   test(`${name} CSS preserves range keyboard controls and native forced colors`, async (t) => {
     const page = await openPage(t, getCss(), `
       <fieldset class="fieldset">

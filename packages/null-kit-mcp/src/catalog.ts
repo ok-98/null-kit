@@ -188,6 +188,21 @@ export const COMPONENTS: Component[] = [
     usageExample: '<input type="checkbox" class="checkbox" />',
   },
   {
+    name: 'code-block',
+    baseClass: '.code-block',
+    cssVars: {
+      '--code-block-bg': 'var(--color-base-100)',
+      '--code-block-fg': 'var(--color-base-content)',
+      '--code-block-padding': '1rem',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Monospace code surface with horizontal scrolling. Compose with .panel and an optional .labelbar caption. Give a focusable pre a name for keyboard scrolling.',
+    usageExample:
+      '<figure class="panel code-block"><figcaption class="labelbar" id="terminal-caption">Terminal</figcaption><pre role="region" aria-labelledby="terminal-caption" tabindex="0"><code>pnpm --filter null-kit test</code></pre></figure>',
+  },
+  {
     name: 'divider',
     baseClass: '.divider',
     cssVars: {
@@ -206,6 +221,19 @@ export const COMPONENTS: Component[] = [
     description:
       'Horizontal or vertical divider line, optionally with centered text content.',
     usageExample: '<div class="divider">OR</div>',
+  },
+  {
+    name: 'drawer',
+    baseClass: '.drawer',
+    cssVars: {
+      '--drawer-width': '22rem',
+    },
+    variants: [],
+    modifiers: ['.drawer-end'],
+    description:
+      'Side-aligned modal dialog. Pair .drawer with .modal on a dialog and place a .modal-box inside. Open it with a show-modal command or dialog.showModal().',
+    usageExample:
+      '<button class="btn" type="button" commandfor="settings-drawer" command="show-modal">Open settings</button><dialog class="modal drawer drawer-end" id="settings-drawer" aria-label="Settings"><div class="modal-box"><form method="dialog"><button class="btn">Close</button></form></div></dialog>',
   },
   {
     name: 'dropdown',
@@ -332,6 +360,23 @@ export const COMPONENTS: Component[] = [
       'Vertical navigation in a labeled nav. Use lists of links, optional .menu-title headings and aria-current="page" on the current link.',
     usageExample:
       '<nav class="menu" aria-label="Workspace"><h2 class="menu-title">Workspace</h2><ul role="list"><li><a href="/overview" aria-current="page">Overview</a></li><li><a href="/activity">Activity</a></li></ul></nav>',
+  },
+  {
+    name: 'meter',
+    baseClass: '.meter',
+    cssVars: {
+      '--meter-track': 'var(--color-base-200)',
+      '--meter-border': 'var(--rule-color, var(--color-base-content))',
+      '--meter-optimum': 'var(--color-success)',
+      '--meter-warning': 'var(--color-warning)',
+      '--meter-error': 'var(--color-error)',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Native meter for a bounded reading. The hatched fill follows the browser threshold state from low, high and optimum. Include a label and a visible value.',
+    usageExample:
+      '<label>Storage used · 40 GB of 100 GB <meter class="meter" min="0" max="100" low="65" high="90" optimum="0" value="40">40%</meter></label>',
   },
   {
     name: 'modal',

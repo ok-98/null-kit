@@ -1,0 +1,31 @@
+@layer null-kit.components {
+  .code-block {
+    --code-block-bg: var(--color-base-100);
+    --code-block-fg: var(--color-base-content);
+    --code-block-padding: 1rem;
+
+    min-inline-size: 0;
+  }
+
+  .code-block > pre {
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--code-block-padding);
+    overflow-x: auto;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    white-space: pre;
+    color: var(--code-block-fg);
+    background-color: var(--code-block-bg);
+  }
+
+  .code-block > pre > code {
+    font: inherit;
+  }
+
+  .code-block > pre:focus-visible {
+    outline: 2px solid var(--focus-ring, var(--color-base-content));
+    outline-offset: -3px;
+  }
+}
