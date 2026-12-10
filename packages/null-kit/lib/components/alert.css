@@ -14,6 +14,12 @@
     font-size: 13px;
   }
 
+  /* Plain text (no icon / body / close parts): one padded block, not the 48px icon cell */
+  .alert:not(:has(> .alert-icon, > .alert-body, > .alert-close)) {
+    display: block;
+    padding: 10px 12px;
+  }
+
   .alert-icon {
     display: grid;
     place-items: center;

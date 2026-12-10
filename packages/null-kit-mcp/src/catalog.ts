@@ -141,7 +141,7 @@ export const COMPONENTS: Component[] = [
       '.btn-inv',
       '.btn-link',
     ],
-    modifiers: ['.btn-sm', '.btn-lg', '.btn-wide', '.btn-block', '.btn-square'],
+    modifiers: ['.btn-sm', '.btn-lg', '.btn-wide', '.btn-block', '.btn-square', '.btn-active', '.btn-disabled'],
     description:
       'Button. Hover translates -2px/-2px and adds slab shadow. Never use rounded corners.',
     usageExample: '<button class="btn btn-primary">Submit</button>',
@@ -451,6 +451,69 @@ export const COMPONENTS: Component[] = [
     modifiers: [],
     description: 'Toggle switch using checkbox input.',
     usageExample: '<input type="checkbox" class="toggle" />',
+  },
+  {
+    name: 'tooltip',
+    baseClass: '.tooltip',
+    cssVars: {
+      '--tooltip-bg': 'var(--color-base-content)',
+      '--tooltip-fg': 'var(--color-base-100)',
+      '--tooltip-offset': '8px',
+    },
+    variants: [
+      '.tooltip-primary',
+      '.tooltip-secondary',
+      '.tooltip-accent',
+      '.tooltip-info',
+      '.tooltip-success',
+      '.tooltip-warning',
+      '.tooltip-error',
+    ],
+    modifiers: ['.tooltip-top', '.tooltip-bottom', '.tooltip-left', '.tooltip-right', '.tooltip-open'],
+    description:
+      'CSS-only tooltip. Wrapper shows its data-tip text on hover and on keyboard focus inside. Plain text only; screen readers do not read it, so icon-only triggers need their own aria-label.',
+    usageExample:
+      '<span class="tooltip" data-tip="COPY"><button class="btn btn-square" aria-label="Copy">⧉</button></span>',
+  },
+  {
+    name: 'toast',
+    baseClass: '.toast',
+    cssVars: {
+      '--toast-gap': '0.75rem',
+      '--toast-edge': '1rem',
+      '--toast-min-width': '18rem',
+    },
+    variants: [],
+    modifiers: ['.toast-start', '.toast-center', '.toast-end', '.toast-top', '.toast-middle', '.toast-bottom'],
+    description:
+      'Fixed corner stack of messages (usually .alert children), bottom end by default; new children fade in. CSS only positions and animates: the app adds a child to show a toast and removes it to dismiss. Put role="status" (or role="alert") on the container.',
+    usageExample:
+      '<div class="toast toast-top toast-end" role="status"><div class="alert alert-success">SAVED</div></div>',
+  },
+  {
+    name: 'navbar',
+    baseClass: '.navbar',
+    cssVars: {
+      '--navbar-bg': 'var(--color-base-100)',
+      '--navbar-fg': 'var(--color-base-content)',
+      '--navbar-border': 'var(--rule-color, var(--color-base-content))',
+    },
+    variants: ['.navbar-inv', '.navbar-primary'],
+    modifiers: ['.navbar-start', '.navbar-center', '.navbar-end'],
+    description: 'Top bar with start, center and end slots and a 3px bottom rule.',
+    usageExample:
+      '<nav class="navbar"><div class="navbar-start">NULL//CORE</div><div class="navbar-center">…</div><div class="navbar-end"><button class="btn btn-primary btn-sm">DEPLOY</button></div></nav>',
+  },
+  {
+    name: 'pagination',
+    baseClass: '.join',
+    cssVars: {},
+    variants: [],
+    modifiers: ['.btn-active', '.btn-disabled'],
+    description:
+      'No class of its own (daisyUI pattern): a .join of .btn links. Mark the current page with .btn-active and aria-current="page"; use .btn-disabled with aria-disabled on links that cannot be followed.',
+    usageExample:
+      '<nav class="join" aria-label="Pagination"><a class="btn" href="?p=1">1</a><a class="btn btn-active" aria-current="page">2</a><a class="btn" href="?p=3">3</a></nav>',
   },
 ];
 

@@ -54,6 +54,13 @@ Text-only button. Underlines on hover.
 
 ```html demo
 <button class="btn" disabled>DISABLED</button>
+<a class="btn btn-disabled" aria-disabled="true">DISABLED LINK</a>
+```
+
+## Active
+
+```html demo
+<button class="btn btn-active" aria-pressed="true">ACTIVE</button>
 ```
 
 ## Classes
@@ -75,3 +82,5 @@ Text-only button. Underlines on hover.
 | `.btn-wide` | Extra horizontal padding |
 | `.btn-block` | Full width |
 | `.btn-square` | Square, for a single icon |
+| `.btn-active` | Pressed, acid fill: current item in a group |
+| `.btn-disabled` | Faded and not clickable, for links that can't use `disabled` |

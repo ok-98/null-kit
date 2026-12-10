@@ -1,0 +1,102 @@
+/* Tooltip — CSS only, daisyUI API.
+ *
+ *   <span class="tooltip" data-tip="COPY">
+ *     <button class="btn">⧉</button>
+ *   </span>
+ *
+ * Shows on hover and on keyboard focus inside the wrapper.
+ * The text comes from data-tip, so it is plain text only. Screen readers do not
+ * read it: give the trigger its own accessible name (aria-label) as well.
+ */
+@layer null-kit.components {
+  .tooltip {
+    --tooltip-bg: var(--color-base-content);
+    --tooltip-fg: var(--color-base-100);
+    --tooltip-offset: 8px;
+
+    position: relative;
+    display: inline-block;
+  }
+
+  .tooltip::before {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 10;
+    width: max-content;
+    max-width: 20rem;
+    padding: 6px 10px;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: normal;
+    color: var(--tooltip-fg);
+    background-color: var(--tooltip-bg);
+    box-shadow: var(--shadow-slab-sm);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 100ms ease, translate 100ms ease;
+
+    /* default: top */
+    bottom: calc(100% + var(--tooltip-offset));
+    left: 50%;
+    translate: -50% 4px;
+  }
+
+  .tooltip:not([data-tip])::before,
+  .tooltip[data-tip=""]::before {
+    display: none;
+  }
+
+  .tooltip:hover::before,
+  .tooltip:has(:focus-visible)::before,
+  .tooltip-open::before {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  /* ---- Placement ---- */
+  .tooltip-bottom::before {
+    bottom: auto;
+    top: calc(100% + var(--tooltip-offset));
+    translate: -50% -4px;
+  }
+
+  .tooltip-left::before,
+  .tooltip-right::before {
+    bottom: auto;
+    top: 50%;
+  }
+
+  .tooltip-left::before {
+    left: auto;
+    right: calc(100% + var(--tooltip-offset));
+    translate: 4px -50%;
+  }
+
+  .tooltip-right::before {
+    left: calc(100% + var(--tooltip-offset));
+    translate: -4px -50%;
+  }
+
+  .tooltip-left:is(:hover, :has(:focus-visible), .tooltip-open)::before,
+  .tooltip-right:is(:hover, :has(:focus-visible), .tooltip-open)::before {
+    translate: 0 -50%;
+  }
+
+  .tooltip-bottom:is(:hover, :has(:focus-visible), .tooltip-open)::before {
+    translate: -50% 0;
+  }
+
+  /* ---- Color variants ---- */
+  .tooltip-primary   { --tooltip-bg: var(--acid);    --tooltip-fg: var(--concrete-900); }
+  .tooltip-secondary { --tooltip-bg: var(--magenta); --tooltip-fg: var(--concrete-900); }
+  .tooltip-accent    { --tooltip-bg: var(--cyan);    --tooltip-fg: var(--concrete-900); }
+  .tooltip-info      { --tooltip-bg: var(--cyan);    --tooltip-fg: var(--concrete-900); }
+  .tooltip-success   { --tooltip-bg: var(--green);   --tooltip-fg: var(--concrete-900); }
+  .tooltip-warning   { --tooltip-bg: var(--amber);   --tooltip-fg: var(--concrete-900); }
+  .tooltip-error     { --tooltip-bg: var(--blood);   --tooltip-fg: var(--concrete-0); }
+}

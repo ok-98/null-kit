@@ -1,0 +1,65 @@
+/* Navbar — daisyUI API.
+ *
+ *   <nav class="navbar">
+ *     <div class="navbar-start">…</div>
+ *     <div class="navbar-center">…</div>
+ *     <div class="navbar-end">…</div>
+ *   </nav>
+ */
+@layer null-kit.components {
+  .navbar {
+    --navbar-bg: var(--color-base-100);
+    --navbar-fg: var(--color-base-content);
+    --navbar-border: var(--rule-color, var(--color-base-content));
+
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 4rem;
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navbar-fg);
+    background-color: var(--navbar-bg);
+    border-bottom: 3px solid var(--navbar-border);
+  }
+
+  .navbar-start,
+  .navbar-center,
+  .navbar-end {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .navbar-start {
+    width: 50%;
+    justify-content: flex-start;
+  }
+
+  .navbar-center {
+    flex-shrink: 0;
+  }
+
+  .navbar-end {
+    width: 50%;
+    justify-content: flex-end;
+  }
+
+  /* ---- Variants ---- */
+  .navbar-inv {
+    --navbar-bg: var(--color-base-content);
+    --navbar-fg: var(--color-base-100);
+    --navbar-border: var(--color-base-content);
+  }
+
+  .navbar-primary {
+    --navbar-bg: var(--acid);
+    --navbar-fg: var(--concrete-900);
+    --navbar-border: var(--concrete-900);
+  }
+}
