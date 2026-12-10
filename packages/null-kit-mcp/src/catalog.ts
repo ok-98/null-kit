@@ -241,6 +241,21 @@ export const COMPONENTS: Component[] = [
     usageExample: '<button class="fab fab-bottom-left">+</button>',
   },
   {
+    name: 'fieldset',
+    baseClass: '.fieldset',
+    cssVars: {
+      '--fieldset-border': 'var(--rule-color, var(--color-base-content))',
+      '--fieldset-bg': 'var(--color-base-100)',
+      '--fieldset-gap': '0.75rem',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Bordered native fieldset. Put a legend first to name the group. The disabled attribute disables its controls as a group.',
+    usageExample:
+      '<fieldset class="fieldset"><legend>Notifications</legend><label><input class="checkbox" type="checkbox" name="weekly"> Weekly summary</label></fieldset>',
+  },
+  {
     name: 'file-input',
     baseClass: '.file-input',
     cssVars: {
@@ -302,6 +317,23 @@ export const COMPONENTS: Component[] = [
     usageExample: '<span role="status"><span class="loading loading-spin loading-sm" aria-hidden="true"></span> Loading…</span>',
   },
   {
+    name: 'menu',
+    baseClass: '.menu',
+    cssVars: {
+      '--menu-border': 'var(--rule-color, var(--color-base-content))',
+      '--menu-bg': 'var(--color-base-100)',
+      '--menu-hover-bg': 'var(--color-base-200)',
+      '--menu-current-bg': 'var(--color-primary)',
+      '--menu-current-fg': 'var(--color-primary-content)',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Vertical navigation in a labeled nav. Use lists of links, optional .menu-title headings and aria-current="page" on the current link.',
+    usageExample:
+      '<nav class="menu" aria-label="Workspace"><h2 class="menu-title">Workspace</h2><ul role="list"><li><a href="/overview" aria-current="page">Overview</a></li><li><a href="/activity">Activity</a></li></ul></nav>',
+  },
+  {
     name: 'modal',
     baseClass: '.modal',
     cssVars: {
@@ -352,6 +384,23 @@ export const COMPONENTS: Component[] = [
     modifiers: [],
     description: 'Custom radio button input.',
     usageExample: '<input type="radio" class="radio" name="choice" />',
+  },
+  {
+    name: 'range',
+    baseClass: '.range',
+    cssVars: {
+      '--range-border': 'var(--rule-color, var(--color-base-content))',
+      '--range-track-bg': 'var(--color-base-200)',
+      '--range-track-size': '0.625rem',
+      '--range-thumb-bg': 'var(--color-primary)',
+      '--range-thumb-size': '1.25rem',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Full-width native range slider with a square thumb. Pair with a visible label and use min, max and step to control its values.',
+    usageExample:
+      '<label>Volume <input class="range" type="range" name="volume" min="0" max="100" step="5" value="60"></label>',
   },
   {
     name: 'rating',
@@ -477,6 +526,22 @@ export const COMPONENTS: Component[] = [
     modifiers: [],
     description: 'Inline tag/chip. .cap is a smaller monospace label variant.',
     usageExample: '<span class="tag tag-primary">v1.0.0</span>',
+  },
+  {
+    name: 'timeline',
+    baseClass: '.timeline',
+    cssVars: {
+      '--timeline-rule': 'var(--rule-color, var(--color-base-content))',
+      '--timeline-marker': 'var(--color-primary)',
+      '--timeline-marker-size': '1rem',
+      '--timeline-gap': '1rem',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Vertical list of events with square markers. Use an ordered list with role="list", optional .timeline-time timestamps and .timeline-title headings.',
+    usageExample:
+      '<ol class="timeline" role="list" aria-label="Deployment history"><li><time class="timeline-time" datetime="2026-03-10T09:00:00Z">09:00 UTC</time><strong class="timeline-title">Build started</strong></li><li><strong class="timeline-title">Checks passed</strong></li></ol>',
   },
   {
     name: 'toggle',

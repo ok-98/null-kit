@@ -105,6 +105,33 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
+  test(`${name} CSS preserves range keyboard controls and native forced colors`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <fieldset class="fieldset">
+        <legend>Audio</legend>
+        <label>Volume <input class="range" type="range" min="0" max="100" step="5" value="60"></label>
+      </fieldset>
+      <fieldset class="fieldset" disabled>
+        <legend>Monitor</legend>
+        <label>Output <input class="range" type="range"></label>
+      </fieldset>
+    `, { colorScheme: 'light', forcedColors: 'none' })
+    const volume = page.getByRole('slider', { name: 'Volume' })
+
+    assert.equal(await computed(volume, 'appearance'), 'none')
+    assert.equal(await page.getByRole('group', { name: 'Audio' }).count(), 1)
+    assert.equal(await page.getByRole('slider', { name: 'Output' }).isDisabled(), true)
+
+    await page.keyboard.press('Tab')
+    assert.equal(await computed(volume, 'outline-style'), 'solid')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await volume.inputValue(), '65')
+
+    await page.emulateMedia({ forcedColors: 'active' })
+    assert.equal(await computed(volume, 'appearance'), 'auto')
+    assert.equal(await computed(volume, 'outline-style'), 'solid')
+  })
+
   test(`${name} CSS styles the native file picker and preserves file selection`, async (t) => {
     const page = await openPage(t, getCss(), `
       <label>Import a CSV

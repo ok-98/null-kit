@@ -1,0 +1,55 @@
+@layer null-kit.components {
+  .timeline {
+    --timeline-rule: var(--rule-color, var(--color-base-content));
+    --timeline-marker: var(--color-primary);
+    --timeline-marker-size: 1rem;
+    --timeline-gap: 1rem;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-base-content);
+  }
+
+  .timeline > li {
+    position: relative;
+    min-block-size: var(--timeline-marker-size);
+    padding-inline-start: calc(var(--timeline-marker-size) + 0.75rem);
+    overflow-wrap: anywhere;
+  }
+
+  .timeline > li:not(:last-child) {
+    padding-block-end: var(--timeline-gap);
+  }
+
+  .timeline > li:not(:last-child)::before {
+    position: absolute;
+    inset-block: var(--timeline-marker-size) 0;
+    inset-inline-start: calc((var(--timeline-marker-size) - 3px) / 2);
+    border-inline-start: 3px solid var(--timeline-rule);
+    content: "";
+  }
+
+  .timeline > li::after {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--timeline-marker-size);
+    block-size: var(--timeline-marker-size);
+    background-color: var(--timeline-marker);
+    border: 3px solid var(--timeline-rule);
+    content: "";
+  }
+
+  .timeline-time {
+    display: block;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+  }
+
+  .timeline-title {
+    display: block;
+    margin: 0.25rem 0;
+    font-weight: 700;
+  }
+}

@@ -18,6 +18,8 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 |---|---|---|
 | [Input](./input) | `.input` | Full-width text field. |
 | [File Input](./file-input) | `.file-input` | Styled native file picker. |
+| [Fieldset](./fieldset) | `.fieldset` | Bordered group of related controls. |
+| [Range](./range) | `.range` | Native slider with a square thumb. |
 | [Select](./select) | `.select` | Styled native `<select>`. |
 | [Checkbox](./checkbox) | `.checkbox` | Square checkbox with an acid fill. |
 | [Radio](./radio) | `.radio` | Square radio button. |
@@ -46,6 +48,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Avatar](./avatar) | `.avatar` | Square image with an optional status dot. |
 | [Tag + Cap](./tag) | `.tag` · `.cap` | Category tags and field labels. |
 | [Keyboard Shortcuts](./kbd) | `.kbd` | Keycaps for keyboard instructions. |
+| [Timeline](./timeline) | `.timeline` | Chronological list of events. |
 
 ## Layout and navigation
 
@@ -58,4 +61,5 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Steps](./steps) | `.steps` | Progress through a named sequence. |
 | [Divider](./divider) | `.divider` | Rule with an optional label. |
 | [Navbar](./navbar) | `.navbar` | Top bar with start, center and end slots. |
+| [Menu](./menu) | `.menu` | Grouped navigation links with a current-page state. |
 | [Pagination](./pagination) | `.join` + `.btn` | Page links built from a join of buttons. |

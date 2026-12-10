@@ -1,0 +1,74 @@
+@layer null-kit.components {
+  .range {
+    --range-border: var(--rule-color, var(--color-base-content));
+    --range-track-bg: var(--color-base-200);
+    --range-track-size: 0.625rem;
+    --range-thumb-bg: var(--color-primary);
+    --range-thumb-size: 1.25rem;
+
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 1.5rem;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--range-thumb-bg);
+    cursor: pointer;
+  }
+
+  .range:focus-visible {
+    outline: 2px solid var(--focus-ring, var(--color-base-content));
+    outline-offset: 2px;
+  }
+
+  .range:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (forced-colors: none) {
+    .range {
+      appearance: none;
+      background: transparent;
+    }
+
+    .range:disabled {
+      opacity: 0.5;
+    }
+
+    .range::-webkit-slider-runnable-track {
+      box-sizing: border-box;
+      block-size: var(--range-track-size);
+      background-color: var(--range-track-bg);
+      border: 3px solid var(--range-border);
+      border-radius: 0;
+    }
+
+    .range::-moz-range-track {
+      box-sizing: border-box;
+      block-size: var(--range-track-size);
+      background-color: var(--range-track-bg);
+      border: 3px solid var(--range-border);
+      border-radius: 0;
+    }
+
+    .range::-webkit-slider-thumb {
+      appearance: none;
+      box-sizing: border-box;
+      inline-size: var(--range-thumb-size);
+      block-size: var(--range-thumb-size);
+      margin-block-start: calc((var(--range-track-size) - var(--range-thumb-size)) / 2 - 3px);
+      background-color: var(--range-thumb-bg);
+      border: 3px solid var(--range-border);
+      border-radius: 0;
+    }
+
+    .range::-moz-range-thumb {
+      box-sizing: border-box;
+      inline-size: var(--range-thumb-size);
+      block-size: var(--range-thumb-size);
+      background-color: var(--range-thumb-bg);
+      border: 3px solid var(--range-border);
+      border-radius: 0;
+    }
+  }
+}

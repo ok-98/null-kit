@@ -64,7 +64,9 @@ corners throughout that region.
 | Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warn` `-warning` `-err` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-err` | stable |
+| Fieldset | `lib/components/fieldset.css` | `.fieldset` | stable |
 | File Input | `lib/components/file-input.css` | `.file-input` | stable |
+| Range | `lib/components/range.css` | `.range` | stable |
 | Keyboard Shortcuts | `lib/components/kbd.css` | `.kbd` | stable |
 | Select | `lib/components/select.css` | `.select` `.select-error` | stable |
 | Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` | stable |
@@ -78,7 +80,9 @@ corners throughout that region.
 | Toggle | `lib/components/toggle.css` | `.toggle` `-error` `-success` | stable |
 | Tabs | `lib/components/tabs.css` | `.tabs` `.tabs-boxed` `.tab` `.tab-active` | stable |
 | Breadcrumb | `lib/components/breadcrumb.css` | `.breadcrumb` | stable |
+| Menu | `lib/components/menu.css` | `.menu` `.menu-title` | stable |
 | Steps | `lib/components/steps.css` | `.steps` `.steps-vertical` `.step` `.step-marker` `.step-complete` | stable |
+| Timeline | `lib/components/timeline.css` | `.timeline` `.timeline-time` `.timeline-title` | stable |
 | Dropdown | `lib/components/dropdown.css` | `.dropdown-content` `.dropdown-end` `.dropdown-top` `.dropdown-item-active` `.dropdown-divider` | stable |
 | Loading | `lib/components/loading.css` | `.loading` `-spin` `-ring` `-pulse` `-dots` `-bars` `-scan` · `-xs` `-sm` `-lg` `-xl` | stable |
 | FAB | `lib/components/fab.css` | `.fab` `-secondary` `-success` `-error` `-inv` `-sm` `-lg` `-bottom-left` `-top-right` `-top-left` · `.fab-group` `.fab-actions` `.fab-item` | stable |
