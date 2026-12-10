@@ -13,7 +13,7 @@
   "bugs": {
     "url": "https://github.com/ok-98/null-kit/issues"
   },
-  "homepage": "https://github.com/ok-98/null-kit#readme",
+  "homepage": "https://ok-98.github.io/null-kit/",
   "main": "./index.js",
   "module": "./index.js",
   "browser": "./dist/null-kit.css",

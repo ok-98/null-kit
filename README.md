@@ -3,6 +3,8 @@
 CSS-only Tailwind v4 plugin. Brutalist / cyberpunk aesthetic.  
 No JS components. No border radius. No rounded corners. Maximum signal.
 
+**Docs and live demos:** https://ok-98.github.io/null-kit/
+
 ## Install
 
 ```bash
