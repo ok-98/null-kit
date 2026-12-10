@@ -3,7 +3,9 @@
 // appear in a class="..." attribute inside some ```html demo block under src/.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import console from 'node:console'
+import process from 'node:process'
+import { URL, fileURLToPath } from 'node:url'
 
 const docs = new URL('../src/', import.meta.url)
 const lib = new URL('../../null-kit/lib/', import.meta.url)
