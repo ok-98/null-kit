@@ -1,0 +1,95 @@
+# null-kit
+
+CSS-only design system for Tailwind CSS v4. Brutalist / cyberpunk aesthetic: hard 3px borders, slab shadows, zero border radius, acid-green accents. No JavaScript components.
+
+**Docs and live demos:** https://ok-98.github.io/null-kit/
+
+## Install
+
+```bash
+npm install null-kit
+npm install -D tailwindcss
+```
+
+## Use with Tailwind v4
+
+```css
+@import "tailwindcss";
+@plugin "null-kit";
+```
+
+Load only what you need:
+
+```css
+@plugin "null-kit" {
+  exclude: "modal, avatar";
+}
+```
+
+The plugin also registers semantic colors and slab shadows as Tailwind utilities, so `bg-primary`, `hover:bg-primary`, `border-rule` and `shadow-slab` work with every variant.
+
+## Use without Tailwind
+
+```css
+@import "null-kit/css";
+```
+
+```html
+<link rel="stylesheet" href="node_modules/null-kit/dist/null-kit.css">
+```
+
+## Fonts
+
+Space Grotesk and JetBrains Mono, loaded from Google Fonts:
+
+```css
+@import "null-kit/fonts";
+```
+
+## Themes
+
+Light and dark ship built in. Set `data-theme` on `<html>`, or on any element to theme one part of the page. Without it, the system preference applies.
+
+```html
+<html data-theme="dark">
+```
+
+Define your own theme with the theme plugin:
+
+```css
+@plugin "null-kit/theme" {
+  name: "mybrand";
+  default: true;
+  color-scheme: "light";
+  --color-primary: #c6ff00;
+}
+```
+
+## Example
+
+```html
+<div class="panel panel-slab">
+  <div class="labelbar labelbar-primary">SYS.STATUS</div>
+  <p>All nodes online.</p>
+  <span class="badge badge-live">LIVE</span>
+  <button class="btn btn-primary">EXECUTE</button>
+</div>
+```
+
+## Components
+
+Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Checkbox, Divider, Dropdown, FAB, Input, Loading, Modal, Panel + Labelbar, Progress, Radio, Rating, Select, Skeleton, Stat, Table, Tabs, Tag, Toggle. Utilities: colors, glitch, scanlines, hatched, glass, join, radius.
+
+See every class with a live demo in the [docs](https://ok-98.github.io/null-kit/components/).
+
+## Browser support
+
+Modern browsers only: Chrome 125+, Firefox 146+, Safari 18.4+ for the full set (`@scope`, `@starting-style`, Popover API, CSS anchor positioning).
+
+## AI coding assistants
+
+[`null-kit-mcp`](https://www.npmjs.com/package/null-kit-mcp) gives Claude Code and other MCP clients the component catalog and design tokens.
+
+## License
+
+MIT
