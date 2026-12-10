@@ -9,7 +9,7 @@ behavior. Options and option groups retain their native presentation.
 Give each select a visible label. Connect any help text with `aria-describedby`.
 Use an empty initial option with `required` when users must make a choice.
 
-```html
+```html demo
 <form class="panel" method="post">
   <h2>Notification settings</h2>
   <div>
@@ -43,7 +43,7 @@ For application or server errors, set `aria-invalid="true"` and reference the
 visible error message from `aria-describedby`. The `.select-error` class is
 also available for applying the same border color.
 
-```html
+```html demo
 <label class="cap" for="timezone">Time zone</label>
 <select class="select" id="timezone" name="timezone" aria-invalid="true" aria-describedby="timezone-error">
   <option value="" selected>Choose a time zone</option>

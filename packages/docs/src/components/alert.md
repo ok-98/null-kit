@@ -4,7 +4,7 @@ Full-width notification bar. Left accent border. Four severity levels.
 
 ## Usage
 
-```html
+```html demo
 <div class="alert alert-success">SYSTEM ONLINE — all modules nominal</div>
 <div class="alert alert-warning">CAUTION — degraded performance detected</div>
 <div class="alert alert-error">CRITICAL FAILURE — immediate action required</div>

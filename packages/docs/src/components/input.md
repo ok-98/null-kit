@@ -4,7 +4,7 @@ Text input field. 3px border. No radius. Full-width by default.
 
 ## Usage
 
-```html
+```html demo
 <input class="input" type="text" placeholder="ENTER VALUE...">
 <input class="input input-success" type="text" placeholder="VALID">
 <input class="input input-error" type="text" placeholder="INVALID">
@@ -14,7 +14,7 @@ Text input field. 3px border. No radius. Full-width by default.
 
 `.input` also works on `<textarea>`:
 
-```html
+```html demo
 <textarea class="input" rows="4" placeholder="MULTILINE..."></textarea>
 ```
 

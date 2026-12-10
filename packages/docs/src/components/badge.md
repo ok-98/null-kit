@@ -4,7 +4,7 @@ Status indicator. Inline chip with semantic color. 2px border.
 
 ## Usage
 
-```html
+```html demo
 <span class="badge badge-live">LIVE</span>
 <span class="badge badge-warning">WARN</span>
 <span class="badge badge-error">ERR</span>
@@ -15,7 +15,7 @@ Status indicator. Inline chip with semantic color. 2px border.
 
 ## Semantic colors
 
-```html
+```html demo
 <span class="badge badge-success">OK</span>
 <span class="badge badge-info">INFO</span>
 <span class="badge badge-secondary">BETA</span>

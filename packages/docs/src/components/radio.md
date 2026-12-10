@@ -4,7 +4,7 @@ Square radio button on a native `<input type="radio">`. A filled block marks the
 
 ## Usage
 
-```html
+```html demo
 <fieldset>
   <legend>CHANNEL</legend>
   <label><input type="radio" class="radio" name="channel" value="a" checked> ALPHA</label>
@@ -15,7 +15,7 @@ Square radio button on a native `<input type="radio">`. A filled block marks the
 
 ## Colors
 
-```html
+```html demo
 <input type="radio" class="radio radio-success" name="state" checked aria-label="Healthy">
 <input type="radio" class="radio radio-error" name="state" aria-label="Failed">
 ```

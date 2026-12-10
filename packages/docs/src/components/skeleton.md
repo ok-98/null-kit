@@ -4,7 +4,7 @@ Placeholder block while content loads, with a hard sweep across it. Set the size
 
 ## Usage
 
-```html
+```html demo
 <div aria-busy="true" aria-label="Loading report">
   <span class="skeleton" style="width: 100%; height: 160px"></span>
   <span class="skeleton" style="width: 60%; height: 20px"></span>
@@ -14,7 +14,7 @@ Placeholder block while content loads, with a hard sweep across it. Set the size
 
 ## Flicker
 
-```html
+```html demo
 <span class="skeleton skeleton-pulse" style="width: 100%; height: 14px"></span>
 ```
 

@@ -4,14 +4,14 @@
 
 ## Usage
 
-```html
+```html demo
 <div class="divider"></div>
 <div class="divider">OR</div>
 ```
 
 ## Label position
 
-```html
+```html demo
 <div class="divider divider-start">SECTION 01</div>
 <div class="divider divider-end">END OF LOG</div>
 ```
@@ -20,7 +20,7 @@
 
 Place it in a flex row:
 
-```html
+```html demo
 <div style="display: flex; height: 4rem">
   <span>LEFT</span>
   <div class="divider divider-vertical"></div>
@@ -30,7 +30,7 @@ Place it in a flex row:
 
 ## Colors
 
-```html
+```html demo
 <div class="divider divider-primary">LIVE</div>
 <div class="divider divider-error">DANGER</div>
 ```

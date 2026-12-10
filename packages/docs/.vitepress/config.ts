@@ -6,6 +6,25 @@ export default defineConfig({
   base: '/null-kit/',
   srcDir: 'src',
 
+  markdown: {
+    // ```html demo renders the example live (theme/Demo.vue) above its code.
+    // ```html demo height=320 fixes the frame height, for fixed-position or
+    // pop-out components that don't stretch the document.
+    config(md) {
+      const fence = md.renderer.rules.fence!
+      md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]!
+        const [lang, flag, ...rest] = token.info.trim().split(/\s+/)
+        if (lang !== 'html' || flag !== 'demo') return fence(tokens, idx, options, env, self)
+        const height = rest.find((arg) => arg.startsWith('height='))?.slice('height='.length)
+        token.info = 'html'
+        const code = encodeURIComponent(token.content)
+        const heightAttr = height ? ` height="${height}"` : ''
+        return `<Demo code="${code}"${heightAttr} />` + fence(tokens, idx, options, env, self)
+      }
+    },
+  },
+
   head: [
     ['link', {
       rel: 'preconnect',

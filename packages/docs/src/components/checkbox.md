@@ -4,7 +4,7 @@ Square checkbox on a native `<input type="checkbox">`. 3px border, acid fill whe
 
 ## Usage
 
-```html
+```html demo
 <label>
   <input type="checkbox" class="checkbox" checked>
   ENABLE TELEMETRY
@@ -15,7 +15,7 @@ Square checkbox on a native `<input type="checkbox">`. 3px border, acid fill whe
 
 ## Colors
 
-```html
+```html demo
 <input type="checkbox" class="checkbox checkbox-success" checked aria-label="Verified">
 <input type="checkbox" class="checkbox checkbox-error" checked aria-label="Purge">
 ```

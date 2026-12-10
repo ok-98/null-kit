@@ -4,7 +4,7 @@ Path trail in uppercase mono. Separators are drawn with CSS. The last item is fu
 
 ## Usage
 
-```html
+```html demo
 <nav aria-label="Breadcrumb">
   <ol class="breadcrumb">
     <li><a href="/">ROOT</a></li>

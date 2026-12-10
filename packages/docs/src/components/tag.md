@@ -4,7 +4,7 @@ Tags for categorization. Caps for field labels and metadata.
 
 ## Tag
 
-```html
+```html demo
 <span class="tag">NULL//CORE</span>
 <span class="tag tag-inv">INVERSE</span>
 <span class="tag tag-primary">PRIMARY</span>
@@ -15,7 +15,7 @@ Tags for categorization. Caps for field labels and metadata.
 
 Uppercase monospace label. Used above inputs, beside stats.
 
-```html
+```html demo
 <span class="cap">FIELD LABEL</span>
 ```
 

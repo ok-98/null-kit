@@ -4,7 +4,7 @@ Big-number readouts in a bordered strip. Stats sit side by side, with rules betw
 
 ## Usage
 
-```html
+```html demo
 <div class="stats">
   <div class="stat">
     <div class="stat-title">TOTAL NODES</div>
@@ -23,7 +23,7 @@ Big-number readouts in a bordered strip. Stats sit side by side, with rules betw
 
 A `.stat-figure` sits in a right-hand column beside the text:
 
-```html
+```html demo
 <div class="stat">
   <div class="stat-figure"><span class="loading loading-bars"></span></div>
   <div class="stat-title">THROUGHPUT</div>

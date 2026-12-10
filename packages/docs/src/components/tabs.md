@@ -8,7 +8,7 @@ strip.
 Use links with real destinations and put `aria-current="page"` on the current
 page link.
 
-```html
+```html demo
 <nav class="tabs" aria-label="System pages">
   <a class="tab" href="/system" aria-current="page">Overview</a>
   <a class="tab" href="/system/network">Network</a>

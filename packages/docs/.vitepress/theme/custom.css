@@ -277,3 +277,19 @@
   border: 3px solid var(--nk-rule);
   background: var(--concrete-800);
 }
+
+/* Live example above a ```html demo code block (theme/Demo.vue). */
+.nk-live {
+  margin: 16px 0 0;
+}
+
+.nk-live + div[class*='language-'] {
+  margin-top: 0;
+}
+
+.nk-live-frame {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--nk-rule);
+  background: transparent;
+}
