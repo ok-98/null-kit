@@ -4,7 +4,7 @@ Square switch on a native `<input type="checkbox">`.
 
 ## Usage
 
-```html
+```html demo
 <label>
   <input type="checkbox" class="toggle" checked>
   BROADCAST TELEMETRY
@@ -17,7 +17,7 @@ For an on/off setting that takes effect at once, add `role="switch"` so screen r
 
 ## Colors
 
-```html
+```html demo
 <input type="checkbox" class="toggle toggle-success" checked aria-label="Auto-heal">
 <input type="checkbox" class="toggle toggle-error" aria-label="Kill switch">
 ```

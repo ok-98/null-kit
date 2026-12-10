@@ -4,7 +4,7 @@ Hard-edged action trigger. Slab shadow on hover. No border radius.
 
 ## Usage
 
-```html
+```html demo
 <button class="btn">EXECUTE</button>
 <button class="btn btn-primary">PRIMARY</button>
 <button class="btn btn-error">DELETE</button>
@@ -14,7 +14,7 @@ Hard-edged action trigger. Slab shadow on hover. No border radius.
 
 ## Sizes
 
-```html
+```html demo
 <button class="btn btn-sm">SMALL</button>
 <button class="btn">DEFAULT</button>
 <button class="btn btn-lg">LARGE</button>
@@ -22,7 +22,7 @@ Hard-edged action trigger. Slab shadow on hover. No border radius.
 
 ## Disabled
 
-```html
+```html demo
 <button class="btn" disabled>DISABLED</button>
 ```
 

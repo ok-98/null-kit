@@ -4,7 +4,7 @@ Native `<progress>` with a hatched diagonal fill. Hard edges. Acid by default.
 
 ## Usage
 
-```html
+```html demo
 <progress class="progress" value="60" max="100">60%</progress>
 ```
 
@@ -12,13 +12,13 @@ Native `<progress>` with a hatched diagonal fill. Hard edges. Acid by default.
 
 Leave out `value` when the amount is unknown. The track shows etched diagonal lines.
 
-```html
+```html demo
 <progress class="progress"></progress>
 ```
 
 ## Colors
 
-```html
+```html demo
 <progress class="progress progress-secondary" value="40" max="100"></progress>
 <progress class="progress progress-success" value="100" max="100"></progress>
 <progress class="progress progress-warning" value="80" max="100"></progress>
@@ -28,7 +28,7 @@ Leave out `value` when the amount is unknown. The track shows etched diagonal li
 
 ## With label
 
-```html
+```html demo
 <label class="cap" for="capacity">CAPACITY 60%</label>
 <progress class="progress" id="capacity" value="60" max="100">60%</progress>
 ```

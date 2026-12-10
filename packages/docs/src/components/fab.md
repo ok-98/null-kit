@@ -4,13 +4,13 @@ Floating action button. Fixed to the bottom-right corner by default, with a slab
 
 ## Usage
 
-```html
+```html demo height=220
 <button class="fab" aria-label="New node">+</button>
 ```
 
 ## Colors and sizes
 
-```html
+```html demo height=220
 <button class="fab fab-secondary" aria-label="Broadcast">✦</button>
 <button class="fab fab-error fab-sm" aria-label="Abort">✕</button>
 <button class="fab fab-inv fab-lg" aria-label="Menu">≡</button>
@@ -18,7 +18,7 @@ Floating action button. Fixed to the bottom-right corner by default, with a slab
 
 ## Position
 
-```html
+```html demo height=220
 <button class="fab fab-bottom-left" aria-label="Help">?</button>
 <button class="fab fab-top-right" aria-label="Close">✕</button>
 <button class="fab fab-top-left" aria-label="Back">←</button>
@@ -28,7 +28,7 @@ Floating action button. Fixed to the bottom-right corner by default, with a slab
 
 Wrap a `.fab` and its actions in `.fab-group`. The actions show while anything in the group has focus, so they work by click, tap and keyboard.
 
-```html
+```html demo height=220
 <div class="fab-group">
   <button class="fab" aria-label="Actions">+</button>
   <div class="fab-actions">

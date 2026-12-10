@@ -4,7 +4,7 @@ Data table with hard borders, alternating row tint, sticky header support.
 
 ## Usage
 
-```html
+```html demo
 <table class="tbl">
   <thead>
     <tr>

@@ -4,8 +4,10 @@ Full-screen overlay dialog. Hard borders. Slab shadow. Enter/exit animation via 
 
 ## Usage
 
-```html
-<div class="modal">
+Put `.modal` on a native `<dialog>`. Open it with `dialog.showModal()` for the backdrop and focus trapping; the examples here use the `open` attribute so they show without a script.
+
+```html demo height=320
+<dialog class="modal" open>
   <div class="modal-box">
     <div class="modal-title">SYS.DIALOG // CONFIRM</div>
     <p>Confirm the operation to proceed.</p>
@@ -14,13 +16,13 @@ Full-screen overlay dialog. Hard borders. Slab shadow. Enter/exit animation via 
       <button class="btn btn-primary">CONFIRM</button>
     </div>
   </div>
-</div>
+</dialog>
 ```
 
 ## Danger variant
 
-```html
-<div class="modal">
+```html demo height=320
+<dialog class="modal" open>
   <div class="modal-box modal-error">
     <div class="modal-title">CONFIRM DESTRUCTION</div>
     <p>This action is irreversible.</p>
@@ -29,7 +31,7 @@ Full-screen overlay dialog. Hard borders. Slab shadow. Enter/exit animation via 
       <button class="btn btn-error">DESTROY</button>
     </div>
   </div>
-</div>
+</dialog>
 ```
 
 ## Sizes

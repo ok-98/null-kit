@@ -6,7 +6,7 @@ Square rating on native radio inputs. Hovering previews the value. No JavaScript
 
 List the inputs from the **highest value to the lowest**. The container reverses them visually, so the lowest value sits on the left.
 
-```html
+```html demo
 <div class="rating" role="radiogroup" aria-label="Signal quality">
   <input type="radio" class="rating-item" name="quality" value="5" aria-label="5">
   <input type="radio" class="rating-item" name="quality" value="4" aria-label="4">

@@ -4,7 +4,7 @@ Square status indicators drawn in CSS. They take the current text color. Under `
 
 ## Usage
 
-```html
+```html demo
 <span class="loading loading-spin" role="status" aria-label="Loading"></span>
 <span class="loading loading-ring" role="status" aria-label="Loading"></span>
 <span class="loading loading-pulse" role="status" aria-label="Loading"></span>
@@ -15,7 +15,7 @@ Square status indicators drawn in CSS. They take the current text color. Under `
 
 ## Sizes
 
-```html
+```html demo
 <span class="loading loading-spin loading-xs"></span>
 <span class="loading loading-spin loading-sm"></span>
 <span class="loading loading-spin"></span>

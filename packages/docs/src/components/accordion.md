@@ -4,7 +4,7 @@ Collapsible section on native `<details>` and `<summary>`. No JavaScript: the br
 
 ## Usage
 
-```html
+```html demo
 <details class="accordion">
   <summary>SYS.INFO // NODE STATUS</summary>
   <div class="accordion-content">All nodes operational.</div>
@@ -20,7 +20,7 @@ The arrow turns when the section opens.
 
 ## Plus / minus
 
-```html
+```html demo
 <details class="accordion accordion-plus">
   <summary>CHAPTER 01 — INITIALIZATION</summary>
   <div class="accordion-content">Boot sequence and handshake.</div>

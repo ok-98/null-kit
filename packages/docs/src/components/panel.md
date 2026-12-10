@@ -4,7 +4,7 @@ Container component. Hard border, optional slab shadow. Labelbar for section hea
 
 ## Panel
 
-```html
+```html demo
 <div class="panel">
   Content goes here.
 </div>
@@ -22,7 +22,7 @@ Container component. Hard border, optional slab shadow. Labelbar for section hea
 
 Header strip for panels and page sections.
 
-```html
+```html demo
 <div class="labelbar">SYS.MODULE // STATUS</div>
 <div class="labelbar labelbar-primary">LIVE // MONITORING</div>
 <div class="labelbar labelbar-secondary">DANGER // ZONE</div>
@@ -30,7 +30,7 @@ Header strip for panels and page sections.
 
 ## Combined
 
-```html
+```html demo
 <div class="panel">
   <div class="labelbar labelbar-primary">MODULE // ALPHA</div>
   <div style="padding: 16px">

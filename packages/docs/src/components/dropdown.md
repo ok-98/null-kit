@@ -6,7 +6,7 @@ Menu on the native Popover API, placed with CSS Anchor Positioning. No JavaScrip
 
 Link the trigger and the menu with `popovertarget`, and give them the same anchor name. The name must be a unique `--` identifier for each dropdown on the page.
 
-```html
+```html demo height=260
 <button class="btn" popovertarget="node-menu" style="anchor-name: --node-menu">
   ACTIONS ▾
 </button>
