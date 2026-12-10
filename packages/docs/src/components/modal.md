@@ -49,6 +49,10 @@ Put the size class on the `<dialog class="modal">`. It sets the box's maximum wi
 <div class="modal-full"><div class="modal-box">MODAL-FULL · 100%</div></div>
 ```
 
+## Click outside to close
+
+Put `<form method="dialog" class="modal-backdrop"><button aria-label="Close"></button></form>` before the box. The invisible button fills the dialog behind the box, so a click outside the box submits the form and closes the dialog without a script. Try it on the first example above.
+
 ## Browser requirement
 
 Uses `@starting-style` for open animation. Requires Chrome 117+, Firefox 129+, Safari 17.5+.
