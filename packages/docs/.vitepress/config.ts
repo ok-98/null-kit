@@ -41,6 +41,7 @@ export default defineConfig({
       { text: 'Guide', link: '/getting-started' },
       { text: 'Tokens', link: '/design-tokens' },
       { text: 'Components', link: '/components/' },
+      { text: 'Utilities', link: '/utilities/' },
     ],
 
     sidebar: [
@@ -79,6 +80,19 @@ export default defineConfig({
           { text: 'Tabs', link: '/components/tabs' },
           { text: 'Tag + Cap', link: '/components/tag' },
           { text: 'Toggle', link: '/components/toggle' },
+        ],
+      },
+      {
+        text: 'Utilities',
+        link: '/utilities/',
+        items: [
+          { text: 'Colors', link: '/utilities/colors' },
+          { text: 'Glitch and motion', link: '/utilities/glitch' },
+          { text: 'Scanlines and noise', link: '/utilities/scanlines' },
+          { text: 'Hatched', link: '/utilities/hatched' },
+          { text: 'Glass', link: '/utilities/glass' },
+          { text: 'Join', link: '/utilities/join' },
+          { text: 'Radius', link: '/utilities/radius' },
         ],
       },
     ],

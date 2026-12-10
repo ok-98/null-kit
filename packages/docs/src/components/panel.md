@@ -13,8 +13,14 @@ Container component. Hard border, optional slab shadow. Labelbar for section hea
   Inverted panel.
 </div>
 
+<div class="panel panel-slab-sm">
+  Small slab shadow (4px).
+</div>
 <div class="panel panel-slab">
-  Panel with slab shadow.
+  Slab shadow (8px).
+</div>
+<div class="panel panel-slab-lg">
+  Large slab shadow (14px).
 </div>
 ```
 
@@ -26,6 +32,10 @@ Header strip for panels and page sections.
 <div class="labelbar">SYS.MODULE // STATUS</div>
 <div class="labelbar labelbar-primary">LIVE // MONITORING</div>
 <div class="labelbar labelbar-secondary">DANGER // ZONE</div>
+<div class="labelbar labelbar-success">SYNC // COMPLETE</div>
+<div class="labelbar labelbar-warning">LOAD // HIGH</div>
+<div class="labelbar labelbar-error">LINK // LOST</div>
+<div class="labelbar labelbar-info">NOTE // READ ONLY</div>
 ```
 
 ## Combined

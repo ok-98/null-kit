@@ -34,6 +34,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      # Every class in packages/null-kit/lib needs a live demo in the docs.
+      - run: pnpm --filter @null-kit/docs run check:demos
       - run: pnpm build
 
       # Browser tests run on every push to main, but on a PR only when it changes

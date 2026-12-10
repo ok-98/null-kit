@@ -51,3 +51,13 @@ also available for applying the same border color.
 </select>
 <p id="timezone-error">Choose a supported time zone.</p>
 ```
+
+With the class instead of the attribute:
+
+```html demo
+<label class="cap" for="region">Region</label>
+<select class="select select-error" id="region" name="region">
+  <option>EU-NORTH</option>
+  <option>US-EAST</option>
+</select>
+```

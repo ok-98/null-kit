@@ -10,10 +10,22 @@ page link.
 
 ```html demo
 <nav class="tabs" aria-label="System pages">
-  <a class="tab" href="/system" aria-current="page">Overview</a>
-  <a class="tab" href="/system/network">Network</a>
-  <a class="tab" href="/system/storage">Storage</a>
+  <a class="tab" href="#overview" aria-current="page">Overview</a>
+  <a class="tab" href="#network">Network</a>
+  <a class="tab" href="#storage">Storage</a>
 </nav>
+```
+
+## Boxed
+
+Add `.tabs-boxed` to wrap the whole strip in a border. `.tab-active` marks the current tab when you can't use `aria-current` or `aria-selected`.
+
+```html demo
+<div class="tabs tabs-boxed">
+  <button class="tab tab-active">LOGS</button>
+  <button class="tab">METRICS</button>
+  <button class="tab">TRACES</button>
+</div>
 ```
 
 ## Switching panels

@@ -8,9 +8,10 @@ Put `.modal` on a native `<dialog>`. Open it with `dialog.showModal()` for the b
 
 ```html demo height=320
 <dialog class="modal" open>
+  <form method="dialog" class="modal-backdrop"><button aria-label="Close"></button></form>
   <div class="modal-box">
     <div class="modal-title">SYS.DIALOG // CONFIRM</div>
-    <p>Confirm the operation to proceed.</p>
+    <p class="modal-desc">Confirm the operation to proceed.</p>
     <div class="modal-actions">
       <button class="btn btn-ghost">CANCEL</button>
       <button class="btn btn-primary">CONFIRM</button>
@@ -21,11 +22,13 @@ Put `.modal` on a native `<dialog>`. Open it with `dialog.showModal()` for the b
 
 ## Danger variant
 
+Put `.modal-error` on the `<dialog>`.
+
 ```html demo height=320
-<dialog class="modal" open>
-  <div class="modal-box modal-error">
+<dialog class="modal modal-error" open>
+  <div class="modal-box">
     <div class="modal-title">CONFIRM DESTRUCTION</div>
-    <p>This action is irreversible.</p>
+    <p class="modal-desc">This action is irreversible.</p>
     <div class="modal-actions">
       <button class="btn btn-ghost">CANCEL</button>
       <button class="btn btn-error">DESTROY</button>
@@ -36,12 +39,14 @@ Put `.modal` on a native `<dialog>`. Open it with `dialog.showModal()` for the b
 
 ## Sizes
 
-```html
-<div class="modal-box modal-sm">...</div>
-<div class="modal-box modal-md">...</div>
-<div class="modal-box modal-lg">...</div>
-<div class="modal-box modal-xl">...</div>
-<div class="modal-box modal-full">...</div>
+Put the size class on the `<dialog class="modal">`. It sets the box's maximum width. Here each box sits in a plain wrapper so all five fit in one frame.
+
+```html demo
+<div class="modal-sm"><div class="modal-box">MODAL-SM · 24REM</div></div>
+<div class="modal-md"><div class="modal-box">MODAL-MD · 32REM (DEFAULT)</div></div>
+<div class="modal-lg"><div class="modal-box">MODAL-LG · 48REM</div></div>
+<div class="modal-xl"><div class="modal-box">MODAL-XL · 64REM</div></div>
+<div class="modal-full"><div class="modal-box">MODAL-FULL · 100%</div></div>
 ```
 
 ## Browser requirement
