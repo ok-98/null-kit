@@ -1,0 +1,102 @@
+@layer null-kit.components {
+  .steps {
+    --steps-marker-size: 2rem;
+    --steps-gap: 1rem;
+    --steps-rule: var(--rule-color, var(--color-base-content));
+
+    display: flex;
+    isolation: isolate;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+    color: var(--color-base-content);
+  }
+
+  .steps > .step {
+    position: relative;
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: var(--steps-marker-size) auto;
+    justify-items: center;
+    align-content: start;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    padding-inline: 0.25rem;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .steps > .step:not(:last-child)::before {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: calc((var(--steps-marker-size) - 3px) / 2);
+    inset-inline-start: 50%;
+    inline-size: 100%;
+    border-block-start: 3px solid var(--steps-rule);
+    content: "";
+  }
+
+  .steps .step-marker {
+    display: grid;
+    place-items: center;
+    inline-size: var(--steps-marker-size);
+    block-size: var(--steps-marker-size);
+    font-weight: 700;
+    line-height: 1;
+    background-color: var(--color-base-100);
+    border: 3px solid var(--steps-rule);
+  }
+
+  .steps > .step-complete > .step-marker {
+    color: var(--color-base-100);
+    background-color: var(--color-base-content);
+  }
+
+  .steps > .step[aria-current="step"] {
+    font-weight: 700;
+  }
+
+  .steps > .step[aria-current="step"] > .step-marker {
+    color: var(--color-primary-content);
+    background-color: var(--color-primary);
+    box-shadow: var(--shadow-slab-sm);
+  }
+
+  .steps-vertical {
+    flex-direction: column;
+    gap: var(--steps-gap);
+  }
+
+  .steps-vertical > .step {
+    flex: none;
+    grid-template-columns: var(--steps-marker-size) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: start;
+    justify-items: start;
+    gap: 0.75rem;
+    min-block-size: var(--steps-marker-size);
+    padding-inline: 0;
+    text-align: start;
+  }
+
+  .steps-vertical > .step:not(:last-child)::before {
+    inset-block-start: calc(var(--steps-marker-size) / 2);
+    inset-inline-start: calc((var(--steps-marker-size) - 3px) / 2);
+    inline-size: 0;
+    block-size: calc(100% + var(--steps-gap));
+    border-block-start: 0;
+    border-inline-start: 3px solid var(--steps-rule);
+  }
+
+  .steps-vertical > .step > .step-marker + * {
+    align-self: center;
+  }
+
+  @media (forced-colors: active) {
+    .steps > .step[aria-current="step"] > .step-marker {
+      outline: 2px solid Highlight;
+    }
+  }
+}

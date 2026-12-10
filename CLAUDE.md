@@ -231,6 +231,8 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warning` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-primary` `-secondary` `-success` `-warning` `-error` `-info` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-error` | stable |
+| File Input | `lib/components/file-input.css` | `.file-input` | stable |
+| Keyboard Shortcuts | `lib/components/kbd.css` | `.kbd` | stable |
 | Select | `lib/components/select.css` | `.select` `.select-error` | stable |
 | Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-primary` `-secondary` `-success` `-warning` `-error` `-info` | stable |
 | Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` | stable |
@@ -243,6 +245,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Toggle | `lib/components/toggle.css` | `.toggle` `-error` `-success` | stable |
 | Tabs | `lib/components/tabs.css` | `.tabs` `.tabs-boxed` `.tab` `.tab-active` | stable |
 | Breadcrumb | `lib/components/breadcrumb.css` | `.breadcrumb` | stable |
+| Steps | `lib/components/steps.css` | `.steps` `.steps-vertical` `.step` `.step-marker` `.step-complete` | stable |
 | Dropdown | `lib/components/dropdown.css` | `.dropdown-content` `.dropdown-end` `.dropdown-top` `.dropdown-item-active` `.dropdown-divider` | stable |
 | Loading | `lib/components/loading.css` | `.loading` `-spin` `-ring` `-pulse` `-dots` `-bars` `-scan` · `-xs` `-sm` `-lg` `-xl` | stable |
 | FAB | `lib/components/fab.css` | `.fab` `-secondary` `-success` `-error` `-inv` `-sm` `-lg` `-bottom-left` `-top-right` `-top-left` · `.fab-group` `.fab-actions` `.fab-item` | stable |

@@ -1,0 +1,23 @@
+@layer null-kit.components {
+  .kbd {
+    --kbd-border: var(--rule-color, var(--color-base-content));
+    --kbd-bg: var(--color-base-200);
+    --kbd-size: 0.8125em;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.75em;
+    padding: 0.125em 0.375em;
+    font-family: var(--font-mono, monospace);
+    font-size: var(--kbd-size);
+    font-weight: 700;
+    line-height: 1.25;
+    vertical-align: baseline;
+    white-space: nowrap;
+    color: var(--color-base-content);
+    background-color: var(--kbd-bg);
+    border: 3px solid var(--kbd-border);
+    box-shadow: 0 2px 0 var(--kbd-border);
+  }
+}

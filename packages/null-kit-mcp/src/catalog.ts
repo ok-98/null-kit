@@ -241,6 +241,21 @@ export const COMPONENTS: Component[] = [
     usageExample: '<button class="fab fab-bottom-left">+</button>',
   },
   {
+    name: 'file-input',
+    baseClass: '.file-input',
+    cssVars: {
+      '--file-input-border': 'var(--rule-color, var(--color-base-content))',
+      '--file-input-button-bg': 'var(--color-base-200)',
+      '--file-input-button-fg': 'var(--color-base-content)',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Styled native file picker. Pair it with a label. Set aria-invalid="true" and associate an error message when validation fails.',
+    usageExample:
+      '<label>Import a CSV <input class="file-input" type="file" name="import" accept=".csv,text/csv"></label>',
+  },
+  {
     name: 'input',
     baseClass: '.input',
     cssVars: {
@@ -254,6 +269,19 @@ export const COMPONENTS: Component[] = [
     modifiers: [],
     description: 'Text input field with a theme-aware keyboard focus outline.',
     usageExample: '<input type="text" class="input" placeholder="Enter value" />',
+  },
+  {
+    name: 'kbd',
+    baseClass: '.kbd',
+    cssVars: {
+      '--kbd-border': 'var(--rule-color, var(--color-base-content))',
+      '--kbd-bg': 'var(--color-base-200)',
+      '--kbd-size': '0.8125em',
+    },
+    variants: [],
+    modifiers: [],
+    description: 'Monospace keycap. Use one kbd element per key in a shortcut.',
+    usageExample: '<kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd>',
   },
   {
     name: 'loading',
@@ -388,6 +416,21 @@ export const COMPONENTS: Component[] = [
       'Statistics display. Structure: .stats > .stat > .stat-title + .stat-value + .stat-desc + .stat-figure. Value color variants: .stat-value-primary/secondary/success/error/info/warning.',
     usageExample:
       '<div class="stats"><div class="stat"><div class="stat-title">Revenue</div><div class="stat-value stat-value-primary">$12.4K</div></div></div>',
+  },
+  {
+    name: 'steps',
+    baseClass: '.steps',
+    cssVars: {
+      '--steps-marker-size': '2rem',
+      '--steps-gap': '1rem',
+      '--steps-rule': 'var(--rule-color, var(--color-base-content))',
+    },
+    variants: [],
+    modifiers: ['.steps-vertical', '.step-complete'],
+    description:
+      'Progress through a named sequence. Use an ordered list with role="list", .step list items and .step-marker spans. Set aria-current="step" on the current item.',
+    usageExample:
+      '<ol class="steps" role="list" aria-label="Setup"><li class="step step-complete"><span class="step-marker" role="img" aria-label="Complete">&#10003;</span><span>Account</span></li><li class="step" aria-current="step"><span class="step-marker" aria-hidden="true">2</span><span>Review</span></li></ol>',
   },
   {
     name: 'table',

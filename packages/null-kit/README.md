@@ -78,7 +78,7 @@ Define your own theme with the theme plugin:
 
 ## Components
 
-Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Checkbox, Divider, Dropdown, FAB, Input, Loading, Modal, Panel + Labelbar, Progress, Radio, Rating, Select, Skeleton, Stat, Table, Tabs, Tag, Toggle. Utilities: colors, glitch, scanlines, hatched, glass, join, radius.
+Accordion, Alert, Avatar, Badge, Breadcrumb, Button, Checkbox, Divider, Dropdown, FAB, File Input, Input, Keyboard Shortcuts, Loading, Modal, Panel + Labelbar, Progress, Radio, Rating, Select, Skeleton, Stat, Steps, Table, Tabs, Tag, Toggle. Utilities: colors, glitch, scanlines, hatched, glass, join, radius.
 
 See every class with a live demo in the [docs](https://ok-98.github.io/null-kit/components/).
 

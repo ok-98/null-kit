@@ -17,6 +17,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | Component | Main class | What it is |
 |---|---|---|
 | [Input](./input) | `.input` | Full-width text field. |
+| [File Input](./file-input) | `.file-input` | Styled native file picker. |
 | [Select](./select) | `.select` | Styled native `<select>`. |
 | [Checkbox](./checkbox) | `.checkbox` | Square checkbox with an acid fill. |
 | [Radio](./radio) | `.radio` | Square radio button. |
@@ -44,6 +45,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Stat](./stat) | `.stats` | Big-number readouts in a bordered strip. |
 | [Avatar](./avatar) | `.avatar` | Square image with an optional status dot. |
 | [Tag + Cap](./tag) | `.tag` · `.cap` | Category tags and field labels. |
+| [Keyboard Shortcuts](./kbd) | `.kbd` | Keycaps for keyboard instructions. |
 
 ## Layout and navigation
 
@@ -53,6 +55,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Accordion](./accordion) | `.accordion` | Collapsible section on `<details>`. |
 | [Tabs](./tabs) | `.tabs` | Row of tabs, plain or boxed. |
 | [Breadcrumb](./breadcrumb) | `.breadcrumb` | Path trail in uppercase mono. |
+| [Steps](./steps) | `.steps` | Progress through a named sequence. |
 | [Divider](./divider) | `.divider` | Rule with an optional label. |
 | [Navbar](./navbar) | `.navbar` | Top bar with start, center and end slots. |
 | [Pagination](./pagination) | `.join` + `.btn` | Page links built from a join of buttons. |

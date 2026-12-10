@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { Buffer } from 'node:buffer'
 import { readFile } from 'node:fs/promises'
 import { after, before, test } from 'node:test'
 import { URL } from 'node:url'
@@ -104,6 +105,31 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
+  test(`${name} CSS styles the native file picker and preserves file selection`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <label>Import a CSV
+        <input class="file-input" type="file" aria-invalid="true">
+      </label>
+      <label>Attachments <input class="file-input" type="file" disabled></label>
+    `, { colorScheme: 'light', viewport: { width: 280, height: 300 } })
+    const picker = page.getByLabel('Import a CSV')
+
+    assert.equal(await computed(picker, 'border-top-color'), 'rgb(255, 42, 0)')
+    assert.equal(await computed(picker, 'border-inline-end-width', '::file-selector-button'), '3px')
+
+    await page.keyboard.press('Tab')
+    assert.equal(await picker.evaluate((input) => input.matches(':focus-visible')), true)
+    assert.equal(await computed(picker, 'outline-style'), 'solid')
+
+    await picker.setInputFiles({
+      name: 'records.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from('name\nTest\n'),
+    })
+    assert.equal(await picker.evaluate((input) => input.files[0].name), 'records.csv')
+    assert.equal(await page.getByLabel('Attachments').isDisabled(), true)
+  })
+
   test(`${name} CSS shows keyboard focus in both themes and forced colors`, async (t) => {
     const page = await openPage(t, getCss(), `
       <section data-theme="dark">
