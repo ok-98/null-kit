@@ -69,6 +69,8 @@ export default defineConfig({
           { text: 'Input', link: '/components/input' },
           { text: 'Loading', link: '/components/loading' },
           { text: 'Modal', link: '/components/modal' },
+          { text: 'Navbar', link: '/components/navbar' },
+          { text: 'Pagination', link: '/components/pagination' },
           { text: 'Panel + Labelbar', link: '/components/panel' },
           { text: 'Progress', link: '/components/progress' },
           { text: 'Radio', link: '/components/radio' },
@@ -79,7 +81,9 @@ export default defineConfig({
           { text: 'Table', link: '/components/table' },
           { text: 'Tabs', link: '/components/tabs' },
           { text: 'Tag + Cap', link: '/components/tag' },
+          { text: 'Toast', link: '/components/toast' },
           { text: 'Toggle', link: '/components/toggle' },
+          { text: 'Tooltip', link: '/components/tooltip' },
         ],
       },
       {

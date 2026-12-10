@@ -33,6 +33,8 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Loading](./loading) | `.loading` | Square spinners, dots, bars and scan lines. |
 | [Skeleton](./skeleton) | `.skeleton` | Placeholder block while content loads. |
 | [Modal](./modal) | `.modal` | Overlay dialog with an enter and exit animation. |
+| [Toast](./toast) | `.toast` | Corner stack of messages; your app adds and removes them. |
+| [Tooltip](./tooltip) | `.tooltip` | Hover and focus label from `data-tip`. |
 
 ## Data display
 
@@ -52,3 +54,5 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [Tabs](./tabs) | `.tabs` | Row of tabs, plain or boxed. |
 | [Breadcrumb](./breadcrumb) | `.breadcrumb` | Path trail in uppercase mono. |
 | [Divider](./divider) | `.divider` | Rule with an optional label. |
+| [Navbar](./navbar) | `.navbar` | Top bar with start, center and end slots. |
+| [Pagination](./pagination) | `.join` + `.btn` | Page links built from a join of buttons. |

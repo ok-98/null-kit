@@ -167,4 +167,20 @@
     --btn-px: var(--btn-py);
     aspect-ratio: 1 / 1;
   }
+
+  /* ---- States ---- */
+  /* Current item in a group (pagination, segmented control): pressed and filled */
+  .btn-active,
+  .btn-active:hover {
+    --btn-bg: var(--acid);
+    --btn-fg: var(--concrete-900);
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  .btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
 }

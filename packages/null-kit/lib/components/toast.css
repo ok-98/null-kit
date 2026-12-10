@@ -1,0 +1,60 @@
+/* Toast — fixed corner stack, daisyUI API.
+ *
+ *   <div class="toast toast-top toast-end">
+ *     <div class="alert alert-success">SAVED</div>
+ *   </div>
+ *
+ * CSS positions and animates the stack. Showing, hiding and timing are up to
+ * your app: add the child to show it, remove it to dismiss. Put role="status"
+ * (or role="alert" for errors) on the container so screen readers announce it.
+ */
+@layer null-kit.components {
+  .toast {
+    --toast-gap: 0.75rem;
+    --toast-edge: 1rem;
+    --toast-min-width: 18rem;
+    --toast-tx: 0;
+    --toast-ty: 0;
+
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: var(--toast-gap);
+    /* .alert is a grid with a 1fr body: give it room instead of shrinking to 0 */
+    width: max-content;
+    min-width: min(var(--toast-min-width), calc(100vw - 2 * var(--toast-edge)));
+    max-width: calc(100vw - 2 * var(--toast-edge));
+    translate: var(--toast-tx) var(--toast-ty);
+
+    /* default: bottom end */
+    inset: auto var(--toast-edge) var(--toast-edge) auto;
+  }
+
+  .toast > * {
+    transition: opacity 150ms ease, translate 150ms ease;
+  }
+
+  @starting-style {
+    .toast > * {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  /* ---- Horizontal ---- */
+  .toast-start  { left: var(--toast-edge); right: auto; }
+  .toast-center { left: 50%; right: auto; --toast-tx: -50%; }
+  .toast-end    { right: var(--toast-edge); left: auto; }
+
+  /* ---- Vertical ---- */
+  .toast-top    { top: var(--toast-edge); bottom: auto; }
+  .toast-middle { top: 50%; bottom: auto; --toast-ty: -50%; }
+  .toast-bottom { bottom: var(--toast-edge); top: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast > * {
+      transition: none;
+    }
+  }
+}

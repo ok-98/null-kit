@@ -227,7 +227,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 
 | Component | File | Classes | Status |
 |---|---|---|---|
-| Button | `lib/components/button.css` | `.btn` `-primary` `-secondary` `-success` `-error` `-warning` `-info` `-ghost` `-inv` `-link` `-sm` `-lg` `-wide` `-block` `-square` | stable |
+| Button | `lib/components/button.css` | `.btn` `-primary` `-secondary` `-success` `-error` `-warning` `-info` `-ghost` `-inv` `-link` `-sm` `-lg` `-wide` `-block` `-square` `-active` `-disabled` | stable |
 | Badge | `lib/components/badge.css` | `.badge` `-dot` `-live` `-warning` `-error` `-off` `-idle` `-sync` `-success` `-info` `-secondary` | stable |
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-primary` `-secondary` `-success` `-warning` `-error` `-info` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-error` | stable |
@@ -251,6 +251,10 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Skeleton | `lib/components/skeleton.css` | `.skeleton` `.skeleton-pulse` | stable |
 | Divider | `lib/components/divider.css` | `.divider` `-vertical` `-start` `-end` `-primary` `-secondary` `-success` `-error` `-info` `-warning` | stable |
 | Rating | `lib/components/rating.css` | `.rating` `-xs` `-sm` `-lg` `-xl` `-primary` `-secondary` `-success` `-error` `-info` `-warning` · `.rating-item` | stable |
+| Tooltip | `lib/components/tooltip.css` | `.tooltip` (text in `data-tip`) `-top` `-bottom` `-left` `-right` `-open` `-primary` `-secondary` `-accent` `-info` `-success` `-warning` `-error` | stable |
+| Toast | `lib/components/toast.css` | `.toast` `-start` `-center` `-end` `-top` `-middle` `-bottom` | stable |
+| Navbar | `lib/components/navbar.css` | `.navbar` `-inv` `-primary` · `.navbar-start` `.navbar-center` `.navbar-end` | stable |
+| Pagination | (pattern) | `.join` of `.btn` + `.btn-active` / `.btn-disabled` — no own class, as in daisyUI | stable |
 
 Variant names are semantic, as in daisyUI (`primary`, `secondary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`). The legacy raw-color and short names (`-acid`, `-mag`, `-warn`, `-err`) remain as aliases for compatibility only; don't document or use them.
 
