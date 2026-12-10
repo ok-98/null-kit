@@ -1,5 +1,19 @@
 # null-kit
 
+## 0.3.0
+
+### Minor Changes
+
+- 31700c7: Add the Tooltip (`.tooltip`, text in `data-tip`), Toast (`.toast`) and Navbar (`.navbar`) components, plus `.btn-active` and `.btn-disabled` for pagination built from `.join` and `.btn`, as in daisyUI.
+
+  Fix plain-text alerts (`<div class="alert">text</div>`): the text was squeezed into the 48px icon column. An alert with no `.alert-icon`, `.alert-body` or `.alert-close` part is now one padded block.
+
+### Patch Changes
+
+- 31700c7: Fix the `.crt` scan line: it moved by the viewport height instead of the element's, so on anything shorter than the screen it slid out of the box and over the content below. The band now sweeps inside the element only.
+- 447febf: Ship the MIT LICENSE file with the package.
+- c6dce57: Drop the hard-coded hex fallbacks from `var()` calls in the reset, alert, progress, tag, glitch and hatched styles. The tokens are always defined, so rendering is unchanged.
+
 ## 0.2.2
 
 ### Patch Changes

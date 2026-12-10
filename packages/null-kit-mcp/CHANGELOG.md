@@ -1,5 +1,13 @@
 # null-kit-mcp
 
+## 0.1.5
+
+### Patch Changes
+
+- 31700c7: Add tooltip, toast, navbar and pagination to the component catalog, and `.btn-active` / `.btn-disabled` to the button entry.
+- c6dce57: Expose the utility classes (colors, glitch, scanlines, hatched, join, glass, radius) through a new `null-kit://utilities` resource, and let `get_component` look them up by name.
+- 447febf: Ship the MIT LICENSE file with the package.
+
 ## 0.1.4
 
 ### Patch Changes
