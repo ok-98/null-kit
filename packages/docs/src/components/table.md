@@ -38,3 +38,5 @@ Data table with hard borders, alternating row tint, sticky header support.
 | `.tbl` | Full-width table with borders and row stripes |
 
 Combine with `.badge` for status cells, `.cap` for ID cells.
+
+Use a [Table Toolbar](./table-toolbar) for search and filters, and [Sortable Headers](./table-sort) for columns your app can sort.

@@ -105,6 +105,37 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
+  test(`${name} CSS keeps native filter chips operable and follows the header sort state`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <label class="filter-chip"><input type="checkbox" name="status"><span>Live</span></label>
+      <table class="tbl">
+        <thead><tr>
+          <th scope="col"><button class="table-sort" type="button"><span>Project</span></button></th>
+        </tr></thead>
+      </table>
+    `, { colorScheme: 'light' })
+    const chip = page.getByRole('checkbox', { name: 'Live' })
+    const chipLabel = page.locator('.filter-chip > span')
+    const sortButton = page.getByRole('button', { name: 'Project' })
+    const header = page.getByRole('columnheader', { name: 'Project' })
+
+    await page.keyboard.press('Tab')
+    assert.equal(await computed(chipLabel, 'outline-style'), 'solid')
+    await page.keyboard.press('Space')
+    assert.equal(await chip.isChecked(), true)
+    assert.equal(await computed(chipLabel, 'background-color'), 'rgb(198, 255, 0)')
+    await chipLabel.click()
+    assert.equal(await chip.isChecked(), false)
+
+    assert.equal(await computed(sortButton, 'visibility', '::before'), 'visible')
+    assert.equal(await computed(sortButton, 'visibility', '::after'), 'visible')
+    await header.evaluate((element) => { element.ariaSort = 'ascending' })
+    assert.equal(await computed(sortButton, 'visibility', '::after'), 'hidden')
+    await header.evaluate((element) => { element.ariaSort = 'descending' })
+    assert.equal(await computed(sortButton, 'visibility', '::before'), 'hidden')
+    assert.equal(await computed(sortButton, 'visibility', '::after'), 'visible')
+  })
+
   test(`${name} CSS stacks description lists within narrow containers and wraps long values`, async (t) => {
     const page = await openPage(t, getCss(), `
       <div id="metadata" style="width: 500px">

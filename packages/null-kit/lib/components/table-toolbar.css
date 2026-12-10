@@ -1,0 +1,51 @@
+@layer null-kit.components {
+  .table-toolbar {
+    --table-toolbar-gap: 0.75rem;
+    --table-toolbar-padding: 0.75rem 1rem 1rem;
+    --table-toolbar-rule: var(--rule-color, var(--color-base-content));
+
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--table-toolbar-gap);
+    min-inline-size: 0;
+    padding: var(--table-toolbar-padding);
+    color: var(--color-base-content);
+    background-color: var(--color-base-100);
+    border-block-end: 3px solid var(--table-toolbar-rule);
+  }
+
+  .table-toolbar:where(:not([hidden])) {
+    display: flex;
+  }
+
+  .table-toolbar > .table-toolbar-controls,
+  .table-toolbar > .table-toolbar-actions {
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--table-toolbar-gap);
+    min-inline-size: 0;
+  }
+
+  .table-toolbar > .table-toolbar-controls:where(:not([hidden])),
+  .table-toolbar > .table-toolbar-actions:where(:not([hidden])) {
+    display: flex;
+  }
+
+  .table-toolbar > .table-toolbar-controls {
+    flex: 1 1 24rem;
+  }
+
+  .table-toolbar > .table-toolbar-controls > .form-field {
+    flex: 1 1 10rem;
+  }
+
+  .table-toolbar > .table-toolbar-actions {
+    justify-content: flex-end;
+    margin-inline-start: auto;
+  }
+
+  .table-toolbar > .table-toolbar-actions > .btn {
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+}

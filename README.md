@@ -65,6 +65,7 @@ corners throughout that region.
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-acid` `-mag` `-success` `-warn` `-error` `-info` `-secondary` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-err` | stable |
 | Form Field | `lib/components/form-field.css` | `.form-field` `.form-label` `.form-hint` `.form-error` | stable |
+| Filter Chips | `lib/components/filter-chip.css` | `.filter-chip` | stable |
 | Fieldset | `lib/components/fieldset.css` | `.fieldset` | stable |
 | File Input | `lib/components/file-input.css` | `.file-input` | stable |
 | Range | `lib/components/range.css` | `.range` | stable |
@@ -80,6 +81,8 @@ corners throughout that region.
 | Drawer | `lib/components/drawer.css` | `.drawer` `.drawer-end` with `.modal` | stable |
 | Meter | `lib/components/meter.css` | `.meter` | stable |
 | Table | `lib/components/table.css` | `.tbl` | stable |
+| Table Toolbar | `lib/components/table-toolbar.css` | `.table-toolbar` `.table-toolbar-controls` `.table-toolbar-actions` | stable |
+| Sortable Headers | `lib/components/table-sort.css` | `.table-sort` | stable |
 | Description List | `lib/components/description-list.css` | `.description-list` | stable |
 | Checkbox | `lib/components/checkbox.css` | `.checkbox` `-error` `-success` | stable |
 | Radio | `lib/components/radio.css` | `.radio` `-error` `-success` | stable |

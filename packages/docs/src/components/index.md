@@ -20,6 +20,7 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | [File Input](./file-input) | `.file-input` | Styled native file picker. |
 | [Fieldset](./fieldset) | `.fieldset` | Bordered group of related controls. |
 | [Form Field](./form-field) | `.form-field` | Label, control, and supporting messages. |
+| [Filter Chips](./filter-chip) | `.filter-chip` | Selectable filters on native checkboxes or radios. |
 | [Range](./range) | `.range` | Native slider with a square thumb. |
 | [Select](./select) | `.select` | Styled native `<select>`. |
 | [Checkbox](./checkbox) | `.checkbox` | Square checkbox with an acid fill. |
@@ -47,6 +48,8 @@ All components share the same rules: 3px borders in `--rule-color`, zero radius,
 | Component | Main class | What it is |
 |---|---|---|
 | [Table](./table) | `.tbl` | Data table with hard borders and striped rows. |
+| [Table Toolbar](./table-toolbar) | `.table-toolbar` | Wrapping layout for table search, filters, and actions. |
+| [Sortable Headers](./table-sort) | `.table-sort` | Header buttons that reflect the table’s sort direction. |
 | [Description List](./description-list) | `.description-list` | Responsive term–value pairs for metadata. |
 | [Stat](./stat) | `.stats` | Big-number readouts in a bordered strip. |
 | [Avatar](./avatar) | `.avatar` | Square image with an optional status dot. |

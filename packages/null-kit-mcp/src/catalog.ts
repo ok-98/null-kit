@@ -327,6 +327,22 @@ export const COMPONENTS: Component[] = [
       '<label>Import a CSV <input class="file-input" type="file" name="import" accept=".csv,text/csv"></label>',
   },
   {
+    name: 'filter-chip',
+    baseClass: '.filter-chip',
+    cssVars: {
+      '--filter-chip-border': 'var(--rule-color, var(--color-base-content))',
+      '--filter-chip-bg': 'var(--color-base-100)',
+      '--filter-chip-checked-bg': 'var(--color-primary)',
+      '--filter-chip-checked-fg': 'var(--color-primary-content)',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Selectable filter label. Wrap a native checkbox or radio and a text span. The visible chip follows the input’s checked, focused and disabled states.',
+    usageExample:
+      '<label class="filter-chip"><input type="checkbox" name="status" value="live" checked><span>Live</span></label>',
+  },
+  {
     name: 'form-field',
     baseClass: '.form-field',
     cssVars: {
@@ -578,6 +594,32 @@ export const COMPONENTS: Component[] = [
     description: 'Styled table. Apply .tbl to <table> element.',
     usageExample:
       '<table class="tbl"><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody><tr><td>Item</td><td>42</td></tr></tbody></table>',
+  },
+  {
+    name: 'table-toolbar',
+    baseClass: '.table-toolbar',
+    cssVars: {
+      '--table-toolbar-gap': '0.75rem',
+      '--table-toolbar-padding': '0.75rem 1rem 1rem',
+      '--table-toolbar-rule': 'var(--rule-color, var(--color-base-content))',
+    },
+    variants: [],
+    modifiers: [],
+    description:
+      'Wrapping layout for search and filters in .table-toolbar-controls and buttons in .table-toolbar-actions. The application handles filtering.',
+    usageExample:
+      '<form class="table-toolbar" role="search" aria-label="Deployment filters"><div class="table-toolbar-controls"><label class="form-field"><span class="form-label">Search projects</span><input class="input" type="search" name="query"></label></div><div class="table-toolbar-actions"><button class="btn" type="reset">Reset filters</button></div></form>',
+  },
+  {
+    name: 'table-sort',
+    baseClass: '.table-sort',
+    cssVars: {},
+    variants: [],
+    modifiers: [],
+    description:
+      'Button for a sortable table header. Wrap the label in a span. After sorting, set aria-sort to ascending or descending on the current th and remove it from any previous sort column.',
+    usageExample:
+      '<th scope="col" aria-sort="ascending"><button class="table-sort" type="button"><span>Project</span></button></th>',
   },
   {
     name: 'tabs',
