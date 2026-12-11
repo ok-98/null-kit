@@ -56,7 +56,7 @@
   .modal-desc {
     font-family: var(--font-mono, monospace);
     font-size: 13px;
-    color: var(--concrete-400);
+    color: color-mix(in srgb, var(--color-base-content) 75%, var(--modal-bg, var(--color-base-100)));
   }
 
   .modal-actions {
@@ -113,13 +113,6 @@
     border-bottom-color: var(--color-error);
     margin: calc(-1 * var(--modal-p));
     margin-bottom: 0;
-  }
-
-  /* Dark modal */
-  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
-    :scope .modal-desc {
-      color: var(--concrete-200);
-    }
   }
 
   @keyframes modal-in {

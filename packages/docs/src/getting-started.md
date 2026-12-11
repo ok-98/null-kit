@@ -110,6 +110,8 @@ Use the theme plugin to define custom themes:
 }
 ```
 
+`default: true` applies your custom tokens when the page has no `data-theme`. Set `color-scheme` to make the default light or dark regardless of the user's system preference. An explicit `data-theme` can still select another theme.
+
 ## Browser support
 
 Re-entering a dark theme inside a light section of a dark page requires CSS

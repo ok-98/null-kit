@@ -23,6 +23,8 @@ Link the trigger and the menu with `popovertarget`, and give them the same ancho
 
 Add `.dropdown-end` to align the menu with the trigger's right edge, or `.dropdown-top` to open it above the trigger. Click the buttons below.
 
+The menu can flip to stay on screen where `position-try` is supported. Long menus scroll within the viewport.
+
 ```html demo height=300
 <div style="display: flex; justify-content: space-between; align-items: flex-end; height: 240px">
   <button class="btn" popovertarget="up-menu" style="anchor-name: --up-menu">OPEN ABOVE ▴</button>

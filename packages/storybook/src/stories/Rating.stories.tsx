@@ -18,14 +18,15 @@ function RatingInputs({ name, defaultValue, color, size, disabled }: {
 }) {
   const cls = ['rating', color && `rating-${color}`, size && `rating-${size}`].filter(Boolean).join(' ')
   return (
-    <div className={cls}>
-      {[1, 2, 3, 4, 5].map((v) => (
+    <div className={cls} role="radiogroup" aria-label="Signal quality">
+      {[5, 4, 3, 2, 1].map((v) => (
         <input
           key={v}
           type="radio"
           name={name}
           className="rating-item"
           value={v}
+          aria-label={`${v} of 5`}
           defaultChecked={v === defaultValue}
           disabled={disabled}
         />

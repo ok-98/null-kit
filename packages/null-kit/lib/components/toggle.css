@@ -60,4 +60,12 @@
     --toggle-active-bg: var(--green);
     --toggle-active-thumb: var(--concrete-900);
   }
+
+  @media (forced-colors: active) {
+    .toggle::after,
+    .toggle:checked::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
 }

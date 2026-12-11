@@ -1,8 +1,7 @@
 @layer null-kit.components {
   /*
-   * Layout trick: flex-direction row-reverse so DOM order 1..N maps to visual right-to-left.
-   * CSS `~` sibling selector then naturally fills leftward (higher values) on hover/check.
-   * :not(:hover) on container hides checked state while previewing hover — clean UX.
+   * Inputs are ordered from highest to lowest. Reversing the row puts the lowest
+   * value first visually and lets `~` fill the lower values on hover or check.
    */
   .rating {
     display: inline-flex;
@@ -38,7 +37,7 @@
     border-color: var(--rating-fill);
   }
 
-  /* Hover preview — fills hovered item + all following siblings (= visually higher values) */
+  /* Hover preview — fills the hovered item and all lower values. */
   .rating-item:hover,
   .rating-item:hover ~ .rating-item {
     background-color: var(--rating-fill);
@@ -64,4 +63,14 @@
   .rating-error     .rating-item { --rating-fill: var(--blood); }
   .rating-info      .rating-item { --rating-fill: var(--cyan); }
   .rating-warning   .rating-item { --rating-fill: var(--amber); }
+
+  @media (forced-colors: active) {
+    .rating .rating-item:checked,
+    .rating .rating-item:checked ~ .rating-item {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      border-color: CanvasText;
+      outline-color: CanvasText;
+    }
+  }
 }

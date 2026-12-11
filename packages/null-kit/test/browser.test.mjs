@@ -8,6 +8,7 @@ import { chromium } from 'playwright'
 import { compile } from 'tailwindcss'
 
 import nullKit from '../index.js'
+import nullKitTheme from '../theme.js'
 
 let browser
 let pluginCss
@@ -91,6 +92,29 @@ test('dark-default utilities follow the root and explicit theme boundaries', asy
   }
 })
 
+test('a custom light default overrides system dark with either plugin order', async (t) => {
+  const builtInPlugin = '@plugin "null-kit";'
+  const customPlugin = '@plugin "null-kit/theme" { name: "brand"; default: true; color-scheme: "light"; --color-primary: #123456; }'
+
+  for (const plugins of [builtInPlugin + customPlugin, customPlugin + builtInPlugin]) {
+    const compiled = await compile(`@layer base, utilities; @layer utilities { @tailwind utilities; } ${plugins}`, {
+      loadModule: async (id) => ({ module: id === 'null-kit' ? nullKit : nullKitTheme }),
+    })
+    const page = await openPage(t, compiled.build(['dark:[padding-top:27px]']), `
+      <button class="btn btn-primary" style="transition: none">Save</button>
+      <div id="default" class="dark:[padding-top:27px]"></div>
+      <input class="input" aria-label="Project">
+      <section data-theme="dark"><div id="dark" class="dark:[padding-top:27px]"></div></section>
+    `, { colorScheme: 'dark' })
+
+    assert.equal(await computed(page.getByRole('button'), 'background-color'), 'rgb(18, 52, 86)')
+    assert.equal(await computed(page.locator('html'), 'background-color'), 'rgb(242, 242, 238)')
+    assert.equal(await computed(page.locator('#default'), 'padding-top'), '0px')
+    assert.equal(await computed(page.getByRole('textbox'), 'color'), 'rgb(0, 0, 0)')
+    assert.equal(await computed(page.locator('#dark'), 'padding-top'), '27px')
+  }
+})
+
 test('the plugin preserves Tailwind rounding outside square regions', async (t) => {
   const page = await openPage(t, pluginCss, `
     <div id="outside" class="rounded-full"></div>
@@ -124,6 +148,52 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
+  test(`${name} dropdowns stay reachable near the viewport edges`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <button class="btn" popovertarget="menu" style="position: fixed; right: 4px; bottom: 4px; anchor-name: --menu">Open menu</button>
+      <ul class="dropdown-content" id="menu" popover style="position-anchor: --menu">
+        <li><button>Inspect</button></li><li><button>Restart</button></li>
+      </ul>
+    `, { viewport: { width: 320, height: 480 }, reducedMotion: 'reduce' })
+
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.locator('#menu:popover-open')
+    const bounds = await menu.boundingBox()
+    assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0)
+    assert.ok(bounds.x + bounds.width <= 320 && bounds.y + bounds.height <= 480)
+    await page.getByRole('button', { name: 'Restart' }).click({ trial: true, timeout: 2000 })
+  })
+
+  test(`${name} radio, toggle and rating visibly change when checked in forced colors`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <label><input class="radio" type="radio"> Radio</label>
+      <label><input class="toggle" type="checkbox"> Toggle</label>
+      <div class="rating"><input class="rating-item" type="radio" aria-label="Rating"></div>
+    `, { colorScheme: 'light', forcedColors: 'active' })
+    await page.mouse.move(300, 300)
+
+    for (const label of ['Radio', 'Toggle', 'Rating']) {
+      const input = page.getByLabel(label, { exact: true })
+      const before = await input.screenshot({ animations: 'disabled' })
+      await input.evaluate((element) => { element.checked = true })
+      const after = await input.screenshot({ animations: 'disabled' })
+      assert.equal(before.equals(after), false, label)
+    }
+  })
+
+  test(`${name} modal descriptions use the same colors in system and explicit dark mode`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <dialog class="modal"><div class="modal-box"><p class="modal-desc">Description</p></div></dialog>
+    `, { colorScheme: 'dark', reducedMotion: 'reduce' })
+    await page.locator('dialog').evaluate((element) => element.showModal())
+    const description = page.locator('.modal-desc')
+    const systemColor = await computed(description, 'color')
+
+    assert.notEqual(systemColor, 'rgb(74, 74, 66)')
+    await page.locator('html').evaluate((element) => { element.dataset.theme = 'dark' })
+    assert.equal(await computed(description, 'color'), systemColor)
+  })
+
   test(`${name} primary buttons use the theme background and content colors`, async (t) => {
     const page = await openPage(t, getCss(), `
       <section data-theme="brand" style="--color-primary: #123456; --color-primary-content: #ffffff">

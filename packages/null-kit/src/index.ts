@@ -6,6 +6,7 @@ import postcss from "postcss"
 import postcssJs from "postcss-js"
 import plugin from "tailwindcss/plugin"
 
+import type { ColorScheme } from "./theme.js"
 import { buildThemeBlocks, parseThemesOption } from "./themes.js"
 
 export interface NullKitOptions {
@@ -78,7 +79,7 @@ function toJs(cssString: string) {
 // styles inside @layer base. Unlayered-in-base wins over other unlayered-in-base
 // content (Tailwind preflight) via specificity: .btn [0,1,0] > * [0,0,0].
 // Tailwind utilities (@layer utilities, top-level) still beat us — correct.
-function toJsStripped(cssString: string) {
+function toJsStripped(cssString: string, defaultColorScheme?: ColorScheme) {
   const root = postcss.parse(cssString)
   root.each((node) => {
     if (node.type === "atrule" && node.name === "import") {
@@ -87,6 +88,14 @@ function toJsStripped(cssString: string) {
       node.replaceWith(...node.nodes)
     }
   })
+  if (defaultColorScheme) {
+    // Component rules that normally follow the OS should follow the chosen default.
+    root.walkAtRules("media", (rule) => {
+      if (rule.params !== "(prefers-color-scheme: dark)") return
+      if (defaultColorScheme === "light") rule.remove()
+      else if (rule.nodes) rule.replaceWith(...rule.nodes)
+    })
+  }
   return postcssJs.objectify(root)
 }
 
@@ -94,9 +103,16 @@ function toJsStripped(cssString: string) {
 export default plugin.withOptions<NullKitOptions>(
   function nullKitPlugin(options = {}) {
     const exclude = parseExclude(options.exclude)
-    const themeEntries = parseThemesOption(options.themes)
+    const configuredThemes = parseThemesOption(options.themes)
 
-    return function ({ addBase, addVariant }) {
+    return function ({ addBase, addVariant, theme: themeValue }) {
+      const customScheme = themeValue("nullKitTheme.defaultColorScheme")
+      const defaultColorScheme = customScheme === "light" || customScheme === "dark" ? customScheme : undefined
+      const themeEntries = defaultColorScheme ? configuredThemes.map((entry) => ({
+        ...entry,
+        isDefault: entry.name === defaultColorScheme,
+        isPrefersDark: false,
+      })) : configuredThemes
       addBase(toJs(readCss("base/fonts.css")))
       addBase(toJs(readCss("base/animations.css")))
       addBase(toJs(readCss("base/properties.css")))
@@ -113,7 +129,7 @@ export default plugin.withOptions<NullKitOptions>(
       }
 
       const prefersEntry = themeEntries.find((e) => e.isPrefersDark)
-      if (themeEntries.length) {
+      if (themeEntries.length || defaultColorScheme) {
         const darkName = prefersEntry && prefersEntry.name !== "light" ? prefersEntry.name : "dark"
         const theme = `[data-theme="${darkName}"]`
         const boundary = `[data-theme]:not(${theme})`
@@ -128,7 +144,9 @@ export default plugin.withOptions<NullKitOptions>(
           `&:where(${theme}, ${theme} :not(${boundary}, ${theme} ${boundary} *))`,
           `@container style(${darkMode}: 1) { &:not(:where([data-theme])) }`,
         ]
-        const defaultDark = themeEntries.some((entry) => entry.isDefault && entry.name === darkName)
+        const defaultDark = defaultColorScheme
+          ? defaultColorScheme === "dark"
+          : themeEntries.some((entry) => entry.isDefault && entry.name === darkName)
         const systemDark = prefersEntry ? prefersEntry.name === darkName : defaultDark
         if (defaultDark || systemDark) {
           const systemRoot = ":root:not([data-theme])"
@@ -147,11 +165,11 @@ export default plugin.withOptions<NullKitOptions>(
       }
 
       for (const { name, css: src } of readGroup("components")) {
-        if (!exclude.includes(name)) addBase(toJsStripped(src))
+        if (!exclude.includes(name)) addBase(toJsStripped(src, defaultColorScheme))
       }
 
       for (const { name, css: src } of readGroup("utilities")) {
-        if (!exclude.includes(name)) addBase(toJsStripped(src))
+        if (!exclude.includes(name)) addBase(toJsStripped(src, defaultColorScheme))
       }
     }
   },

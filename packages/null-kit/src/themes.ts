@@ -49,17 +49,17 @@ export function buildThemeBlocks(themeCss: string, entry: ThemeEntry): string {
 
     if (isDefault) {
       const clone = rule.clone()
-      clone.selectors = rewriteSelector(rule, ":root")
+      clone.selectors = rewriteSelector(rule, ":where(:root)")
       defaultNodes.push(clone)
     }
     if (isPrefersDark) {
       const clone = rule.clone()
-      clone.selectors = rewriteSelector(rule, ":root:not([data-theme])")
+      clone.selectors = rewriteSelector(rule, ":where(:root):not([data-theme])")
       prefersNodes.push(clone)
     }
   })
 
-  // Prepend :root default block — [data-theme] has higher specificity, always wins
+  // Keep the built-in fallback weaker than both an explicit theme and a custom default.
   defaultNodes.reverse().forEach((n) => root.prepend(n))
 
   if (prefersNodes.length > 0) {

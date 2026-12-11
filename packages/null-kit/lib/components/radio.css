@@ -41,4 +41,11 @@
   .radio-success {
     --radio-fill: var(--green);
   }
+
+  @media (forced-colors: active) {
+    .radio:checked::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
 }

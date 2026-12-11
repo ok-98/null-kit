@@ -52,8 +52,13 @@ export default plugin.withOptions<NullKitThemeOptions>(
       addBase({ [`:root[data-theme="${name}"], [data-theme="${name}"]`]: declarations })
 
       if (isDefault) {
-        addBase({ ":root": declarations })
+        addBase({ ":root:not([data-theme])": declarations })
       }
     }
-  }
+  },
+  function nullKitThemeConfig(options) {
+    const colorScheme = options?.["color-scheme"]?.replace(/['"]/g, "")
+    if (!options?.name || !options.default || !colorScheme) return {}
+    return { theme: { extend: { nullKitTheme: { defaultColorScheme: colorScheme } } } }
+  },
 )
