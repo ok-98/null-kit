@@ -23,14 +23,13 @@
   .page-header .page-header-title {
     margin: 0;
     font-family: var(--font-display, sans-serif);
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(1.5rem, 3cqi, 2rem);
     font-weight: 700;
     line-height: 1.15;
     overflow-wrap: anywhere;
   }
 
-  .page-header .breadcrumb + .page-header-title,
-  .page-header nav + .page-header-title {
+  .page-header .page-header-title:not(:first-child) {
     margin-block-start: 0.5rem;
   }
 

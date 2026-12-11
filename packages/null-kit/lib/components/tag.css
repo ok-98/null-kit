@@ -27,47 +27,47 @@
 
   .tag-acid,
   .tag-primary {
-    --tag-bg: var(--acid);
-    --tag-fg: var(--concrete-900);
-    --tag-border: var(--acid);
+    --tag-bg: var(--color-primary);
+    --tag-fg: var(--color-primary-content);
+    --tag-border: var(--color-primary);
   }
 
   .tag-mag {
-    --tag-bg: var(--magenta);
-    --tag-fg: var(--concrete-900);
-    --tag-border: var(--magenta);
+    --tag-bg: var(--color-secondary);
+    --tag-fg: var(--color-secondary-content);
+    --tag-border: var(--color-secondary);
   }
 
   /* ---- Semantic palette aliases ---- */
   .tag-success {
-    --tag-bg: var(--green);
-    --tag-fg: var(--concrete-900);
-    --tag-border: var(--green);
+    --tag-bg: var(--color-success);
+    --tag-fg: var(--color-success-content);
+    --tag-border: var(--color-success);
   }
 
   .tag-secondary {
-    --tag-bg: var(--magenta);
-    --tag-fg: var(--concrete-900);
-    --tag-border: var(--magenta);
+    --tag-bg: var(--color-secondary);
+    --tag-fg: var(--color-secondary-content);
+    --tag-border: var(--color-secondary);
   }
 
   .tag-error {
-    --tag-bg: var(--blood);
-    --tag-fg: var(--concrete-900);
-    --tag-border: var(--blood);
+    --tag-bg: var(--color-error);
+    --tag-fg: var(--color-error-content);
+    --tag-border: var(--color-error);
   }
 
   .tag-warn,
   .tag-warning {
-    --tag-bg: var(--amber);
-    --tag-fg: var(--concrete-900);
-    --tag-border: var(--amber);
+    --tag-bg: var(--color-warning);
+    --tag-fg: var(--color-warning-content);
+    --tag-border: var(--color-warning);
   }
 
   .tag-info {
-    --tag-bg: var(--cyan);
-    --tag-fg: var(--concrete-900);
-    --tag-border: var(--cyan);
+    --tag-bg: var(--color-info);
+    --tag-fg: var(--color-info-content);
+    --tag-border: var(--color-info);
   }
 
   /* Cap — label without border, subdued text */

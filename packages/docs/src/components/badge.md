@@ -40,5 +40,5 @@ Status indicator. Inline chip with semantic color. 2px border.
 | `.badge-warning` | Amber (`#ffb800`) | Warning / degraded |
 | `.badge-error` | Blood (`#ff2a00`) | Error / failed |
 | `.badge-info` | Cyan (`#00f0ff`) | Information |
-| `.badge-secondary` | Magenta (`#ff00a8`) | Secondary emphasis |
+| `.badge-secondary` | Secondary (magenta by default) | Secondary emphasis |
 | `.badge-dot` | — | Status dot inside a badge |

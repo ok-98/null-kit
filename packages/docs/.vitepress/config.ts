@@ -1,10 +1,31 @@
+import { copyFileSync, watchFile } from 'node:fs'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+
 import { defineConfig } from 'vitepress'
+
+// `pnpm dev` copies the built CSS once; keep the copy in step with later rebuilds
+const builtCss = createRequire(import.meta.url).resolve('null-kit/css').replace('null-kit.css', 'null-kit.min.css')
+const previewCss = fileURLToPath(new URL('../src/public/preview/null-kit.min.css', import.meta.url))
 
 export default defineConfig({
   title: 'null-kit',
   description: 'CSS-only design system — Tailwind v4 plugin. Brutalist. Cyberpunk. Zero radii.',
   base: '/null-kit/',
   srcDir: 'src',
+
+  vite: {
+    plugins: [{
+      name: 'null-kit-preview-css',
+      apply: 'serve',
+      configureServer(server) {
+        watchFile(builtCss, { interval: 500 }, () => {
+          copyFileSync(builtCss, previewCss)
+          server.ws.send({ type: 'full-reload' })
+        })
+      },
+    }],
+  },
 
   markdown: {
     // ```html demo renders the example live (theme/Demo.vue) above its code.

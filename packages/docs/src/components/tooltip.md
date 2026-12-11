@@ -12,6 +12,19 @@ Wrap the trigger. Give an icon-only trigger its own `aria-label`: screen readers
 </span>
 ```
 
+## Screen readers
+
+Screen readers never read `data-tip`. When the tip adds information beyond the trigger's name, repeat it in a hidden element and point `aria-describedby` at it:
+
+```html demo
+<span class="tooltip" data-tip="DEPLOYS TO PRODUCTION">
+  <button class="btn btn-primary" aria-describedby="deploy-tip">Deploy</button>
+</span>
+<span id="deploy-tip" hidden>Deploys to production</span>
+```
+
+Tooltips appear on hover and focus only, so keep anything essential, like an error or a required step, in visible text.
+
 ## Placement
 
 Top by default.

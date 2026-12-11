@@ -17,7 +17,7 @@ let observer: ResizeObserver | undefined
 
 // Built once: theme changes go through the watch below, not a reload.
 const srcdoc = `<!doctype html>
-<html lang="en" data-theme="${isDark.value ? 'dark' : 'light'}" data-null-kit-square>
+<html lang="en" data-theme="${isDark.value ? 'dark' : 'light'}">
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -69,6 +69,7 @@ onBeforeUnmount(() => observer?.disconnect())
         ref="frame"
         class="nk-live-frame"
         title="Live example"
+        allow="clipboard-write"
         :srcdoc="srcdoc"
         :style="{ height: (height ? Number(height) : autoHeight || 120) + 'px' }"
         @load="onLoad"

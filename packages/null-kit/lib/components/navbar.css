@@ -58,8 +58,8 @@
   }
 
   .navbar-primary {
-    --navbar-bg: var(--acid);
-    --navbar-fg: var(--concrete-900);
+    --navbar-bg: var(--color-primary);
+    --navbar-fg: var(--color-primary-content);
     --navbar-border: var(--concrete-900);
   }
 }

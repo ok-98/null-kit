@@ -17,6 +17,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .empty-state > .empty-state-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    border: 3px solid var(--rule-color, var(--color-base-content));
+  }
+
   .empty-state > .empty-state-title {
     margin: 0;
     font-family: var(--font-display, sans-serif);

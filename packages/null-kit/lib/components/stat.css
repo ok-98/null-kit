@@ -80,12 +80,12 @@
   }
 
   /* ---- Value color variants ---- */
-  .stat-value-primary   { color: var(--acid); }
-  .stat-value-secondary { color: var(--magenta); }
-  .stat-value-success   { color: var(--green); }
-  .stat-value-error     { color: var(--blood); }
-  .stat-value-info      { color: var(--cyan); }
-  .stat-value-warning   { color: var(--amber); }
+  .stat-value-primary   { color: var(--color-primary); }
+  .stat-value-secondary { color: var(--color-secondary); }
+  .stat-value-success   { color: var(--color-success); }
+  .stat-value-error     { color: var(--color-error); }
+  .stat-value-info      { color: var(--color-info); }
+  .stat-value-warning   { color: var(--color-warning); }
 
   /* ---- Container variants ---- */
   .stats-slab {

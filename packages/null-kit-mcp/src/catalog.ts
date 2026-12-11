@@ -75,11 +75,12 @@ export const COMPONENTS: Component[] = [
       '--app-shell-padding': 'clamp(0.75rem, 3cqi, 2rem)',
       '--app-shell-min-height': '100svh',
       '--app-shell-rule': 'var(--rule-color, var(--color-base-content))',
+      '--app-shell-sticky-top': '0px',
     },
     variants: [],
     modifiers: [],
     description:
-      'Responsive layout for .app-shell-header, .app-shell-sidebar, and .app-shell-main. Below 56rem of shell width, use .app-shell-menu-toggle to open a Drawer for navigation.',
+      'Responsive layout for .app-shell-header, .app-shell-sidebar, and .app-shell-main. The sidebar sticks to the viewport while the page scrolls; set --app-shell-sticky-top to clear your own sticky header. Below 56rem of shell width, use .app-shell-menu-toggle to open a Drawer for navigation.',
     usageExample:
       '<div class="app-shell"><a class="skip-link" href="#main-content">Skip to main content</a><header class="navbar app-shell-header"><button class="btn app-shell-menu-toggle" type="button" commandfor="workspace-drawer" command="show-modal">Menu</button>Workspace</header><aside class="app-shell-sidebar"><nav aria-label="Workspace"><a href="/deployments">Deployments</a></nav></aside><main class="app-shell-main" id="main-content" tabindex="-1">Deployments</main><dialog class="modal drawer" id="workspace-drawer" aria-label="Workspace"><div class="modal-box"><form method="dialog"><button class="btn">Close</button></form><nav aria-label="Workspace"><a href="/deployments">Deployments</a></nav></div></dialog></div>',
   },
@@ -196,25 +197,32 @@ export const COMPONENTS: Component[] = [
       '--checkbox-size': '1.25rem',
       '--checkbox-bg': 'transparent',
       '--checkbox-border': 'var(--rule-color, var(--color-base-content))',
-      '--checkbox-check': 'var(--concrete-900)',
+      '--checkbox-check': 'var(--color-primary-content)',
     },
     variants: ['.checkbox-error', '.checkbox-success'],
     modifiers: [],
-    description: 'Custom-styled checkbox input.',
+    description: 'Custom-styled checkbox input. aria-invalid="true" or :user-invalid gives it an error border; .checkbox-error only colors the checked fill.',
     usageExample: '<input type="checkbox" class="checkbox" />',
   },
   {
     name: 'code-block',
     baseClass: '.code-block',
     cssVars: {
-      '--code-block-bg': 'var(--color-base-100)',
-      '--code-block-fg': 'var(--color-base-content)',
+      '--code-block-bg': 'var(--concrete-800)',
+      '--code-block-fg': 'var(--concrete-0)',
+      '--code-block-comment': 'var(--concrete-200)',
+      '--code-block-punctuation': 'var(--concrete-100)',
+      '--code-block-keyword': 'var(--magenta)',
+      '--code-block-string': 'var(--green)',
+      '--code-block-function': 'var(--cyan)',
+      '--code-block-constant': 'var(--amber)',
+      '--code-block-focus': 'var(--acid)',
       '--code-block-padding': '1rem',
     },
     variants: [],
-    modifiers: [],
+    modifiers: ['.code-block-copy'],
     description:
-      'Monospace code surface with horizontal scrolling. Compose with .panel and an optional .labelbar caption. Give a focusable pre a name for keyboard scrolling.',
+      'Dark monospace code surface (in every theme) with horizontal scrolling and syntax colors. Compose with .panel and an optional .labelbar caption. Give a focusable pre a name for keyboard scrolling. .code-block-copy styles a copy button in the caption bar (keep the caption text in its own span that names the pre) or, as a direct child, in the code\'s top corner; copying needs app script: navigator.clipboard.writeText(pre.textContent), with aria-live="polite" on the button for the "Copied" label. Syntax colors apply to any Shiki (createCssVariablesTheme(), or theme: "css-variables" in Astro) or highlight.js (.hljs, no highlight.js theme CSS) block on the page, with or without the .code-block wrapper; the --code-block-* variables live on :root and can be overridden on any ancestor. Other highlighters need their token classes mapped to those variables.',
     usageExample:
       '<figure class="panel code-block"><figcaption class="labelbar" id="terminal-caption">Terminal</figcaption><pre role="region" aria-labelledby="terminal-caption" tabindex="0"><code>pnpm --filter null-kit test</code></pre></figure>',
   },
@@ -286,17 +294,17 @@ export const COMPONENTS: Component[] = [
     variants: [],
     modifiers: [],
     description:
-      'Centered empty view with an .empty-state-title, optional .empty-state-desc, and optional action. Combine with .panel for a border.',
+      'Centered empty view with an optional .empty-state-icon (aria-hidden, combine with .hatched for a pattern), an .empty-state-title, optional .empty-state-desc, and optional action. Combine with .panel for a border.',
     usageExample:
-      '<section class="panel empty-state"><h2 class="empty-state-title">No matching records</h2><p class="empty-state-desc">Try a different search term or remove a filter.</p></section>',
+      '<section class="panel empty-state"><span class="empty-state-icon" aria-hidden="true">∅</span><h2 class="empty-state-title">No matching records</h2><p class="empty-state-desc">Try a different search term or remove a filter.</p></section>',
   },
   {
     name: 'fab',
     baseClass: '.fab',
     cssVars: {
       '--fab-size': '56px',
-      '--fab-bg': 'var(--acid)',
-      '--fab-fg': 'var(--concrete-900)',
+      '--fab-bg': 'var(--color-primary)',
+      '--fab-fg': 'var(--color-primary-content)',
       '--fab-border': 'var(--rule-color, var(--concrete-900))',
       '--fab-shadow-color': 'var(--rule-color, var(--concrete-900))',
     },
@@ -350,13 +358,14 @@ export const COMPONENTS: Component[] = [
       '--filter-chip-bg': 'var(--color-base-100)',
       '--filter-chip-checked-bg': 'var(--color-primary)',
       '--filter-chip-checked-fg': 'var(--color-primary-content)',
+      '--filter-chip-shadow': 'var(--rule-color, var(--color-base-content))',
     },
     variants: [],
     modifiers: [],
     description:
-      'Selectable filter label. Wrap a native checkbox or radio and a text span. The visible chip follows the input’s checked, focused and disabled states.',
+      'Selectable filter label. Wrap a native checkbox or radio and a text span. The visible chip follows the input’s checked, focused and disabled states and lifts on hover. Put an optional .filter-chip-count inside the span for a result count.',
     usageExample:
-      '<label class="filter-chip"><input type="checkbox" name="status" value="live" checked><span>Live</span></label>',
+      '<label class="filter-chip"><input type="checkbox" name="status" value="failed" checked><span>Failed <span class="filter-chip-count">3</span></span></label>',
   },
   {
     name: 'form-field',
@@ -369,7 +378,7 @@ export const COMPONENTS: Component[] = [
     variants: [],
     modifiers: [],
     description:
-      'Stacks a .form-label, a native form control, and optional .form-hint and .form-error messages. Associate the label with for and id, and connect messages with aria-describedby.',
+      'Stacks a .form-label, a native form control, and optional .form-hint and .form-error messages. Associate the label with for and id, and connect messages with aria-describedby. Set aria-invalid="true" on any null-kit control to show its error border.',
     usageExample:
       '<div class="form-field"><label class="form-label" for="slug">Workspace slug</label><input class="input" type="text" id="slug" aria-describedby="slug-hint"><p class="form-hint" id="slug-hint">Use only lowercase letters, numbers, and hyphens.</p></div>',
   },
@@ -385,7 +394,7 @@ export const COMPONENTS: Component[] = [
     },
     variants: ['.input-success', '.input-error'],
     modifiers: [],
-    description: 'Text input field with a theme-aware keyboard focus outline.',
+    description: 'Text input field with a theme-aware keyboard focus outline. aria-invalid="true" applies the same style as .input-error.',
     usageExample: '<input type="text" class="input" placeholder="Enter value" />',
   },
   {
@@ -499,8 +508,8 @@ export const COMPONENTS: Component[] = [
     cssVars: {
       '--progress-bg': 'var(--color-base-100)',
       '--progress-border': 'var(--rule-color, var(--color-base-content))',
-      '--progress-fill-a': 'var(--concrete-900)',
-      '--progress-fill-b': 'var(--acid)',
+      '--progress-fill-a': 'var(--color-primary-content)',
+      '--progress-fill-b': 'var(--color-primary)',
     },
     variants: [
       '.progress-secondary',
@@ -519,11 +528,11 @@ export const COMPONENTS: Component[] = [
     cssVars: {
       '--radio-size': '1.25rem',
       '--radio-border': 'var(--rule-color, var(--color-base-content))',
-      '--radio-fill': 'var(--acid)',
+      '--radio-fill': 'var(--color-primary)',
     },
     variants: ['.radio-error', '.radio-success'],
     modifiers: [],
-    description: 'Custom radio button input.',
+    description: 'Custom radio button input. aria-invalid="true" or :user-invalid gives it an error border; .radio-error only colors the checked fill.',
     usageExample: '<input type="radio" class="radio" name="choice" />',
   },
   {
@@ -549,7 +558,7 @@ export const COMPONENTS: Component[] = [
     cssVars: {
       '--rating-size': '24px',
       '--rating-color': 'var(--rule-color, var(--color-base-content))',
-      '--rating-fill': 'var(--acid)',
+      '--rating-fill': 'var(--color-primary)',
     },
     variants: [
       '.rating-primary',
@@ -734,12 +743,12 @@ export const COMPONENTS: Component[] = [
       '--toggle-bg': 'transparent',
       '--toggle-border': 'var(--rule-color, var(--color-base-content))',
       '--toggle-thumb': 'var(--rule-color, var(--color-base-content))',
-      '--toggle-active-bg': 'var(--acid)',
-      '--toggle-active-thumb': 'var(--concrete-900)',
+      '--toggle-active-bg': 'var(--color-primary)',
+      '--toggle-active-thumb': 'var(--color-primary-content)',
     },
     variants: ['.toggle-error', '.toggle-success'],
     modifiers: [],
-    description: 'Toggle switch using checkbox input.',
+    description: 'Toggle switch using checkbox input. aria-invalid="true" or :user-invalid gives it an error border; .toggle-error only colors the on state.',
     usageExample: '<input type="checkbox" class="toggle" />',
   },
   {
@@ -761,7 +770,7 @@ export const COMPONENTS: Component[] = [
     ],
     modifiers: ['.tooltip-top', '.tooltip-bottom', '.tooltip-left', '.tooltip-right', '.tooltip-open'],
     description:
-      'CSS-only tooltip. Wrapper shows its data-tip text on hover and on keyboard focus inside. Plain text only; screen readers do not read it, so icon-only triggers need their own aria-label.',
+      'CSS-only tooltip. Wrapper shows its data-tip text on hover and on keyboard focus inside. Plain text only; screen readers do not read it, so icon-only triggers need their own aria-label, and extra tip text belongs in a hidden element referenced by aria-describedby.',
     usageExample:
       '<span class="tooltip" data-tip="COPY"><button class="btn btn-square" aria-label="Copy">⧉</button></span>',
   },

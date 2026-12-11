@@ -26,4 +26,4 @@ Square radio button on a native `<input type="radio">`. A filled block marks the
 |---|---|
 | `.radio` | Base radio |
 | `.radio-success` | Green when checked |
-| `.radio-error` | Blood when checked |
+| `.radio-error` | Blood when checked. For validation, set `aria-invalid="true"` instead: it marks the border, even when unchecked |

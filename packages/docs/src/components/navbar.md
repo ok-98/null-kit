@@ -38,4 +38,4 @@ Top bar with start, center and end slots and a 3px bottom rule.
 | `.navbar-center` | Middle slot |
 | `.navbar-end` | Right slot, takes half the free space |
 | `.navbar-inv` | Inverted colors |
-| `.navbar-primary` | Acid background |
+| `.navbar-primary` | Primary background |

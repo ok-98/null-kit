@@ -105,6 +105,6 @@ Because the order is reversed, the arrow keys move in the opposite direction to 
 | `.rating` | Container |
 | `.rating-item` | One square, on a radio input |
 | `.rating-xs` `-sm` `-lg` `-xl` | Sizes (default 24px) |
-| `.rating-primary` `-secondary` `-success` `-warning` `-error` `-info` | Fill color (default acid) |
+| `.rating-primary` `-secondary` `-success` `-warning` `-error` `-info` | Fill color (default primary) |
 
 Disabling any item dims the whole rating.

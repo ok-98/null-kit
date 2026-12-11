@@ -28,4 +28,4 @@ For an on/off setting that takes effect at once, add `role="switch"` so screen r
 |---|---|
 | `.toggle` | Base switch |
 | `.toggle-success` | Green when on |
-| `.toggle-error` | Blood when on |
+| `.toggle-error` | Blood when on. For validation, set `aria-invalid="true"` instead: it marks the border, even when off |

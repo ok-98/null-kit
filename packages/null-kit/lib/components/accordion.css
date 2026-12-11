@@ -78,32 +78,32 @@
 
   /* ---- Color variants ---- */
   .accordion-primary {
-    --accordion-border: var(--acid);
-    --accordion-hover-fg: var(--concrete-900);
+    --accordion-border: var(--color-primary);
+    --accordion-hover-fg: var(--color-primary-content);
   }
 
   .accordion-secondary {
-    --accordion-border: var(--magenta);
-    --accordion-hover-fg: var(--concrete-900);
+    --accordion-border: var(--color-secondary);
+    --accordion-hover-fg: var(--color-secondary-content);
   }
 
   .accordion-info {
-    --accordion-border: var(--cyan);
-    --accordion-hover-fg: var(--concrete-900);
+    --accordion-border: var(--color-info);
+    --accordion-hover-fg: var(--color-info-content);
   }
 
   .accordion-success {
-    --accordion-border: var(--green);
-    --accordion-hover-fg: var(--concrete-900);
+    --accordion-border: var(--color-success);
+    --accordion-hover-fg: var(--color-success-content);
   }
 
   .accordion-warning {
-    --accordion-border: var(--amber);
-    --accordion-hover-fg: var(--concrete-900);
+    --accordion-border: var(--color-warning);
+    --accordion-hover-fg: var(--color-warning-content);
   }
 
   .accordion-error {
-    --accordion-border: var(--blood);
-    --accordion-hover-fg: var(--concrete-900);
+    --accordion-border: var(--color-error);
+    --accordion-hover-fg: var(--color-error-content);
   }
 }

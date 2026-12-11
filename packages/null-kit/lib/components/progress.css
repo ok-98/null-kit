@@ -3,8 +3,8 @@
   .progress {
     --progress-bg: var(--color-base-100);
     --progress-border: var(--rule-color, var(--color-base-content));
-    --progress-fill-a: var(--concrete-900);
-    --progress-fill-b: var(--acid);
+    --progress-fill-a: var(--color-primary-content);
+    --progress-fill-b: var(--color-primary);
 
     appearance: none;
     -webkit-appearance: none;
@@ -71,11 +71,11 @@
   }
 
   /* ---- Variants ---- */
-  .progress-secondary { --progress-fill-b: var(--magenta); }
-  .progress-success   { --progress-fill-b: var(--green); }
-  .progress-error     { --progress-fill-b: var(--blood); }
-  .progress-warning   { --progress-fill-b: var(--amber); }
-  .progress-info      { --progress-fill-b: var(--cyan); }
+  .progress-secondary { --progress-fill-b: var(--color-secondary); }
+  .progress-success   { --progress-fill-b: var(--color-success); }
+  .progress-error     { --progress-fill-b: var(--color-error); }
+  .progress-warning   { --progress-fill-b: var(--color-warning); }
+  .progress-info      { --progress-fill-b: var(--color-info); }
 
   /* Dark: near-black stripe + border matches fill color */
   @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {

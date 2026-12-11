@@ -21,7 +21,7 @@ Give a form control a consistent label, hint, and validation message. Match the 
 
 ## Validation
 
-When validation fails, set `aria-invalid="true"` on the control and connect the error message. Use the control’s own error style where available.
+When validation fails, set `aria-invalid="true"` on the control and connect the error message. `.input`, `.select`, and `.file-input` show their error border from `aria-invalid` alone, so no extra class is needed.
 
 ```html demo
 <div class="form-field">

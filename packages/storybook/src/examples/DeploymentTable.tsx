@@ -76,7 +76,10 @@ export function DeploymentTable() {
                       setSelectedStatuses((current) => checked ? [...current, status] : current.filter((value) => value !== status))
                     }}
                   />
-                  <span>{status}</span>
+                  <span>
+                    {status}{' '}
+                    <span className="filter-chip-count">{deployments.filter((deployment) => deployment.status === status).length}</span>
+                  </span>
                 </label>
               ))}
             </div>

@@ -26,4 +26,4 @@ For `<select>`, use [Select](/components/select).
 |---|---|
 | `.input` | Base input or textarea |
 | `.input-success` | Success state, green border |
-| `.input-error` | Error state, blood border |
+| `.input-error` | Error state in the theme error color, like the other controls. `aria-invalid="true"` applies it too |

@@ -45,10 +45,10 @@
   .divider-end::after    { flex: 0 0 0; }
 
   /* ---- Color variants ---- */
-  .divider-primary   { --divider-color: var(--acid); }
-  .divider-secondary { --divider-color: var(--magenta); }
-  .divider-success   { --divider-color: var(--green); }
-  .divider-error     { --divider-color: var(--blood); }
-  .divider-info      { --divider-color: var(--cyan); }
-  .divider-warning   { --divider-color: var(--amber); }
+  .divider-primary   { --divider-color: var(--color-primary); }
+  .divider-secondary { --divider-color: var(--color-secondary); }
+  .divider-success   { --divider-color: var(--color-success); }
+  .divider-error     { --divider-color: var(--color-error); }
+  .divider-info      { --divider-color: var(--color-info); }
+  .divider-warning   { --divider-color: var(--color-warning); }
 }

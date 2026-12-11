@@ -36,15 +36,15 @@
   }
 
   .badge-warn {
-    --badge-bg: var(--amber);
-    --badge-fg: var(--concrete-900);
-    --badge-border: var(--amber);
+    --badge-bg: var(--color-warning);
+    --badge-fg: var(--color-warning-content);
+    --badge-border: var(--color-warning);
   }
 
   .badge-err {
-    --badge-bg: var(--blood);
-    --badge-fg: var(--concrete-900);
-    --badge-border: var(--blood);
+    --badge-bg: var(--color-error);
+    --badge-fg: var(--color-error-content);
+    --badge-border: var(--color-error);
   }
 
   .badge-off {
@@ -67,32 +67,32 @@
 
   /* ---- Semantic palette aliases ---- */
   .badge-success {
-    --badge-bg: var(--green);
-    --badge-fg: var(--concrete-900);
-    --badge-border: var(--green);
+    --badge-bg: var(--color-success);
+    --badge-fg: var(--color-success-content);
+    --badge-border: var(--color-success);
   }
 
   .badge-secondary {
-    --badge-bg: var(--magenta);
-    --badge-fg: var(--concrete-900);
-    --badge-border: var(--magenta);
+    --badge-bg: var(--color-secondary);
+    --badge-fg: var(--color-secondary-content);
+    --badge-border: var(--color-secondary);
   }
 
   .badge-error {
-    --badge-bg: var(--blood);
-    --badge-fg: var(--concrete-900);
-    --badge-border: var(--blood);
+    --badge-bg: var(--color-error);
+    --badge-fg: var(--color-error-content);
+    --badge-border: var(--color-error);
   }
 
   .badge-warning {
-    --badge-bg: var(--amber);
-    --badge-fg: var(--concrete-900);
-    --badge-border: var(--amber);
+    --badge-bg: var(--color-warning);
+    --badge-fg: var(--color-warning-content);
+    --badge-border: var(--color-warning);
   }
 
   .badge-info {
-    --badge-bg: var(--cyan);
-    --badge-fg: var(--concrete-900);
-    --badge-border: var(--cyan);
+    --badge-bg: var(--color-info);
+    --badge-fg: var(--color-info-content);
+    --badge-border: var(--color-info);
   }
 }

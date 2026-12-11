@@ -2,8 +2,8 @@
   /* ---- FAB: Floating Action Button ---- */
   .fab {
     --fab-size: 56px;
-    --fab-bg: var(--acid);
-    --fab-fg: var(--concrete-900);
+    --fab-bg: var(--color-primary);
+    --fab-fg: var(--color-primary-content);
     --fab-border: var(--rule-color, var(--concrete-900));
     --fab-shadow-color: var(--rule-color, var(--concrete-900));
 
@@ -42,23 +42,23 @@
 
   /* ---- Color variants ---- */
   .fab-secondary {
-    --fab-bg: var(--magenta);
-    --fab-fg: var(--concrete-900);
+    --fab-bg: var(--color-secondary);
+    --fab-fg: var(--color-secondary-content);
     --fab-border: var(--rule-color, var(--concrete-900));
     --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .fab-success {
-    --fab-bg: var(--green);
-    --fab-fg: var(--concrete-900);
+    --fab-bg: var(--color-success);
+    --fab-fg: var(--color-success-content);
     --fab-border: var(--rule-color, var(--concrete-900));
     --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .fab-error {
-    --fab-bg: var(--blood);
-    --fab-fg: var(--concrete-900);
-    --fab-border: var(--blood);
+    --fab-bg: var(--color-error);
+    --fab-fg: var(--color-error-content);
+    --fab-border: var(--color-error);
     --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
 

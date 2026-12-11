@@ -5,8 +5,8 @@
     --toggle-bg: transparent;
     --toggle-border: var(--rule-color, var(--color-base-content));
     --toggle-thumb: var(--rule-color, var(--color-base-content));
-    --toggle-active-bg: var(--acid);
-    --toggle-active-thumb: var(--concrete-900);
+    --toggle-active-bg: var(--color-primary);
+    --toggle-active-thumb: var(--color-primary-content);
 
     appearance: none;
     display: inline-block;
@@ -51,14 +51,19 @@
     cursor: not-allowed;
   }
 
+  /* Invalid marks the border: unlike .toggle-error it shows while unchecked */
+  .toggle:is([aria-invalid="true"], :user-invalid) {
+    --toggle-border: var(--color-error);
+  }
+
   .toggle-error {
-    --toggle-active-bg: var(--blood);
-    --toggle-active-thumb: var(--concrete-0);
+    --toggle-active-bg: var(--color-error);
+    --toggle-active-thumb: var(--color-error-content);
   }
 
   .toggle-success {
-    --toggle-active-bg: var(--green);
-    --toggle-active-thumb: var(--concrete-900);
+    --toggle-active-bg: var(--color-success);
+    --toggle-active-thumb: var(--color-success-content);
   }
 
   @media (forced-colors: active) {

@@ -2,7 +2,7 @@
   .radio {
     --radio-size: 1.25rem;
     --radio-border: var(--rule-color, var(--color-base-content));
-    --radio-fill: var(--acid);
+    --radio-fill: var(--color-primary);
 
     appearance: none;
     display: inline-block;
@@ -34,12 +34,17 @@
     cursor: not-allowed;
   }
 
+  /* Invalid marks the border: unlike .radio-error it shows while unchecked */
+  .radio:is([aria-invalid="true"], :user-invalid) {
+    --radio-border: var(--color-error);
+  }
+
   .radio-error {
-    --radio-fill: var(--blood);
+    --radio-fill: var(--color-error);
   }
 
   .radio-success {
-    --radio-fill: var(--green);
+    --radio-fill: var(--color-success);
   }
 
   @media (forced-colors: active) {

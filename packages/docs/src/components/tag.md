@@ -29,8 +29,8 @@ Uppercase monospace label. Used above inputs, beside stats.
 |---|---|
 | `.tag` | Default tag — border, transparent bg |
 | `.tag-inv` | Inverted — filled background |
-| `.tag-primary` | Acid fill |
-| `.tag-secondary` | Magenta fill |
+| `.tag-primary` | Primary fill |
+| `.tag-secondary` | Secondary fill |
 | `.tag-success` | Green fill |
 | `.tag-warning` | Amber fill |
 | `.tag-error` | Blood fill |

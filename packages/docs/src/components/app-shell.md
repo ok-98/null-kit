@@ -45,6 +45,8 @@ Use App Shell for a top bar, workspace navigation, and a main content area. The 
 </div>
 ```
 
+The sidebar sticks to the top of the viewport while the page scrolls, and long navigation scrolls inside it. If your header is sticky too, set `--app-shell-sticky-top` to its height so the sidebar stays below it.
+
 In your app, use `href="#shell-content"` for the [Skip Link](./skip-link). The example uses an explicit frame URL because the demo runs inside an iframe. Open the Drawer with the button command shown above or call `dialog.showModal()` from your app.
 
 | Class | Description |

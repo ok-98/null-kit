@@ -205,6 +205,33 @@ for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () =
     assert.equal(await computed(button, 'color'), 'rgb(255, 255, 255)')
   })
 
+  test(`${name} CSS colors checked controls and secondary variants from the theme`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <style>input { transition: none }</style>
+      <section style="--color-primary: #123456; --color-primary-content: #ffffff; --color-secondary: #654321; --color-secondary-content: #eeeeee; --color-success: #224466; --color-error: #662244; --color-error-content: #ffffff">
+        <input type="checkbox" class="checkbox" aria-label="Checkbox" checked>
+        <input type="radio" class="radio" aria-label="Radio" checked>
+        <input type="checkbox" class="toggle" aria-label="Toggle" checked>
+        <span class="tag tag-secondary">Secondary</span>
+        <span class="tag tag-success">Success</span>
+        <span class="tooltip tooltip-open tooltip-error" data-tip="Tip text"><button>Deploy</button></span>
+      </section>
+    `)
+    const pseudo = (name, property) => page.getByRole(name === 'Radio' ? 'radio' : 'checkbox', { name })
+      .evaluate((element, property) => element.ownerDocument.defaultView.getComputedStyle(element, '::after')[property], property)
+
+    assert.equal(await computed(page.getByRole('checkbox', { name: 'Checkbox' }), 'background-color'), 'rgb(18, 52, 86)')
+    assert.equal(await pseudo('Checkbox', 'backgroundColor'), 'rgb(255, 255, 255)')
+    assert.equal(await pseudo('Radio', 'backgroundColor'), 'rgb(18, 52, 86)')
+    assert.equal(await computed(page.getByRole('checkbox', { name: 'Toggle' }), 'background-color'), 'rgb(18, 52, 86)')
+    assert.equal(await computed(page.getByText('Secondary'), 'background-color'), 'rgb(101, 67, 33)')
+    assert.equal(await computed(page.getByText('Secondary'), 'color'), 'rgb(238, 238, 238)')
+    assert.equal(await computed(page.getByText('Success'), 'background-color'), 'rgb(34, 68, 102)')
+    const tip = page.locator('.tooltip')
+    assert.equal(await tip.evaluate((element) => element.ownerDocument.defaultView.getComputedStyle(element, '::before').backgroundColor), 'rgb(102, 34, 68)')
+    assert.doesNotMatch(await tip.ariaSnapshot(), /Tip text/)
+  })
+
   test(`${name} CSS switches shell navigation and lets the skip link focus main content`, async (t) => {
     const page = await openPage(t, getCss(), `
       <div class="app-shell" style="inline-size: 30rem">
@@ -251,10 +278,92 @@ for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () =
     assert.equal(await menuButton.isHidden(), true)
     assert.ok((await main.boundingBox()).x > (await sidebar.boundingBox()).x)
 
+    await main.evaluate((element) => { element.style.blockSize = '3000px' })
+    const root = page.locator('html')
+    await root.evaluate((element) => element.ownerDocument.defaultView.scrollTo(0, 1500))
+    const stuck = await sidebar.boundingBox()
+    assert.equal(stuck.y, 0)
+    assert.ok(stuck.height <= 600)
+    await main.evaluate((element) => { element.style.blockSize = '' })
+    await root.evaluate((element) => element.ownerDocument.defaultView.scrollTo(0, 0))
+
     await shell.evaluate((element) => { element.style.inlineSize = '20rem' })
     const title = await page.getByRole('heading', { name: 'Deployments' }).boundingBox()
     const actions = await page.locator('.page-header-actions').boundingBox()
     assert.ok(actions.y >= title.y + title.height)
+  })
+
+  test(`${name} CSS keeps code blocks dark and colors Shiki and highlight.js tokens`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <div class="panel code-block">
+        <pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" aria-label="Shiki"><code><span id="shiki-keyword" style="color:var(--shiki-token-keyword)">import</span></code></pre>
+      </div>
+      <div class="panel code-block">
+        <pre tabindex="0" aria-label="highlight.js"><code id="wrapped-hljs" class="hljs"><span id="hljs-keyword" class="hljs-keyword">import</span> <span id="hljs-function" class="hljs-title function_">run</span></code></pre>
+      </div>
+      <section style="--code-block-keyword: #123456">
+        <pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" aria-label="Bare Shiki"><code><span id="bare-shiki-keyword" style="color:var(--shiki-token-keyword)">import</span></code></pre>
+      </section>
+      <pre><code id="bare-hljs" class="hljs"><span class="hljs-string">'null-kit'</span></code></pre>
+    `, { colorScheme: 'light' })
+    const shiki = page.getByLabel('Shiki', { exact: true })
+    const bareHljs = page.locator('#bare-hljs')
+
+    assert.equal(await computed(page.getByLabel('Bare Shiki'), 'background-color'), 'rgb(6, 6, 5)')
+    assert.equal(await computed(page.locator('#bare-shiki-keyword'), 'color'), 'rgb(18, 52, 86)')
+    assert.equal(await computed(bareHljs, 'background-color'), 'rgb(6, 6, 5)')
+    assert.equal(await computed(bareHljs, 'padding-top'), '16px')
+    assert.equal(await computed(page.locator('#bare-hljs > span'), 'color'), 'rgb(0, 255, 136)')
+    assert.equal(await computed(page.locator('#wrapped-hljs'), 'padding-top'), '0px')
+
+    assert.equal(await computed(shiki, 'background-color'), 'rgb(6, 6, 5)')
+    assert.equal(await computed(shiki, 'color'), 'rgb(242, 242, 238)')
+    assert.equal(await computed(page.locator('#shiki-keyword'), 'color'), 'rgb(255, 0, 168)')
+    assert.equal(await computed(page.locator('#hljs-keyword'), 'color'), 'rgb(255, 0, 168)')
+    assert.equal(await computed(page.locator('#hljs-function'), 'color'), 'rgb(0, 240, 255)')
+    await shiki.focus()
+    assert.equal(await computed(shiki, 'outline-color'), 'rgb(198, 255, 0)')
+  })
+
+  test(`${name} CSS places code block copy buttons in the caption bar or the code's corner`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <figure class="panel code-block" style="inline-size: 320px">
+        <figcaption class="labelbar"><span id="caption">Install</span><button class="code-block-copy" type="button">Copy</button></figcaption>
+        <pre tabindex="0" role="region" aria-labelledby="caption"><code>pnpm add null-kit</code></pre>
+      </figure>
+      <div class="panel code-block" style="inline-size: 320px">
+        <button class="code-block-copy" type="button" aria-label="Copy build command">Copy</button>
+        <pre tabindex="0" role="region" aria-label="Build command"><code>pnpm build</code></pre>
+      </div>
+    `, { colorScheme: 'light' })
+    const bar = await page.locator('.labelbar').boundingBox()
+    const barButton = await page.getByRole('button', { name: 'Copy', exact: true }).boundingBox()
+    const code = await page.getByRole('region', { name: 'Build command' }).boundingBox()
+    const cornerButton = await page.getByRole('button', { name: 'Copy build command' }).boundingBox()
+
+    assert.equal(await page.getByRole('region', { name: 'Install' }).count(), 1)
+    assert.ok(barButton.y >= bar.y && barButton.y + barButton.height <= bar.y + bar.height)
+    assert.ok(bar.x + bar.width - (barButton.x + barButton.width) < 16)
+    assert.ok(cornerButton.y < code.y + 16)
+    assert.ok(code.x + code.width - (cornerButton.x + cornerButton.width) < 16)
+  })
+
+  test(`${name} CSS marks every invalid control without an error class`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <input class="input" aria-label="Query" aria-invalid="true">
+      <style>input { transition: none }</style>
+      <input class="checkbox" type="checkbox" aria-label="Terms" aria-invalid="true">
+      <input class="radio" type="radio" aria-label="Plan" aria-invalid="true">
+      <input class="toggle" type="checkbox" aria-label="Alerts" aria-invalid="true">
+      <input class="checkbox" type="checkbox" aria-label="Valid" checked>
+    `, { colorScheme: 'light' })
+    const border = (label) => computed(page.getByLabel(label, { exact: true }), 'border-top-color')
+
+    for (const label of ['Query', 'Terms', 'Plan', 'Alerts']) assert.equal(await border(label), 'rgb(255, 42, 0)', label)
+    assert.equal(await border('Valid'), 'rgb(0, 0, 0)')
+
+    const dark = await openPage(t, getCss(), '<input class="input" aria-label="Query" aria-invalid="true" style="transition: none">', { colorScheme: 'dark' })
+    assert.equal(await computed(dark.getByLabel('Query'), 'color'), 'rgb(255, 42, 0)')
   })
 
   test(`${name} CSS keeps native filter chips operable and follows the header sort state`, async (t) => {
@@ -278,6 +387,8 @@ for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () =
     assert.equal(await computed(chipLabel, 'background-color'), 'rgb(198, 255, 0)')
     await chipLabel.click()
     assert.equal(await chip.isChecked(), false)
+    await chipLabel.hover()
+    assert.notEqual(await computed(chipLabel, 'transform'), 'none')
 
     assert.equal(await computed(sortButton, 'visibility', '::before'), 'visible')
     assert.equal(await computed(sortButton, 'visibility', '::after'), 'visible')

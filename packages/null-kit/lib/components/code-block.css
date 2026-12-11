@@ -1,10 +1,63 @@
 @layer null-kit.components {
-  .code-block {
-    --code-block-bg: var(--color-base-100);
-    --code-block-fg: var(--color-base-content);
+  /* On :root rather than .code-block, so highlighted blocks without the wrapper
+     use them too, and an override on any ancestor reaches every block inside it.
+     A dark terminal in every theme, so the accent colors keep their contrast. */
+  :root {
+    --code-block-bg: var(--concrete-800);
+    --code-block-fg: var(--concrete-0);
+    --code-block-comment: var(--concrete-200);
+    --code-block-punctuation: var(--concrete-100);
+    --code-block-keyword: var(--magenta);
+    --code-block-string: var(--green);
+    --code-block-function: var(--cyan);
+    --code-block-constant: var(--amber);
+    --code-block-focus: var(--acid);
     --code-block-padding: 1rem;
+  }
 
+  .code-block {
+    position: relative;
     min-inline-size: 0;
+  }
+
+  /* Styling only: copying needs a few lines of script (see the docs) */
+  .code-block-copy {
+    padding: 2px 8px;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: inherit;
+    background: transparent;
+    border: 2px solid currentColor;
+    cursor: pointer;
+    transition: transform 100ms, box-shadow 100ms;
+  }
+
+  .code-block-copy:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 0 currentColor;
+  }
+
+  .code-block-copy:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .code-block-copy:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Without a caption bar, the button sits in the code's top corner */
+  .code-block > .code-block-copy {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    color: var(--code-block-fg);
+    background-color: var(--code-block-bg);
   }
 
   .code-block > pre {
@@ -18,14 +71,67 @@
     white-space: pre;
     color: var(--code-block-fg);
     background-color: var(--code-block-bg);
+    color-scheme: dark;
   }
 
   .code-block > pre > code {
     font: inherit;
   }
 
-  .code-block > pre:focus-visible {
-    outline: 2px solid var(--focus-ring, var(--color-base-content));
+  /* Highlighted blocks outside a .code-block get the same surface.
+     Zero specificity, so a framework's own code styles still win. */
+  :where(.shiki:not(.code-block > pre), .hljs:not(.code-block .hljs)) {
+    display: block;
+    padding: var(--code-block-padding);
+    overflow-x: auto;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--code-block-fg);
+    background-color: var(--code-block-bg);
+    color-scheme: dark;
+  }
+
+  .code-block > pre:focus-visible,
+  .shiki:focus-visible {
+    outline: 2px solid var(--code-block-focus);
     outline-offset: -3px;
+  }
+
+  /* Shiki's css-variables theme (createCssVariablesTheme) reads these. Declared on
+     the block itself so they pick up --code-block-* overrides from its ancestors. */
+  .shiki {
+    --shiki-foreground: var(--code-block-fg);
+    --shiki-background: var(--code-block-bg);
+    --shiki-token-comment: var(--code-block-comment);
+    --shiki-token-punctuation: var(--code-block-punctuation);
+    --shiki-token-keyword: var(--code-block-keyword);
+    --shiki-token-string: var(--code-block-string);
+    --shiki-token-string-expression: var(--code-block-string);
+    --shiki-token-function: var(--code-block-function);
+    --shiki-token-link: var(--code-block-function);
+    --shiki-token-constant: var(--code-block-constant);
+    --shiki-token-parameter: var(--code-block-fg);
+  }
+
+  /* highlight.js classes; any other token keeps the foreground color */
+  .hljs-keyword {
+    color: var(--code-block-keyword);
+  }
+
+  .hljs-string {
+    color: var(--code-block-string);
+  }
+
+  :is(.hljs-title, .hljs-built_in) {
+    color: var(--code-block-function);
+  }
+
+  :is(.hljs-number, .hljs-literal) {
+    color: var(--code-block-constant);
+  }
+
+  .hljs-comment {
+    color: var(--code-block-comment);
   }
 }

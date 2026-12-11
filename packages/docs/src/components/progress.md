@@ -1,6 +1,6 @@
 # Progress
 
-Native `<progress>` with a hatched diagonal fill. Hard edges. Acid by default.
+Native `<progress>` with a hatched diagonal fill. Hard edges. Primary color by default.
 
 ## Usage
 
@@ -37,8 +37,8 @@ Leave out `value` when the amount is unknown. The track shows etched diagonal li
 
 | Class | Description |
 |---|---|
-| `.progress` | Base bar on a native `<progress>`; acid fill |
-| `.progress-secondary` | Magenta fill |
+| `.progress` | Base bar on a native `<progress>`; primary fill |
+| `.progress-secondary` | Secondary fill |
 | `.progress-success` | Green fill |
 | `.progress-warning` | Amber fill |
 | `.progress-error` | Blood fill; use for critical levels |

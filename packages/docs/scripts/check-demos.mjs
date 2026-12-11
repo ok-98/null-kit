@@ -30,6 +30,8 @@ for (const file of markdownFiles(fileURLToPath(docs))) {
 
 // Legacy aliases kept only for compatibility; the docs don't show them.
 const legacy = (dir, name) => /-(mag|warn|err)$/.test(name) || (dir === 'components' && /-acid$/.test(name))
+// highlight.js adds its classes when the demo's script runs, so they aren't in the markup
+const runtime = (name) => /^hljs(-|$)/.test(name)
 
 const missing = []
 for (const dir of ['components', 'utilities']) {
@@ -41,7 +43,7 @@ for (const dir of ['components', 'utilities']) {
       .replace(/@layer[^{;]*/g, '') // layer names like null-kit.components
     const classes = new Set([...css.matchAll(/\.([a-z][a-z0-9-]*[a-z0-9])(?=[\s.:,{>[)~+])/g)].map((m) => m[1]))
     for (const name of classes) {
-      if (!legacy(dir, name) && !demoClasses.has(name)) missing.push(`${dir}/${file}: .${name}`)
+      if (!legacy(dir, name) && !runtime(name) && !demoClasses.has(name)) missing.push(`${dir}/${file}: .${name}`)
     }
   }
 }

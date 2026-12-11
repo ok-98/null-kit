@@ -12,7 +12,7 @@
   .rating-item {
     --rating-size: 24px;
     --rating-color: var(--rule-color, var(--color-base-content));
-    --rating-fill: var(--acid);
+    --rating-fill: var(--color-primary);
 
     appearance: none;
     -webkit-appearance: none;
@@ -57,12 +57,12 @@
   .rating-xl .rating-item { --rating-size: 40px; }
 
   /* ---- Color variants ---- */
-  .rating-primary   .rating-item { --rating-fill: var(--acid); }
-  .rating-secondary .rating-item { --rating-fill: var(--magenta); }
-  .rating-success   .rating-item { --rating-fill: var(--green); }
-  .rating-error     .rating-item { --rating-fill: var(--blood); }
-  .rating-info      .rating-item { --rating-fill: var(--cyan); }
-  .rating-warning   .rating-item { --rating-fill: var(--amber); }
+  .rating-primary   .rating-item { --rating-fill: var(--color-primary); }
+  .rating-secondary .rating-item { --rating-fill: var(--color-secondary); }
+  .rating-success   .rating-item { --rating-fill: var(--color-success); }
+  .rating-error     .rating-item { --rating-fill: var(--color-error); }
+  .rating-info      .rating-item { --rating-fill: var(--color-info); }
+  .rating-warning   .rating-item { --rating-fill: var(--color-warning); }
 
   @media (forced-colors: active) {
     .rating .rating-item:checked,

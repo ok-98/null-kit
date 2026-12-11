@@ -1,6 +1,6 @@
 # Checkbox
 
-Square checkbox on a native `<input type="checkbox">`. 3px border, acid fill when checked.
+Square checkbox on a native `<input type="checkbox">`. 3px border, primary-color fill when checked.
 
 ## Usage
 
@@ -26,4 +26,4 @@ Square checkbox on a native `<input type="checkbox">`. 3px border, acid fill whe
 |---|---|
 | `.checkbox` | Base checkbox |
 | `.checkbox-success` | Green fill when checked |
-| `.checkbox-error` | Blood fill when checked |
+| `.checkbox-error` | Blood fill when checked. For validation, set `aria-invalid="true"` instead: it marks the border, even when unchecked |

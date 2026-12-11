@@ -20,6 +20,8 @@
 
   .tooltip::before {
     content: attr(data-tip);
+    /* Empty alt text: some screen readers read generated text and some don't, so none do */
+    content: attr(data-tip) / "";
     position: absolute;
     z-index: 10;
     width: max-content;
@@ -92,11 +94,11 @@
   }
 
   /* ---- Color variants ---- */
-  .tooltip-primary   { --tooltip-bg: var(--acid);    --tooltip-fg: var(--concrete-900); }
-  .tooltip-secondary { --tooltip-bg: var(--magenta); --tooltip-fg: var(--concrete-900); }
-  .tooltip-accent    { --tooltip-bg: var(--cyan);    --tooltip-fg: var(--concrete-900); }
-  .tooltip-info      { --tooltip-bg: var(--cyan);    --tooltip-fg: var(--concrete-900); }
-  .tooltip-success   { --tooltip-bg: var(--green);   --tooltip-fg: var(--concrete-900); }
-  .tooltip-warning   { --tooltip-bg: var(--amber);   --tooltip-fg: var(--concrete-900); }
-  .tooltip-error     { --tooltip-bg: var(--blood);   --tooltip-fg: var(--concrete-0); }
+  .tooltip-primary   { --tooltip-bg: var(--color-primary);    --tooltip-fg: var(--color-primary-content); }
+  .tooltip-secondary { --tooltip-bg: var(--color-secondary); --tooltip-fg: var(--color-secondary-content); }
+  .tooltip-accent    { --tooltip-bg: var(--color-accent);    --tooltip-fg: var(--color-accent-content); }
+  .tooltip-info      { --tooltip-bg: var(--color-info);    --tooltip-fg: var(--color-info-content); }
+  .tooltip-success   { --tooltip-bg: var(--color-success);   --tooltip-fg: var(--color-success-content); }
+  .tooltip-warning   { --tooltip-bg: var(--color-warning);   --tooltip-fg: var(--color-warning-content); }
+  .tooltip-error     { --tooltip-bg: var(--color-error);   --tooltip-fg: var(--color-error-content); }
 }

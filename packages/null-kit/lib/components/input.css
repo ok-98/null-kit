@@ -46,17 +46,18 @@
 
   /* Success state */
   .input-success {
-    --input-border: var(--green);
-    --input-focus-shadow: inset 0 0 0 3px var(--green), 0 0 24px 0 color-mix(in oklch, var(--green), transparent 60%);
-    background-color: color-mix(in oklab, var(--green) 10%, var(--color-base-100));
+    --input-border: var(--color-success);
+    --input-focus-shadow: inset 0 0 0 3px var(--color-success), 0 0 24px 0 color-mix(in oklch, var(--color-success), transparent 60%);
+    background-color: color-mix(in oklab, var(--color-success) 10%, var(--color-base-100));
   }
 
   /* Error state */
   .input-err,
-  .input-error {
-    --input-border: var(--magenta);
-    --input-focus-shadow: inset 0 0 0 3px var(--magenta), 0 0 24px 0 color-mix(in oklch, var(--magenta), transparent 60%);
-    background-color: color-mix(in oklab, var(--magenta) 12%, var(--color-base-100));
+  .input-error,
+  .input[aria-invalid="true"] {
+    --input-border: var(--color-error);
+    --input-focus-shadow: inset 0 0 0 3px var(--color-error), 0 0 24px 0 color-mix(in oklch, var(--color-error), transparent 60%);
+    background-color: color-mix(in oklab, var(--color-error) 12%, var(--color-base-100));
   }
 
   /* Dark overrides — text becomes acid */
@@ -80,10 +81,23 @@
 
   @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
     :scope .input-err,
-    :scope .input-error {
-      --input-fg: var(--magenta);
-      --input-border: var(--magenta);
-      background-color: color-mix(in oklab, var(--magenta) 14%, var(--concrete-800));
+    :scope .input-error,
+    :scope .input[aria-invalid="true"] {
+      --input-fg: var(--color-error);
+      --input-border: var(--color-error);
+      background-color: color-mix(in oklab, var(--color-error) 14%, var(--concrete-800));
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+      :scope .input-err,
+      :scope .input-error,
+      :scope .input[aria-invalid="true"] {
+        --input-fg: var(--color-error);
+        --input-border: var(--color-error);
+        background-color: color-mix(in oklab, var(--color-error) 14%, var(--concrete-800));
+      }
     }
   }
 }

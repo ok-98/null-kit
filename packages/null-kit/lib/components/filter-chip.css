@@ -4,6 +4,7 @@
     --filter-chip-bg: var(--color-base-100);
     --filter-chip-checked-bg: var(--color-primary);
     --filter-chip-checked-fg: var(--color-primary-content);
+    --filter-chip-shadow: var(--rule-color, var(--color-base-content));
 
     position: relative;
     max-inline-size: 100%;
@@ -39,6 +40,25 @@
     background-color: var(--filter-chip-bg);
     border: 3px solid var(--filter-chip-border);
     cursor: pointer;
+    transition: transform 100ms, box-shadow 100ms;
+  }
+
+  .filter-chip > input:enabled + span:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 var(--filter-chip-shadow);
+  }
+
+  .filter-chip > input:enabled + span:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .filter-chip .filter-chip-count {
+    min-inline-size: 1.5em;
+    padding-inline: 0.25rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    border: 2px solid currentColor;
   }
 
   .filter-chip > span::before {

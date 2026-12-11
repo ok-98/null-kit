@@ -152,8 +152,8 @@
 
   /* active/selected item */
   .dropdown-item-active {
-    background-color: var(--acid);
-    color: var(--concrete-900);
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
   }
 
   /* divider */

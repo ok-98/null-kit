@@ -3,7 +3,7 @@
     --checkbox-size: 1.25rem;
     --checkbox-bg: transparent;
     --checkbox-border: var(--rule-color, var(--color-base-content));
-    --checkbox-check: var(--concrete-900);
+    --checkbox-check: var(--color-primary-content);
 
     appearance: none;
     display: inline-block;
@@ -19,13 +19,17 @@
   }
 
   .checkbox:checked {
-    --checkbox-bg: var(--acid);
+    --checkbox-bg: var(--color-primary);
     --checkbox-border: var(--rule-color, var(--color-base-content));
-    /* %23000 = --concrete-900 (#000000); CSS vars can't interpolate into SVG data URIs */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='2,8 6,12 14,4 12,2 6,8 4,6' fill='%23000'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 75%;
+  }
+
+  /* A mask, so the tick takes --checkbox-check (an SVG data URI can't read CSS vars) */
+  .checkbox:checked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--checkbox-check);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpolygon points='2,8 6,12 14,4 12,2 6,8 4,6'/%3E%3C/svg%3E") center / 75% no-repeat;
   }
 
   .checkbox:focus-visible {
@@ -38,11 +42,26 @@
     cursor: not-allowed;
   }
 
+  /* Invalid marks the border: unlike .checkbox-error it shows while unchecked */
+  .checkbox:is([aria-invalid="true"], :user-invalid) {
+    --checkbox-border: var(--color-error);
+  }
+
   .checkbox-error:checked {
-    --checkbox-bg: var(--blood);
+    --checkbox-bg: var(--color-error);
+    --checkbox-check: var(--color-error-content);
   }
 
   .checkbox-success:checked {
-    --checkbox-bg: var(--green);
+    --checkbox-bg: var(--color-success);
+    --checkbox-check: var(--color-success-content);
+  }
+
+  /* Forced colors would repaint the tick with the background color */
+  @media (forced-colors: active) {
+    .checkbox:checked::after {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
   }
 }

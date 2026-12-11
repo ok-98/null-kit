@@ -65,28 +65,28 @@
 
   /* ---- Status variants ---- */
   .alert-success {
-    --alert-icon-bg: var(--green);
-    --alert-icon-fg: var(--concrete-900);
+    --alert-icon-bg: var(--color-success);
+    --alert-icon-fg: var(--color-success-content);
   }
 
   .alert-warning {
-    --alert-icon-bg: var(--amber);
-    --alert-icon-fg: var(--concrete-900);
+    --alert-icon-bg: var(--color-warning);
+    --alert-icon-fg: var(--color-warning-content);
   }
 
   .alert-error {
-    --alert-icon-bg: var(--blood);
-    --alert-icon-fg: var(--concrete-900);
+    --alert-icon-bg: var(--color-error);
+    --alert-icon-fg: var(--color-error-content);
   }
 
   .alert-info {
-    --alert-icon-bg: var(--cyan);
-    --alert-icon-fg: var(--concrete-900);
+    --alert-icon-bg: var(--color-info);
+    --alert-icon-fg: var(--color-info-content);
   }
 
   .alert-secondary {
-    --alert-icon-bg: var(--magenta);
-    --alert-icon-fg: var(--concrete-900);
+    --alert-icon-bg: var(--color-secondary);
+    --alert-icon-fg: var(--color-secondary-content);
   }
 
   /* Dark: desc text lighter + border matches icon bg per variant */
@@ -94,11 +94,11 @@
     :scope .alert-desc {
       color: var(--concrete-100);
     }
-    :scope .alert-success  { --alert-border: var(--green); }
-    :scope .alert-warning  { --alert-border: var(--amber); }
-    :scope .alert-error    { --alert-border: var(--blood); }
-    :scope .alert-info     { --alert-border: var(--cyan); }
-    :scope .alert-secondary { --alert-border: var(--magenta); }
+    :scope .alert-success  { --alert-border: var(--color-success); }
+    :scope .alert-warning  { --alert-border: var(--color-warning); }
+    :scope .alert-error    { --alert-border: var(--color-error); }
+    :scope .alert-info     { --alert-border: var(--color-info); }
+    :scope .alert-secondary { --alert-border: var(--color-secondary); }
   }
 
   @media (prefers-color-scheme: dark) {
@@ -106,11 +106,11 @@
       :scope .alert-desc {
         color: var(--concrete-100);
       }
-      :scope .alert-success   { --alert-border: var(--green); }
-      :scope .alert-warning   { --alert-border: var(--amber); }
-      :scope .alert-error     { --alert-border: var(--blood); }
-      :scope .alert-info      { --alert-border: var(--cyan); }
-      :scope .alert-secondary { --alert-border: var(--magenta); }
+      :scope .alert-success   { --alert-border: var(--color-success); }
+      :scope .alert-warning   { --alert-border: var(--color-warning); }
+      :scope .alert-error     { --alert-border: var(--color-error); }
+      :scope .alert-info      { --alert-border: var(--color-info); }
+      :scope .alert-secondary { --alert-border: var(--color-secondary); }
     }
   }
 }

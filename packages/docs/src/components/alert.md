@@ -42,7 +42,7 @@ The alert is a three-column grid: a 48px icon cell, the body, and a 48px close b
 | `.alert-warning` | Amber | Caution, degraded state |
 | `.alert-error` | Blood | Failure, critical state |
 | `.alert-info` | Cyan | Informational, neutral |
-| `.alert-secondary` | Magenta | Secondary notices |
+| `.alert-secondary` | Secondary (magenta by default) | Secondary notices |
 | `.alert-icon` | — | 48px icon cell, filled with the variant color |
 | `.alert-body` | — | Content cell |
 | `.alert-title` | — | Uppercase heading line |

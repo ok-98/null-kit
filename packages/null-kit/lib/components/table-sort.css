@@ -45,8 +45,8 @@
     transform: translateY(-1px) rotate(225deg);
   }
 
-  th[aria-sort="ascending"] > .table-sort::after,
-  th[aria-sort="descending"] > .table-sort::before {
+  [aria-sort="ascending"] > .table-sort::after,
+  [aria-sort="descending"] > .table-sort::before {
     visibility: hidden;
   }
 
@@ -54,6 +54,7 @@
     text-decoration: underline;
   }
 
+  /* currentColor, not --focus-ring: a light .tbl head is black, so a black ring would vanish */
   .table-sort:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;

@@ -232,7 +232,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Tag + Cap | `lib/components/tag.css` | `.tag` `-inv` `-primary` `-secondary` `-success` `-warning` `-error` `-info` · `.cap` | stable |
 | Input | `lib/components/input.css` | `.input` `-success` `-error` | stable |
 | Form Field | `lib/components/form-field.css` | `.form-field` `.form-label` `.form-hint` `.form-error` | stable |
-| Filter Chips | `lib/components/filter-chip.css` | `.filter-chip` | stable |
+| Filter Chips | `lib/components/filter-chip.css` | `.filter-chip` `.filter-chip-count` | stable |
 | Fieldset | `lib/components/fieldset.css` | `.fieldset` | stable |
 | File Input | `lib/components/file-input.css` | `.file-input` | stable |
 | Range | `lib/components/range.css` | `.range` | stable |
@@ -245,8 +245,8 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Progress | `lib/components/progress.css` | `.progress` `-secondary` `-success` `-error` `-warning` `-info` | stable |
 | Drawer | `lib/components/drawer.css` | `.drawer` `.drawer-end` with `.modal` | stable |
 | Meter | `lib/components/meter.css` | `.meter` | stable |
-| Terminal Code Block | `lib/components/code-block.css` | `.code-block` | stable |
-| Empty State | `lib/components/empty-state.css` | `.empty-state` `.empty-state-title` `.empty-state-desc` | stable |
+| Terminal Code Block | `lib/components/code-block.css` | `.code-block` `.code-block-copy` (dark in every theme; copy needs app JS). Syntax color vars live on `:root` and color any Shiki `css-variables` or `.hljs` block, wrapper or not | stable |
+| Empty State | `lib/components/empty-state.css` | `.empty-state` `.empty-state-icon` `.empty-state-title` `.empty-state-desc` | stable |
 | Table | `lib/components/table.css` | `.tbl` | stable |
 | Table Toolbar | `lib/components/table-toolbar.css` | `.table-toolbar` `.table-toolbar-controls` `.table-toolbar-actions` | stable |
 | Sortable Headers | `lib/components/table-sort.css` | `.table-sort` | stable |
