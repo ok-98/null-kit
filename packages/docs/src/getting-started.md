@@ -2,6 +2,8 @@
 
 ## Install
 
+The Tailwind plugin supports Node.js 20.x, 22.x, and 24 or later.
+
 ```bash
 pnpm add null-kit
 ```

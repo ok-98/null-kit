@@ -43,7 +43,7 @@ async function compilePlugins(): Promise<void> {
     outdir: ROOT,
     format: "esm",
     platform: "node",
-    target: "node18",
+    target: "node20",
     external: ["tailwindcss", "tailwindcss/plugin", "postcss", "postcss-js"],
     bundle: true,
   })

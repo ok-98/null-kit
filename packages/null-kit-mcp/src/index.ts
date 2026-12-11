@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 
+import { version } from '../package.json'
 import { registerResources } from './resources.js'
 import { registerTools } from './tools.js'
 
@@ -12,7 +13,7 @@ const INSTRUCTIONS = `null-kit is a CSS-only Tailwind v4 plugin (brutalist: zero
 - Themes: data-theme="light" | "dark" on <html> or on any element to scope a theme to that subtree.
 - Never add border radius.`
 
-const server = new McpServer({ name: 'null-kit', version: '0.0.1' }, { instructions: INSTRUCTIONS })
+const server = new McpServer({ name: 'null-kit', version }, { instructions: INSTRUCTIONS })
 
 registerResources(server)
 registerTools(server)

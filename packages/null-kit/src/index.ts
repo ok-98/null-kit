@@ -113,9 +113,9 @@ export default plugin.withOptions<NullKitOptions>(
       }
 
       const prefersEntry = themeEntries.find((e) => e.isPrefersDark)
-      const darkEntry = prefersEntry ?? themeEntries.find((e) => !e.isDefault) ?? themeEntries[1]
-      if (darkEntry) {
-        const theme = `[data-theme="${darkEntry.name}"]`
+      if (themeEntries.length) {
+        const darkName = prefersEntry && prefersEntry.name !== "light" ? prefersEntry.name : "dark"
+        const theme = `[data-theme="${darkName}"]`
         const boundary = `[data-theme]:not(${theme})`
         const darkMode = "--null-kit-dark-mode"
         // The selector covers theme roots and uninterrupted dark sections.
@@ -128,13 +128,20 @@ export default plugin.withOptions<NullKitOptions>(
           `&:where(${theme}, ${theme} :not(${boundary}, ${theme} ${boundary} *))`,
           `@container style(${darkMode}: 1) { &:not(:where([data-theme])) }`,
         ]
-        if (prefersEntry) {
+        const defaultDark = themeEntries.some((entry) => entry.isDefault && entry.name === darkName)
+        const systemDark = prefersEntry ? prefersEntry.name === darkName : defaultDark
+        if (defaultDark || systemDark) {
           const systemRoot = ":root:not([data-theme])"
-          const darkMedia = "@media (prefers-color-scheme: dark)"
-          addBase({ [darkMedia]: { [`:where(${systemRoot})`]: { [darkMode]: "1" } } })
-          variants.push(
-            `${darkMedia} { &:where(${systemRoot}, ${systemRoot} :not([data-theme], [data-theme] *)) }`,
-          )
+          const rootState = { [`:where(${systemRoot})`]: { [darkMode]: "1" } }
+          const rootVariant = `&:where(${systemRoot}, ${systemRoot} :not([data-theme], [data-theme] *))`
+          if (defaultDark === systemDark) {
+            addBase(rootState)
+            variants.push(rootVariant)
+          } else {
+            const media = `@media (prefers-color-scheme: ${systemDark ? "dark" : "light"})`
+            addBase({ [media]: rootState })
+            variants.push(`${media} { ${rootVariant} }`)
+          }
         }
         addVariant("dark", variants)
       }

@@ -55,30 +55,30 @@
 
   /* ---- Color variants ---- */
   .btn-primary {
-    --btn-bg: var(--acid);
-    --btn-fg: var(--concrete-900);
+    --btn-bg: var(--color-primary);
+    --btn-fg: var(--color-primary-content);
     --btn-border: var(--rule-color, var(--concrete-900));
     --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-success {
-    --btn-bg: var(--green);
-    --btn-fg: var(--concrete-900);
-    --btn-border: var(--green);
+    --btn-bg: var(--color-success);
+    --btn-fg: var(--color-success-content);
+    --btn-border: var(--color-success);
     --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-secondary {
-    --btn-bg: var(--magenta);
-    --btn-fg: var(--concrete-900);
+    --btn-bg: var(--color-secondary);
+    --btn-fg: var(--color-secondary-content);
     --btn-border: var(--rule-color, var(--concrete-900));
     --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-error {
-    --btn-bg: var(--blood);
-    --btn-fg: var(--concrete-900);
-    --btn-border: var(--blood);
+    --btn-bg: var(--color-error);
+    --btn-fg: var(--color-error-content);
+    --btn-border: var(--color-error);
   }
 
   .btn-ghost {
@@ -104,23 +104,23 @@
   }
 
   .btn-inv:hover {
-    --btn-bg: var(--acid);
-    --btn-fg: var(--concrete-900);
-    --btn-border: var(--acid);
+    --btn-bg: var(--color-primary);
+    --btn-fg: var(--color-primary-content);
+    --btn-border: var(--color-primary);
   }
 
   .btn-warn,
   .btn-warning {
-    --btn-bg: var(--amber);
-    --btn-fg: var(--concrete-900);
-    --btn-border: var(--amber);
+    --btn-bg: var(--color-warning);
+    --btn-fg: var(--color-warning-content);
+    --btn-border: var(--color-warning);
     --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .btn-info {
-    --btn-bg: var(--cyan);
-    --btn-fg: var(--concrete-900);
-    --btn-border: var(--cyan);
+    --btn-bg: var(--color-info);
+    --btn-fg: var(--color-info-content);
+    --btn-border: var(--color-info);
     --btn-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
@@ -172,8 +172,8 @@
   /* Current item in a group (pagination, segmented control): pressed and filled */
   .btn-active,
   .btn-active:hover {
-    --btn-bg: var(--acid);
-    --btn-fg: var(--concrete-900);
+    --btn-bg: var(--color-primary);
+    --btn-fg: var(--color-primary-content);
     transform: translate(2px, 2px);
     box-shadow: none;
   }

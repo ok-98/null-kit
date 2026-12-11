@@ -6,6 +6,8 @@ CSS-only design system for Tailwind CSS v4. Brutalist / cyberpunk aesthetic: har
 
 ## Install
 
+The Tailwind plugin supports Node.js 20.x, 22.x, and 24 or later.
+
 ```bash
 npm install null-kit
 npm install -D tailwindcss

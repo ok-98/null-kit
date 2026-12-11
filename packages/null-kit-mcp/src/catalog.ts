@@ -468,9 +468,16 @@ export const COMPONENTS: Component[] = [
     variants: ['.modal-error'],
     modifiers: ['.modal-sm', '.modal-md', '.modal-lg', '.modal-xl', '.modal-full'],
     description:
-      'Dialog modal. Uses @starting-style for open/close animations. Structure: .modal > .modal-box > .modal-title + .modal-desc + .modal-actions. Add .modal-backdrop for click-to-close.',
+      'Native dialog. To dismiss on outside click, place a form with method="dialog" and class="modal-backdrop" before the .modal-box.',
     usageExample:
-      '<dialog class="modal modal-md" id="dlg"><div class="modal-box"><h2 class="modal-title">Title</h2><div class="modal-actions"><button class="btn" onclick="dlg.close()">Close</button></div></div><div class="modal-backdrop" onclick="dlg.close()"></div></dialog>',
+      `<button class="btn" type="button" commandfor="settings-dialog" command="show-modal">Open settings</button>
+<dialog class="modal modal-md" id="settings-dialog" aria-labelledby="settings-title">
+  <form method="dialog" class="modal-backdrop"><button tabindex="-1" aria-label="Close settings"></button></form>
+  <div class="modal-box">
+    <h2 class="modal-title" id="settings-title">Settings</h2>
+    <form method="dialog" class="modal-actions"><button class="btn" autofocus>Close</button></form>
+  </div>
+</dialog>`,
   },
   {
     name: 'page-header',
@@ -554,9 +561,13 @@ export const COMPONENTS: Component[] = [
     ],
     modifiers: ['.rating-xs', '.rating-sm', '.rating-lg', '.rating-xl'],
     description:
-      'Star rating display. Use .rating-item on child elements (spans/labels).',
+      'Square rating control. Use native radios with the same name, one accessible label per value, and the highest value first for the reversed visual layout.',
     usageExample:
-      '<div class="rating rating-sm"><span class="rating-item"></span><span class="rating-item"></span><span class="rating-item"></span></div>',
+      `<div class="rating rating-sm" role="radiogroup" aria-label="Quality">
+  <input class="rating-item" type="radio" name="quality" value="3" aria-label="3 of 3">
+  <input class="rating-item" type="radio" name="quality" value="2" aria-label="2 of 3">
+  <input class="rating-item" type="radio" name="quality" value="1" aria-label="1 of 3">
+</div>`,
   },
   {
     name: 'select',

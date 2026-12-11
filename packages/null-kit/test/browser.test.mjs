@@ -72,6 +72,25 @@ test('dark utilities follow the nearest theme, including under system dark mode'
   assert.equal(await background('#dark-child'), 'rgb(198, 255, 0)')
 })
 
+test('dark-default utilities follow the root and explicit theme boundaries', async (t) => {
+  const compiled = await compile('@layer base, utilities; @layer utilities { @tailwind utilities; } @plugin "null-kit" { themes: dark --default, light; }', {
+    loadModule: async () => ({ module: nullKit }),
+  })
+  const page = await openPage(t, compiled.build(['dark:[padding-top:27px]']), `
+    <div id="default" class="dark:[padding-top:27px]"></div>
+    <section data-theme="light"><div id="light" class="dark:[padding-top:27px]"></div>
+      <section data-theme="dark"><div id="dark" class="dark:[padding-top:27px]"></div></section>
+    </section>
+  `, { colorScheme: 'light' })
+
+  for (const preference of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: preference })
+    assert.equal(await computed(page.locator('#default'), 'padding-top'), '27px')
+    assert.equal(await computed(page.locator('#light'), 'padding-top'), '0px')
+    assert.equal(await computed(page.locator('#dark'), 'padding-top'), '27px')
+  }
+})
+
 test('the plugin preserves Tailwind rounding outside square regions', async (t) => {
   const page = await openPage(t, pluginCss, `
     <div id="outside" class="rounded-full"></div>
@@ -105,6 +124,17 @@ test('the design fonts are available through the optional stylesheet export', as
 })
 
 for (const [name, getCss] of [['Tailwind', () => pluginCss], ['standalone', () => standaloneCss]]) {
+  test(`${name} primary buttons use the theme background and content colors`, async (t) => {
+    const page = await openPage(t, getCss(), `
+      <section data-theme="brand" style="--color-primary: #123456; --color-primary-content: #ffffff">
+        <button class="btn btn-primary" style="transition: none">Save</button>
+      </section>
+    `)
+    const button = page.getByRole('button', { name: 'Save' })
+    assert.equal(await computed(button, 'background-color'), 'rgb(18, 52, 86)')
+    assert.equal(await computed(button, 'color'), 'rgb(255, 255, 255)')
+  })
+
   test(`${name} CSS switches shell navigation and lets the skip link focus main content`, async (t) => {
     const page = await openPage(t, getCss(), `
       <div class="app-shell" style="inline-size: 30rem">

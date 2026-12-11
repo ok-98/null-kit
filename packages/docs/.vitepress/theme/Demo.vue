@@ -43,7 +43,7 @@ function onLoad() {
   observer = new ResizeObserver(() => {
     // Round the fractional body height up, plus the frame's 3px top and
     // bottom borders (VitePress uses border-box).
-    const content = Math.max(doc.documentElement.scrollHeight, Math.ceil(doc.body.getBoundingClientRect().height))
+    const content = Math.max(doc.body.scrollHeight, Math.ceil(doc.body.getBoundingClientRect().height))
     autoHeight.value = content + 6
   })
   observer.observe(doc.body)
