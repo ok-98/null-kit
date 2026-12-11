@@ -1,5 +1,32 @@
 # null-kit
 
+## 0.3.0
+
+### Minor Changes
+
+- cc92a3d: Add App Shell for responsive navigation, Page Header for titles and actions, and Skip Link for keyboard navigation. Include all three components in the MCP catalog.
+- b8db527: Add `.code-block-copy`, a small copy button for a code block's caption bar or top corner. null-kit styles it; the docs include a short script that copies the code and announces "Copied".
+- b8db527: Terminal Code Block now stays dark in every theme, and null-kit colors highlighted code with its accents. Any Shiki block rendered with the `css-variables` theme, and any highlight.js block, gets the colors and the dark surface, with or without the `.code-block` wrapper, so framework Markdown code blocks work too. Customize the colors with the new `--code-block-*` variables on `:root` or any ancestor. The docs recommend a highlighter and show both setups.
+- b8db527: Polish the new layout and table components. Filter chips lift on hover and accept an optional `.filter-chip-count`. The App Shell sidebar sticks to the viewport and scrolls on its own (offset with `--app-shell-sticky-top`). Empty State gains an `.empty-state-icon` slot. `.input` shows its error style from `aria-invalid="true"`, like Select and File Input, and Checkbox, Radio and Toggle show an error border from `aria-invalid="true"` or `:user-invalid`, even when unchecked. Page Header titles scale with their container, and Sortable Headers no longer need a `th` parent for `aria-sort`.
+- cc8c909: Add Drawer for side-aligned dialogs, Meter for bounded readings with native thresholds, and Terminal Code Block for horizontally scrollable code and logs. Include all three components in the MCP catalog.
+- 66a3f4e: Add Form Field for labels, hints, and validation, Empty State for views with no data, and Description List for responsive term–value pairs. Include all three components in the MCP catalog.
+- b8db527: `.input-error` and `.input[aria-invalid="true"]` now use the theme's `--color-error` instead of magenta, matching select, file input, checkbox, radio, toggle and `.form-error`. The dark error text now also applies under a system dark preference without `data-theme`.
+- 15414de: Add Steps for horizontal and vertical progress, File Input for native file pickers, and Keyboard Shortcuts for keycaps. Include all three components in the MCP catalog.
+- 234433a: Add Table Toolbar, native Filter Chips, and Sortable Headers with indicators driven by `aria-sort`. Include all three components in the MCP catalog.
+- 964abc0: Correct dark utilities for dark-default configurations and use theme colors for semantic buttons. Align the Tailwind plugin’s supported Node.js versions with its PostCSS dependency. Correct the MCP modal and rating examples and report the package version during initialization.
+- b8db527: Checked checkboxes, radios, toggles, ratings, progress bars, the FAB, the active dropdown item and every `-primary`, `-secondary`, `-accent`, `-info`, `-success`, `-warning` and `-error` variant now use the matching theme color (`--color-primary`, `--color-error`, …) and its `-content` color instead of fixed accent colors, so custom themes recolor them. The checkbox tick is now a mask colored by `--checkbox-check`. The default themes look the same, except error toggles and error tooltips, whose thumb and text change from white to black for better contrast. Tooltip text from `data-tip` is now hidden from all screen readers (empty alt text on the generated content), so the trigger's own name and `aria-describedby` are what they announce.
+- ded5682: Add Timeline for chronological events, Range for native sliders, Menu for grouped navigation, and Fieldset for related form controls. Include all four components in the MCP catalog.
+- 31700c7: Add the Tooltip (`.tooltip`, text in `data-tip`), Toast (`.toast`) and Navbar (`.navbar`) components, plus `.btn-active` and `.btn-disabled` for pagination built from `.join` and `.btn`, as in daisyUI.
+
+  Fix plain-text alerts (`<div class="alert">text</div>`): the text was squeezed into the 48px icon column. An alert with no `.alert-icon`, `.alert-body` or `.alert-close` part is now one padded block.
+
+### Patch Changes
+
+- 31700c7: Fix the `.crt` scan line: it moved by the viewport height instead of the element's, so on anything shorter than the screen it slid out of the box and over the content below. The band now sweeps inside the element only.
+- 74722d5: Keep dropdowns reachable near viewport edges and preserve visible checked states for radios, toggles, and ratings in forced colors. Improve modal description contrast and honor custom default theme colors and color schemes.
+- 447febf: Ship the MIT LICENSE file with the package.
+- c6dce57: Drop the hard-coded hex fallbacks from `var()` calls in the reset, alert, progress, tag, glitch and hatched styles. The tokens are always defined, so rendering is unchanged.
+
 ## 0.2.2
 
 ### Patch Changes
