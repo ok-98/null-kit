@@ -1,3 +1,4 @@
+/* eslint-disable simple-import-sort/imports -- custom.css must load after vitepress/theme (see below) */
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'

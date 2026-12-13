@@ -1,5 +1,5 @@
-import { computed, ref, watch } from 'vue'
 import { useData } from 'vitepress'
+import { computed, ref, watch } from 'vue'
 
 // The docs theme is VitePress's isDark (light/dark mode) plus a palette.
 // Together they name the null-kit theme the live demos use: palette "null"
