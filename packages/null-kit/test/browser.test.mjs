@@ -73,6 +73,47 @@ test('dark utilities follow the nearest theme, including under system dark mode'
   assert.equal(await background('#dark-child'), 'rgb(198, 255, 0)')
 })
 
+test('neon themes swap primary, and neon-dark gets dark component styling', async (t) => {
+  const magenta = 'rgb(255, 0, 168)'
+  const html = `
+    <section data-theme="neon"><table class="tbl"><thead><tr><th id="neon-th">A</th></tr></thead></table>
+      <div id="neon-util" class="dark:bg-primary"></div></section>
+    <section data-theme="neon-dark"><table class="tbl"><thead><tr><th id="nd-th">A</th></tr></thead></table>
+      <input class="input" id="nd-input" aria-label="x"><div id="nd-util" class="dark:bg-primary"></div>
+      <section data-theme="neon"><div id="nested-light" class="dark:bg-primary"></div></section></section>
+  `
+  const standalone = await openPage(t, standaloneCss, html)
+  // Light neon: dark th, primary text. Neon-dark: primary th background, primary input text.
+  assert.equal(await computed(standalone.locator('#neon-th'), 'color'), magenta)
+  assert.equal(await computed(standalone.locator('#nd-th'), 'background-color'), magenta)
+  assert.equal(await computed(standalone.locator('#nd-input'), 'color'), magenta)
+
+  const plugin = await openPage(t, pluginCss, html)
+  assert.equal(await computed(plugin.locator('#neon-util'), 'background-color'), 'rgba(0, 0, 0, 0)')
+  assert.equal(await computed(plugin.locator('#nd-util'), 'background-color'), magenta)
+  assert.equal(await computed(plugin.locator('#nested-light'), 'background-color'), 'rgba(0, 0, 0, 0)')
+})
+
+test('neon can be the default and system-dark theme through the plugin options', async (t) => {
+  const compiled = await compile('@layer base, utilities; @layer utilities { @tailwind utilities; } @plugin "null-kit" { themes: neon --default, neon-dark --prefersdark; }', {
+    loadModule: async () => ({ module: nullKit }),
+  })
+  const page = await openPage(t, compiled.build(['dark:[padding-top:27px]']), `
+    <button class="btn btn-primary" style="transition: none">Save</button>
+    <div id="util" class="dark:[padding-top:27px]"></div>
+  `, { colorScheme: 'light' })
+  const magenta = 'rgb(255, 0, 168)'
+
+  assert.equal(await computed(page.getByRole('button'), 'background-color'), magenta)
+  assert.equal(await computed(page.locator('html'), 'background-color'), 'rgb(242, 242, 238)')
+  assert.equal(await computed(page.locator('#util'), 'padding-top'), '0px')
+
+  await page.emulateMedia({ colorScheme: 'dark' })
+  assert.equal(await computed(page.getByRole('button'), 'background-color'), magenta)
+  assert.equal(await computed(page.locator('html'), 'background-color'), 'rgb(6, 6, 5)')
+  assert.equal(await computed(page.locator('#util'), 'padding-top'), '27px')
+})
+
 test('dark-default utilities follow the root and explicit theme boundaries', async (t) => {
   const compiled = await compile('@layer base, utilities; @layer utilities { @tailwind utilities; } @plugin "null-kit" { themes: dark --default, light; }', {
     loadModule: async () => ({ module: nullKit }),

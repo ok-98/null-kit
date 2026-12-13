@@ -1,0 +1,80 @@
+/* NULL//CORE — Neon Dark Theme
+   Canvas: concrete-800 (#060605)  ·  Ink: concrete-0 (#f2f2ee)
+   Primary: magenta  ·  Secondary: cyan  ·  Accent: acid
+   Rule lines + slab shadows: magenta  ·  Selection: cyan
+
+   Name ends in "dark", so component dark overrides
+   (`@scope ([data-theme$="dark"])`) apply here too.
+*/
+
+:root[data-theme="neon-dark"],
+[data-theme="neon-dark"] {
+  color-scheme: dark;
+
+  --color-primary: var(--magenta);
+  --color-primary-content: var(--concrete-900);
+  --color-secondary: var(--cyan);
+  --color-secondary-content: var(--concrete-900);
+  --color-accent: var(--acid);
+  --color-accent-content: var(--concrete-900);
+  --color-neutral: var(--concrete-0);
+  --color-neutral-content: var(--concrete-900);
+
+  --color-base-100: var(--concrete-800);
+  --color-base-200: var(--concrete-600);
+  --color-base-300: var(--concrete-500);
+  --color-base-content: var(--concrete-0);
+
+  --color-info: var(--cyan);
+  --color-info-content: var(--concrete-900);
+  --color-success: var(--green);
+  --color-success-content: var(--concrete-900);
+  --color-warning: var(--amber);
+  --color-warning-content: var(--concrete-900);
+  --color-error: var(--blood);
+  --color-error-content: var(--concrete-900);
+
+  --shadow-slab-sm:  4px  4px 0 0 var(--magenta);
+  --shadow-slab:     8px  8px 0 0 var(--magenta);
+  --shadow-slab-lg: 14px 14px 0 0 var(--magenta);
+  --shadow-slab-acid: 8px 8px 0 0 var(--acid);
+  --shadow-slab-mag:  8px 8px 0 0 var(--magenta);
+  --shadow-slab-cyan: 8px 8px 0 0 var(--cyan);
+
+  --rule-color: var(--magenta);
+  --focus-ring: var(--magenta);
+
+  --radius-box:      0px;
+  --radius-field:    0px;
+  --radius-selector: 0px;
+  --border: 3px;
+  --depth: 1;
+  --noise: 0;
+}
+
+:root[data-theme="neon-dark"] body {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--magenta) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--magenta) 4%, transparent) 1px, transparent 1px),
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(255, 255, 255, 0.025) 2px 3px);
+  background-size: 48px 48px, 48px 48px, auto;
+}
+
+:root[data-theme="neon-dark"] ::-webkit-scrollbar-track {
+  background: var(--concrete-700);
+  border-left: 2px solid var(--magenta);
+}
+
+:root[data-theme="neon-dark"] ::-webkit-scrollbar-thumb {
+  background: var(--magenta);
+  border: 3px solid var(--concrete-700);
+}
+
+:root[data-theme="neon-dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+}
+
+:root[data-theme="neon-dark"] ::selection {
+  background: var(--cyan);
+  color: var(--concrete-900);
+}

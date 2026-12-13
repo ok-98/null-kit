@@ -6,7 +6,7 @@ export interface ThemeEntry {
   isPrefersDark: boolean
 }
 
-const DEFAULT_THEMES = "light --default, dark --prefersdark"
+const DEFAULT_THEMES = "light --default, dark --prefersdark, neon, neon-dark"
 
 export function parseThemesOption(input: string | string[] | undefined): ThemeEntry[] {
   const str = input == null

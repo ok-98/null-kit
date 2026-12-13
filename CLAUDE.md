@@ -220,7 +220,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 4. Border: always `3px solid var(--rule-color, ...)`
 5. Radius: none (enforced globally, but don't add it)
 6. Color variants using single-dash: `.{name}-primary`, `.{name}-error` etc.
-7. Dark theme overrides inside `@scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) { :scope .{name} { … } }`, plus the same block under `@media (prefers-color-scheme: dark)` with scope root `:root:not([data-theme])`. Never `:root[data-theme="dark"] .{name}`: it leaks into nested `data-theme="light"` subtrees
+7. Dark theme overrides inside `@scope ([data-theme$="dark"]) to ([data-theme]:not([data-theme$="dark"])) { :scope .{name} { … } }`, plus the same block under `@media (prefers-color-scheme: dark)` with scope root `:root:not([data-theme])`. `$="dark"` matches every dark theme (`dark`, `neon-dark`). Use `--color-primary` / `--rule-color` inside, not `--acid`, so each dark theme keeps its own colors. Never `:root[data-theme="dark"] .{name}`: it leaks into nested `data-theme="light"` subtrees
 8. Run `pnpm --filter null-kit run build` — verify in `dist/null-kit.css`
 9. Add a docs page under `packages/docs/src/components/` with a ` ```html demo ` block that uses every new class. CI runs `pnpm --filter @null-kit/docs run check:demos`, which fails on any class without a live demo
 10. Add to inventory below

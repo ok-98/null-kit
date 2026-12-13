@@ -73,6 +73,10 @@
   --vp-sidebar-bg-color: var(--concrete-800);
 }
 
+/* Neon palette (theme select, palette.ts): the docs chrome swaps its acid
+   highlight for magenta. Demo iframes get the real neon themes. */
+html[data-palette="neon"] { --acid: var(--magenta); }
+
 /* ---- Zero radius, site-wide (docs only; the library opts in per region) ---- */
 *, *::before, *::after { border-radius: 0 !important; }
 
@@ -308,6 +312,7 @@
   letter-spacing: 0.08em;
   white-space: nowrap;
   box-shadow: 2px 2px 0 0 var(--nk-rule);
+  cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 }
 .nk-theme-toggle:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 0 var(--nk-rule); }

@@ -47,6 +47,8 @@ export default defineConfig({
   },
 
   head: [
+    // Apply the stored palette before first paint (theme/palette.ts keeps it in sync).
+    ['script', {}, `document.documentElement.dataset.palette = localStorage.getItem('nk-palette') === 'neon' ? 'neon' : 'null'`],
     ['link', {
       rel: 'preconnect',
       href: 'https://fonts.googleapis.com',
@@ -71,6 +73,7 @@ export default defineConfig({
         items: [
           { text: 'Getting Started', link: '/getting-started' },
           { text: 'Design Tokens', link: '/design-tokens' },
+          { text: 'Themes', link: '/themes' },
         ],
       },
       {
