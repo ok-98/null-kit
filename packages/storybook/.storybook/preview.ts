@@ -23,6 +23,7 @@ const preview: Preview = {
           { value: 'phosphor-dark', title: 'Phosphor Dark' },
           { value: 'hazard', title: 'Hazard' },
           { value: 'hazard-dark', title: 'Hazard Dark' },
+          { value: 'retro', title: 'Retro' },
         ],
         dynamicTitle: true,
       },

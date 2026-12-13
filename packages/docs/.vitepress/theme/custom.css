@@ -86,6 +86,7 @@ html[data-palette="neon"] { --nk-hl: var(--magenta); }
 html[data-palette="ice"] { --nk-hl: var(--cyan); }
 html[data-palette="phosphor"] { --nk-hl: var(--green); }
 html[data-palette="hazard"] { --nk-hl: var(--amber); }
+html[data-palette="retro"] { --nk-hl: var(--cyan); }
 html[data-palette="mono"] { --nk-hl: var(--concrete-900); --nk-hl-ink: var(--concrete-0); }
 html.dark[data-palette="mono"] { --nk-hl: var(--concrete-0); --nk-hl-ink: var(--concrete-900); }
 

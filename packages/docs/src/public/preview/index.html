@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="themes/phosphor-dark.css">
   <link rel="stylesheet" href="themes/hazard.css">
   <link rel="stylesheet" href="themes/hazard-dark.css">
+  <link rel="stylesheet" href="themes/retro.css">
   <style>
     body {
       margin: 0;
@@ -134,7 +135,8 @@
     function applyTheme() {
       const palette = localStorage.getItem('nk-palette')
       const custom = palette && palette !== 'null'
-      document.documentElement.dataset.theme = custom ? (mode === 'dark' ? `${palette}-dark` : palette) : mode
+      // retro is a single theme with no dark variant
+      document.documentElement.dataset.theme = custom ? (mode === 'dark' && palette !== 'retro' ? `${palette}-dark` : palette) : mode
     }
     for (const r of document.querySelectorAll('input[name=theme]'))
       r.addEventListener('change', () => { mode = r.value; applyTheme() })

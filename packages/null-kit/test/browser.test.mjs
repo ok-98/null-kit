@@ -102,10 +102,10 @@ test('neon themes swap primary, and neon-dark gets dark component styling', asyn
 test('only light and dark are built in; other themes are opt-in', async () => {
   for (const css of [standaloneCss, pluginCss]) {
     assert.match(css, /data-theme="dark"/)
-    assert.doesNotMatch(css, /data-theme="(neon|mono|ice|phosphor|hazard)(-dark)?"/)
+    assert.doesNotMatch(css, /data-theme="(neon|mono|ice|phosphor|hazard)(-dark)?"|data-theme="retro"/)
   }
-  for (const name of ['neon', 'mono', 'ice', 'phosphor', 'hazard']) {
-    for (const theme of [name, `${name}-dark`]) {
+  for (const name of ['neon', 'mono', 'ice', 'phosphor', 'hazard', 'retro']) {
+    for (const theme of name === 'retro' ? [name] : [name, `${name}-dark`]) {
       const css = await readFile(new URL(`../dist/themes/${theme}.css`, import.meta.url), 'utf8')
       assert.match(css, new RegExp(`\\[data-theme="${theme}"\\]`))
     }
