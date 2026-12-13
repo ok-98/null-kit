@@ -123,6 +123,8 @@ Values: `#f2f2ee` / `#e4e4de` / `#c9c9c1` / `#a8a89f` / `#76766c` / `#4a4a42` / 
 with `data-null-kit-square`.
 
 ### Border widths
+Width says what a line separates: 2px = detail, 3px = object, 5px = region. With no radius or soft shadow, line weight carries the hierarchy.
+
 - Default on components: **3px**
 - Badge/tag borders: **2px**
 - Section headers/structural: **5px** (applied in user layouts)

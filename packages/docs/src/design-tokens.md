@@ -81,6 +81,16 @@ Slab shadows only — no blur, hard pixel offsets.
 | `--shadow-slab-mag` | `8px 8px 0 0 #ff00a8` | same |
 | `--shadow-slab-cyan` | `8px 8px 0 0 #00f0ff` | same |
 
+## Border widths
+
+Width says what a line separates. With no radius or soft shadow, line weight carries the hierarchy, and each step is about 1.5× the last so the levels stay distinct.
+
+| Width | Separates | Use for |
+|---|---|---|
+| `2px` | Detail | Badges, tags, focus outlines, inner dividers |
+| `3px` | Object | Components: buttons, inputs, panels |
+| `5px` | Region | Page sections and headers, in your own layout |
+
 ## Corner radius
 
 Null Kit's radius tokens are `0px`. Add `data-null-kit-square` to opt into
