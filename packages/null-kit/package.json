@@ -22,7 +22,8 @@
     "./theme": "./theme.js",
     "./css": "./dist/null-kit.css",
     "./fonts": "./lib/fonts.css",
-    "./themes": "./dist/themes.css"
+    "./themes": "./dist/themes.css",
+    "./themes/*": "./dist/themes/*.css"
   },
   "files": [
     "index.js",

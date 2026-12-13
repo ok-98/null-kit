@@ -90,7 +90,7 @@
   }
 
   /* Dark: desc text lighter + border matches icon bg per variant */
-  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+  @scope ([data-theme$="dark"]) to ([data-theme]:not([data-theme$="dark"])) {
     :scope .alert-desc {
       color: var(--concrete-100);
     }
@@ -102,7 +102,7 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme$="dark"])) {
       :scope .alert-desc {
         color: var(--concrete-100);
       }

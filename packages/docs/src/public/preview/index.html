@@ -11,6 +11,18 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="null-kit.min.css">
+  <!-- Opt-in themes (copied to themes/ by copy-css), so the preview can follow the docs palette -->
+  <link rel="stylesheet" href="themes/neon.css">
+  <link rel="stylesheet" href="themes/neon-dark.css">
+  <link rel="stylesheet" href="themes/mono.css">
+  <link rel="stylesheet" href="themes/mono-dark.css">
+  <link rel="stylesheet" href="themes/ice.css">
+  <link rel="stylesheet" href="themes/ice-dark.css">
+  <link rel="stylesheet" href="themes/phosphor.css">
+  <link rel="stylesheet" href="themes/phosphor-dark.css">
+  <link rel="stylesheet" href="themes/hazard.css">
+  <link rel="stylesheet" href="themes/hazard-dark.css">
+  <link rel="stylesheet" href="themes/retro.css">
   <style>
     body {
       margin: 0;
@@ -116,8 +128,20 @@
     </form>
   </dialog>
   <script>
+    // The radios pick light or dark; the docs theme select (palette.ts, same
+    // localStorage) picks the palette. A storage event fires here whenever the
+    // docs change it.
+    let mode = 'dark'
+    function applyTheme() {
+      const palette = localStorage.getItem('nk-palette')
+      const custom = palette && palette !== 'null'
+      // retro is a single theme with no dark variant
+      document.documentElement.dataset.theme = custom ? (mode === 'dark' && palette !== 'retro' ? `${palette}-dark` : palette) : mode
+    }
     for (const r of document.querySelectorAll('input[name=theme]'))
-      r.addEventListener('change', () => { document.documentElement.dataset.theme = r.value })
+      r.addEventListener('change', () => { mode = r.value; applyTheme() })
+    addEventListener('storage', (e) => { if (e.key === 'nk-palette') applyTheme() })
+    applyTheme()
     document.getElementById('open').addEventListener('click', () => document.getElementById('dlg').showModal())
   </script>
 </body>

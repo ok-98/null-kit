@@ -1,21 +1,16 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
+import { THEMES, useNullKitTheme } from './palette'
 
 // VitePress shows its own switch in the navbar only at 1280px and up; this one
-// is always there. isDark persists the choice and the demo frames follow it.
-const { isDark } = useData()
+// is always there. The choice persists and the demo frames follow it.
+const theme = useNullKitTheme()
 </script>
 
 <template>
   <!-- Client only: the server render cannot know the stored theme. -->
   <ClientOnly>
-  <button
-    class="nk-theme-toggle"
-    type="button"
-    :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
-    @click="isDark = !isDark"
-  >
-    <span aria-hidden="true">{{ isDark ? '◐ DARK' : '◑ LIGHT' }}</span>
-  </button>
+    <select v-model="theme" class="nk-theme-toggle" aria-label="Theme">
+      <option v-for="t in THEMES" :key="t.name" :value="t.name">{{ t.label.toUpperCase() }}</option>
+    </select>
   </ClientOnly>
 </template>

@@ -7,6 +7,11 @@
   --vp-font-family-base: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --vp-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
 
+  /* Docs highlight (sidebar active, link underline/hover, buttons, dark
+     borders) and the text drawn on it. Set per palette below. */
+  --nk-hl: var(--acid);
+  --nk-hl-ink: var(--concrete-900);
+
   --nk-rule: var(--concrete-900);
   --nk-slab: 4px 4px 0 0 var(--concrete-900);
   --nk-slab-lg: 8px 8px 0 0 var(--concrete-900);
@@ -27,15 +32,15 @@
      carry acid as underline and highlight. */
   --vp-c-brand-1: var(--concrete-900);
   --vp-c-brand-2: var(--concrete-500);
-  --vp-c-brand-3: var(--acid);
-  --vp-c-brand-soft: color-mix(in srgb, var(--acid) 35%, transparent);
+  --vp-c-brand-3: var(--nk-hl);
+  --vp-c-brand-soft: color-mix(in srgb, var(--nk-hl) 35%, transparent);
 
   --vp-button-brand-border: var(--concrete-900);
-  --vp-button-brand-text: var(--concrete-900);
-  --vp-button-brand-bg: var(--acid);
+  --vp-button-brand-text: var(--nk-hl-ink);
+  --vp-button-brand-bg: var(--nk-hl);
   --vp-button-brand-hover-border: var(--concrete-900);
-  --vp-button-brand-hover-text: var(--concrete-900);
-  --vp-button-brand-hover-bg: var(--acid);
+  --vp-button-brand-hover-text: var(--nk-hl-ink);
+  --vp-button-brand-hover-bg: var(--nk-hl);
 
   --vp-code-bg: var(--concrete-50);
   --vp-code-color: var(--concrete-900);
@@ -45,10 +50,10 @@
 }
 
 .dark {
-  --nk-rule: var(--acid);
-  --nk-slab: 4px 4px 0 0 var(--acid);
-  --nk-slab-lg: 8px 8px 0 0 var(--acid);
-  --nk-hatch: color-mix(in srgb, var(--acid) 5%, transparent);
+  --nk-rule: var(--nk-hl);
+  --nk-slab: 4px 4px 0 0 var(--nk-hl);
+  --nk-slab-lg: 8px 8px 0 0 var(--nk-hl);
+  --nk-hatch: color-mix(in srgb, var(--nk-hl) 5%, transparent);
 
   --vp-c-bg: var(--concrete-800);
   --vp-c-bg-alt: var(--concrete-700);
@@ -59,24 +64,36 @@
   --vp-c-text-3: var(--concrete-200);
   --vp-c-divider: var(--concrete-500);
   --vp-c-gutter: var(--concrete-500);
-  --vp-c-border: var(--acid);
+  --vp-c-border: var(--nk-hl);
 
-  --vp-c-brand-1: var(--acid);
-  --vp-c-brand-2: var(--acid);
-  --vp-c-brand-soft: color-mix(in srgb, var(--acid) 18%, transparent);
-  --vp-button-brand-border: var(--acid);
+  --vp-c-brand-1: var(--nk-hl);
+  --vp-c-brand-2: var(--nk-hl);
+  --vp-c-brand-soft: color-mix(in srgb, var(--nk-hl) 18%, transparent);
+  --vp-button-brand-border: var(--nk-hl);
 
   --vp-code-bg: var(--concrete-600);
-  --vp-code-color: var(--acid);
+  --vp-code-color: var(--nk-hl);
   --vp-code-block-bg: var(--concrete-700);
   --vp-nav-bg-color: var(--concrete-800);
   --vp-sidebar-bg-color: var(--concrete-800);
 }
 
+/* Palettes (theme select, palette.ts): the docs highlight follows the
+   palette's primary, like each theme's rule color. Demo iframes get the
+   real themes. Mono's primary is ink, so its highlight flips with the mode
+   and the text on it flips too. */
+html[data-palette="neon"] { --nk-hl: var(--magenta); }
+html[data-palette="ice"] { --nk-hl: var(--cyan); }
+html[data-palette="phosphor"] { --nk-hl: var(--green); }
+html[data-palette="hazard"] { --nk-hl: var(--amber); }
+html[data-palette="retro"] { --nk-hl: var(--cyan); }
+html[data-palette="mono"] { --nk-hl: var(--concrete-900); --nk-hl-ink: var(--concrete-0); }
+html.dark[data-palette="mono"] { --nk-hl: var(--concrete-0); --nk-hl-ink: var(--concrete-900); }
+
 /* ---- Zero radius, site-wide (docs only; the library opts in per region) ---- */
 *, *::before, *::after { border-radius: 0 !important; }
 
-::selection { background: var(--acid); color: var(--concrete-900); }
+::selection { background: var(--nk-hl); color: var(--nk-hl-ink); }
 
 /* ---- Chrome: nav + sidebar ---- */
 .VPNavBar { border-bottom: 3px solid var(--nk-rule); }
@@ -101,10 +118,10 @@
 /* VitePress's scoped rule sets color: var(--vp-c-brand-1) with higher
    specificity, so retarget the variable on the element itself. */
 .VPSidebarItem.is-active > .item .link > .text {
-  --vp-c-brand-1: var(--concrete-900);
+  --vp-c-brand-1: var(--nk-hl-ink);
   margin-inline: -6px;
   padding-inline: 6px;
-  background: var(--acid);
+  background: var(--nk-hl);
   font-weight: 700;
 }
 
@@ -121,13 +138,13 @@
 .vp-doc a {
   color: var(--vp-c-brand-1);
   font-weight: 600;
-  text-decoration: underline 3px var(--acid);
+  text-decoration: underline 3px var(--nk-hl);
   text-underline-offset: 3px;
 }
 
 .vp-doc a:hover {
-  background: var(--acid);
-  color: var(--concrete-900);
+  background: var(--nk-hl);
+  color: var(--nk-hl-ink);
 }
 
 .vp-doc :not(pre) > code { border: 1px solid var(--vp-c-divider); }
@@ -213,7 +230,7 @@
   width: 3ch;
   height: 12px;
   margin-top: 16px;
-  background: var(--acid);
+  background: var(--nk-hl);
 }
 
 .nk-tagline {
@@ -253,14 +270,14 @@
 }
 
 .nk-btn:focus-visible {
-  outline: 3px solid var(--acid);
+  outline: 3px solid var(--nk-hl);
   outline-offset: 3px;
 }
 
 .nk-btn-primary {
   border-color: var(--concrete-900);
-  background: var(--acid);
-  color: var(--concrete-900);
+  background: var(--nk-hl);
+  color: var(--nk-hl-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -308,7 +325,8 @@
   letter-spacing: 0.08em;
   white-space: nowrap;
   box-shadow: 2px 2px 0 0 var(--nk-rule);
+  cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 }
 .nk-theme-toggle:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 0 var(--nk-rule); }
-.nk-theme-toggle:focus-visible { outline: 3px solid var(--acid); outline-offset: 2px; }
+.nk-theme-toggle:focus-visible { outline: 3px solid var(--nk-hl); outline-offset: 2px; }

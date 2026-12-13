@@ -1,0 +1,62 @@
+/* NULL//CORE — Neon Theme (opt-in)
+   Canvas: concrete-0 (#f2f2ee)  ·  Ink: concrete-900 (#000)
+   Primary: magenta  ·  Secondary: cyan  ·  Accent: acid
+   Rule lines + slab shadows: black  ·  Selection: magenta
+*/
+:root[data-theme="neon"],
+[data-theme="neon"] {
+  color-scheme: light;
+
+  --color-primary: var(--magenta);
+  --color-primary-content: var(--concrete-900);
+  --color-secondary: var(--cyan);
+  --color-secondary-content: var(--concrete-900);
+  --color-accent: var(--acid);
+  --color-accent-content: var(--concrete-900);
+  --color-neutral: var(--concrete-900);
+  --color-neutral-content: var(--concrete-0);
+
+  --color-base-100: var(--concrete-0);
+  --color-base-200: var(--concrete-50);
+  --color-base-300: var(--concrete-100);
+  --color-base-content: var(--concrete-900);
+
+  --color-info: var(--cyan);
+  --color-info-content: var(--concrete-900);
+  --color-success: var(--green);
+  --color-success-content: var(--concrete-900);
+  --color-warning: var(--amber);
+  --color-warning-content: var(--concrete-900);
+  --color-error: var(--blood);
+  --color-error-content: var(--concrete-900);
+
+  --shadow-slab-sm:  4px  4px 0 0 var(--concrete-900);
+  --shadow-slab:     8px  8px 0 0 var(--concrete-900);
+  --shadow-slab-lg: 14px 14px 0 0 var(--concrete-900);
+  --shadow-slab-acid: 8px 8px 0 0 var(--acid);
+  --shadow-slab-mag:  8px 8px 0 0 var(--magenta);
+  --shadow-slab-cyan: 8px 8px 0 0 var(--cyan);
+
+  --rule-color: var(--concrete-900);
+  --focus-ring: var(--concrete-900);
+
+  --radius-box:      0px;
+  --radius-field:    0px;
+  --radius-selector: 0px;
+  --border: 3px;
+  --depth: 1;
+  --noise: 0;
+}
+
+:root[data-theme="neon"] body {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.028) 2px 3px
+  );
+}
+
+:root[data-theme="neon"] ::selection {
+  background: var(--magenta);
+  color: var(--concrete-900);
+}

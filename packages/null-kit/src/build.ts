@@ -76,6 +76,14 @@ async function build(): Promise<void> {
     compilePlugins(),
   ])
 
+  // One file per theme, so prebuilt-CSS users can opt in: dist/themes/neon.css etc.
+  const themeFiles = (await readdir(path.join(LIB, "themes"))).filter((f) => f.endsWith(".css"))
+  await mkdir(path.join(DIST, "themes"), { recursive: true })
+  await Promise.all(themeFiles.map(async (f) => {
+    const css = await processCSS([[await readFile(path.join(LIB, "themes", f), "utf8")]], [autoprefixer()])
+    await writeFile(path.join(DIST, "themes", f), css)
+  }))
+
   await Promise.all([
     writeFile(path.join(DIST, "null-kit.css"), full),
     writeFile(path.join(DIST, "null-kit.min.css"), minified),
@@ -87,6 +95,7 @@ async function build(): Promise<void> {
   console.log(`  dist/null-kit.css       ${kb(full)}`)
   console.log(`  dist/null-kit.min.css   ${kb(minified)}`)
   console.log(`  dist/themes.css       ${kb(themesOnly)}`)
+  console.log(`  dist/themes/*.css     ${themeFiles.length} themes`)
   console.log(`  index.js + theme.js   compiled\n`)
 }
 

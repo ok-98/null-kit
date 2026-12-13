@@ -58,10 +58,10 @@
   .labelbar-info      { --labelbar-bg: var(--color-info);    --labelbar-fg: var(--color-info-content); }
   .labelbar-success   { --labelbar-bg: var(--color-success);   --labelbar-fg: var(--color-success-content); }
 
-  /* Dark: base labelbar flips to acid — must come before colored variant overrides */
-  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+  /* Dark: base labelbar flips to primary — must come before colored variant overrides */
+  @scope ([data-theme$="dark"]) to ([data-theme]:not([data-theme$="dark"])) {
     :scope .labelbar {
-      --labelbar-bg: var(--acid);
+      --labelbar-bg: var(--color-primary);
       --labelbar-fg: var(--concrete-900);
     }
 
@@ -78,9 +78,9 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme$="dark"])) {
       :scope .labelbar {
-        --labelbar-bg: var(--acid);
+        --labelbar-bg: var(--color-primary);
         --labelbar-fg: var(--concrete-900);
       }
 
@@ -96,11 +96,11 @@
     }
   }
 
-  /* Dark: panel border = acid */
-  @scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) {
+  /* Dark: panel border = rule color */
+  @scope ([data-theme$="dark"]) to ([data-theme]:not([data-theme$="dark"])) {
     :scope .panel {
       --panel-bg: var(--concrete-800);
-      --panel-border: var(--acid);
+      --panel-border: var(--rule-color);
     }
 
     :scope .panel-inv {
@@ -109,10 +109,10 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme="dark"])) {
+    @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme$="dark"])) {
       :scope .panel {
         --panel-bg: var(--concrete-800);
-        --panel-border: var(--acid);
+        --panel-border: var(--rule-color);
       }
 
       :scope .panel-inv {

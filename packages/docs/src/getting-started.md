@@ -67,50 +67,22 @@ Or in HTML:
 
 ## Theme switching
 
-null-kit ships light and dark themes. Toggle via the `data-theme` attribute on `<html>`:
+null-kit has `light` and `dark` built in. Pick one with the `data-theme` attribute on `<html>`:
 
 ```html
-<!-- Light (default) -->
+<!-- Light (default; dark when the system prefers dark) -->
 <html>
 
-<!-- Dark -->
 <html data-theme="dark">
 ```
 
-System preference is automatically respected when no `data-theme` is set.
-
-`data-theme` also works on any element, to pin one part of the page to a theme. The element gets that theme's background and text color, and components inside it follow the nested theme:
-
-```html
-<html data-theme="dark">
-  …
-  <section data-theme="light">Always light, even in dark mode</section>
-</html>
-```
-
-Tailwind's `dark:` utilities also follow the nearest theme boundary.
+Five more pairs are opt-in: `neon`, `mono`, `ice`, `phosphor` and `hazard`, each with a `-dark` variant. So is `retro`, a single Windows 95/98 easter egg theme. See [Themes](/themes) for what they look like, how to add them, how to change the default theme, theme scoping and custom themes.
 
 ## Square corners
 
 Null Kit components use square corners by default. To force square corners
 on all elements and their pseudo-elements in a region, add
 `data-null-kit-square` to its container. Put it on `<html>` for the whole page.
-
-## Custom theme
-
-Use the theme plugin to define custom themes:
-
-```css
-@plugin "null-kit/theme" {
-  name: "mybrand";
-  default: true;
-  color-scheme: "light";
-  --color-primary: #c6ff00;
-  --color-secondary: #ff00a8;
-}
-```
-
-`default: true` applies your custom tokens when the page has no `data-theme`. Set `color-scheme` to make the default light or dark regardless of the user's system preference. An explicit `data-theme` can still select another theme.
 
 ## Browser support
 

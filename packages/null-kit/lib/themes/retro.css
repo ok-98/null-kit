@@ -1,0 +1,624 @@
+/* NULL//CORE — Retro Theme (opt-in easter egg)
+   Windows 95/98, for real: silver 3D bevels, navy title bars, sunken white
+   fields, dotted focus, block progress, classic scrollbars.
+
+   This theme breaks the house rules on purpose:
+   - raw hex colors (the Win95 system palette, as --w95-* vars)
+   - component overrides with !important (themes load before the components
+     layer; !important is the only way a theme file can restyle them)
+   - round radio buttons
+
+   No dark variant: Windows 95 had none.
+*/
+:root[data-theme="retro"],
+[data-theme="retro"] {
+  color-scheme: light;
+
+  /* Win95 system colors */
+  --w95-face:        #c0c0c0;
+  --w95-hilight:     #ffffff;
+  --w95-light:       #dfdfdf;
+  --w95-shadow:      #808080;
+  --w95-dkshadow:    #000000;
+  --w95-text:        #000000;
+  --w95-window:      #ffffff;
+  --w95-window-text: #000000;
+  --w95-title:       #000080;
+  --w95-title-2:     #1084d0;
+  --w95-title-text:  #ffffff;
+  --w95-select:      #000080;
+  --w95-select-text: #ffffff;
+  --w95-gray-text:   #808080;
+  --w95-emboss:      #ffffff;
+  --w95-tooltip:     #ffffe1;
+  --w95-tooltip-text: #000000;
+  --w95-link:        #0000ff;
+  --w95-arrow-down:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3.5 4z'/%3E%3C/svg%3E");
+  --w95-arrow-up:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 4h7L3.5 0z'/%3E%3C/svg%3E");
+  --w95-arrow-left:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M4 0v7L0 3.5z'/%3E%3C/svg%3E");
+  --w95-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 0v7l4-3.5z'/%3E%3C/svg%3E");
+
+  --color-primary: var(--w95-title);
+  --color-primary-content: var(--w95-title-text);
+  --color-secondary: #008080;
+  --color-secondary-content: #ffffff;
+  --color-accent: #800080;
+  --color-accent-content: #ffffff;
+  --color-neutral: var(--w95-shadow);
+  --color-neutral-content: #000000;
+
+  --color-base-100: var(--w95-face);
+  --color-base-200: var(--w95-light);
+  --color-base-300: var(--w95-window);
+  --color-base-content: var(--w95-text);
+
+  --color-info: #0000ff;
+  --color-info-content: #ffffff;
+  --color-success: #008000;
+  --color-success-content: #ffffff;
+  --color-warning: #ffff00;
+  --color-warning-content: #000000;
+  --color-error: #ff0000;
+  --color-error-content: #000000;
+
+  --rule-color: var(--w95-shadow);
+  --focus-ring: var(--w95-text);
+
+  --font-display: "Microsoft Sans Serif", "MS Sans Serif", Tahoma, Geneva, sans-serif;
+  --font-sans: "Microsoft Sans Serif", "MS Sans Serif", Tahoma, Geneva, sans-serif;
+  --font-mono: "Microsoft Sans Serif", "MS Sans Serif", Tahoma, Geneva, sans-serif;
+  --w95-mono: Fixedsys, "Fixedsys Excelsior", "Courier New", Courier, monospace;
+
+  --radius-box:      0px;
+  --radius-field:    0px;
+  --radius-selector: 0px;
+  --border: 2px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Bevels, from the system colors */
+[data-theme="retro"] {
+  --w95-raised:  inset -1px -1px var(--w95-dkshadow), inset 1px 1px var(--w95-hilight), inset -2px -2px var(--w95-shadow), inset 2px 2px var(--w95-light);
+  --w95-pressed: inset -1px -1px var(--w95-hilight), inset 1px 1px var(--w95-dkshadow), inset -2px -2px var(--w95-light), inset 2px 2px var(--w95-shadow);
+  --w95-default: inset -2px -2px var(--w95-dkshadow), inset 1px 1px var(--w95-dkshadow), inset 2px 2px var(--w95-hilight), inset -3px -3px var(--w95-shadow), inset 3px 3px var(--w95-light);
+  --w95-sunken:  inset -1px -1px var(--w95-hilight), inset 1px 1px var(--w95-shadow), inset -2px -2px var(--w95-light), inset 2px 2px var(--w95-dkshadow);
+  --w95-thin-sunken: inset -1px -1px var(--w95-hilight), inset 1px 1px var(--w95-shadow);
+  --w95-thin-raised: inset -1px -1px var(--w95-shadow), inset 1px 1px var(--w95-hilight);
+  --w95-frame-color: var(--w95-light) var(--w95-dkshadow) var(--w95-dkshadow) var(--w95-light);
+  --w95-frame-inner: inset 1px 1px var(--w95-hilight), inset -1px -1px var(--w95-shadow);
+  --w95-titlebar: linear-gradient(90deg, var(--w95-title), var(--w95-title-2));
+  --w95-checker: repeating-conic-gradient(var(--w95-hilight) 0 25%, var(--w95-face) 0 50%) 0 0 / 2px 2px;
+
+  --shadow-slab-sm: var(--w95-raised);
+  --shadow-slab:    var(--w95-raised);
+  --shadow-slab-lg: var(--w95-raised);
+  --shadow-slab-acid: var(--w95-raised);
+  --shadow-slab-mag:  var(--w95-raised);
+  --shadow-slab-cyan: var(--w95-raised);
+}
+
+:root[data-theme="retro"] ::selection {
+  background: var(--w95-select);
+  color: var(--w95-select-text);
+}
+
+/* ---- Component skin ---- */
+@scope ([data-theme="retro"]) to ([data-theme]:not([data-theme="retro"])) {
+  :scope {
+    -webkit-font-smoothing: none;
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+
+  /* Matches the scope root too, so <section data-theme="retro" class="panel"> works */
+  :where(:scope, :scope *) {
+    /* No caps, no tracking, no motion */
+    &:is(.btn, .labelbar, .tab, .badge, .tag, .cap, .menu, .menu-title, .alert, .alert-title,
+         .modal-title, .stat-title, .stat-desc, .divider, .breadcrumb, .steps, .timeline-time,
+         .filter-chip, .fab, .fab-item, .file-input, .empty-state-title, .page-header-title,
+         .navbar, .kbd, .tbl, .fieldset, .accordion, .description-list, .input, .select),
+    &:is(.dropdown-content, .fieldset, .accordion, .tbl, .description-list) :is(a, button, label, legend, summary, th, dt),
+    &.tooltip::before {
+      text-transform: none !important;
+      letter-spacing: normal !important;
+      transition: none !important;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted var(--w95-text) !important;
+      outline-offset: -4px !important;
+    }
+
+    /* ---- Buttons ---- */
+    &:is(.btn, .fab, .fab-item, .code-block-copy) {
+      min-height: 23px !important;
+      padding: 4px 12px !important;
+      font-family: var(--font-sans) !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      line-height: 1.2 !important;
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-raised) !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    &.btn { min-width: 75px !important; }
+    &:is(.btn-sm, .btn-square, .fab-sm) { min-width: 0 !important; padding: 2px 8px !important; }
+    &.btn-square { padding: 4px !important; }
+    &.btn-lg { padding: 8px 20px !important; font-size: 13px !important; }
+    &.btn-wide { min-width: 12rem !important; }
+    &:is(.fab, .fab-item) { padding: 0 !important; }
+
+    /* Default (OK) button: the extra black frame */
+    &.btn-primary { box-shadow: var(--w95-default) !important; font-weight: 700 !important; }
+
+    &:is(.btn, .fab, .fab-item, .code-block-copy):active,
+    &.btn-active {
+      box-shadow: var(--w95-pressed) !important;
+      padding: 5px 11px 3px 13px !important;
+    }
+    &.btn-active { background: var(--w95-checker) !important; }
+
+    /* Toolbar ("cool") button: flat until hovered */
+    &.btn-ghost { background: transparent !important; box-shadow: none !important; }
+    &.btn-ghost:hover { box-shadow: var(--w95-thin-raised) !important; }
+    &.btn-ghost:active { box-shadow: var(--w95-thin-sunken) !important; }
+
+    &.btn-link,
+    &.btn-link:active {
+      min-width: 0 !important;
+      color: var(--w95-link) !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      text-decoration: underline !important;
+    }
+
+    &:is(.btn, .fab, .fab-item):is(:disabled, [disabled], .btn-disabled) {
+      color: var(--w95-gray-text) !important;
+      text-shadow: 1px 1px var(--w95-emboss) !important;
+      box-shadow: var(--w95-raised) !important;
+      opacity: 1 !important;
+    }
+
+    /* ---- Windows: panel, modal, menus, stats ---- */
+    &:is(.panel, .panel-inv, .modal-box, .menu, .stats, .accordion, .description-list, .alert),
+    &.dropdown-content[popover] {
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+      border: 1px solid !important;
+      border-color: var(--w95-frame-color) !important;
+      box-shadow: var(--w95-frame-inner) !important;
+    }
+
+    /* Title bar */
+    &.labelbar,
+    &.modal-title {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 3px 3px 3px 5px !important;
+      font-family: var(--font-sans) !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      line-height: 16px !important;
+      color: var(--w95-title-text) !important;
+      background: var(--w95-titlebar) !important;
+      border: none !important;
+    }
+    &.labelbar::after,
+    &.modal-title::after {
+      content: "×" / "";
+      display: grid;
+      place-items: center;
+      width: 16px;
+      height: 14px;
+      margin-inline-start: auto;
+      font: 700 13px/1 var(--font-sans);
+      color: var(--w95-text);
+      background: var(--w95-face);
+      box-shadow: var(--w95-raised);
+      flex-shrink: 0;
+    }
+    &.labelbar-secondary { background: linear-gradient(90deg, var(--w95-shadow), var(--w95-face)) !important; }
+    &:is(.panel, .alert) > .labelbar:first-child { margin: 2px 2px 0 !important; }
+    &.modal-title { margin: calc(2px - var(--modal-p)) calc(2px - var(--modal-p)) 0 !important; }
+
+    &:is(.modal, .modal-box) { --modal-p: 12px !important; }
+    &.modal-box { padding: var(--modal-p) !important; animation: none !important; }
+    &.modal::backdrop { background: transparent !important; }
+    &.modal-desc { font-family: var(--font-sans) !important; font-size: 12px !important; color: var(--w95-text) !important; }
+
+    /* ---- Fields ---- */
+    &:is(.input, .select, .file-input) {
+      min-height: 21px !important;
+      padding: 3px 4px !important;
+      font-family: var(--font-sans) !important;
+      font-size: 12px !important;
+      line-height: 1.3 !important;
+      color: var(--w95-window-text) !important;
+      background-color: var(--w95-window) !important;
+      border: none !important;
+      box-shadow: var(--w95-sunken) !important;
+      outline: none !important;
+      caret-color: var(--w95-window-text) !important;
+    }
+    &:is(.input, .select, .file-input):is(:disabled, [disabled]) {
+      color: var(--w95-gray-text) !important;
+      background-color: var(--w95-face) !important;
+      opacity: 1 !important;
+    }
+    &.input::placeholder { color: var(--w95-gray-text) !important; }
+    &:is(.input, .select):is(.input-error, .select-error, [aria-invalid="true"]) {
+      box-shadow: var(--w95-sunken), inset 0 0 0 3px var(--color-error) !important;
+    }
+
+    /* Combo box: a raised arrow button on the right */
+    &.select {
+      appearance: none !important;
+      padding-inline-end: 22px !important;
+      background-image: var(--w95-arrow-down), linear-gradient(var(--w95-face), var(--w95-face)) !important;
+      background-repeat: no-repeat !important;
+      background-position: right 6px center, right 2px top 2px !important;
+      background-size: 7px 4px, 16px calc(100% - 4px) !important;
+    }
+
+    &.file-input::file-selector-button {
+      margin: -1px 6px -1px -2px;
+      padding: 2px 10px;
+      font: 12px var(--font-sans);
+      color: var(--w95-text);
+      background: var(--w95-face);
+      border: none;
+      box-shadow: var(--w95-raised);
+    }
+
+    /* ---- Checkbox, radio, toggle ---- */
+    &:is(.checkbox, .radio) {
+      width: 13px !important;
+      height: 13px !important;
+      background: var(--w95-window) !important;
+      border: none !important;
+      box-shadow: var(--w95-sunken) !important;
+    }
+    &.checkbox:checked::after {
+      inset: 2px !important;
+      background-color: var(--w95-window-text) !important;
+      mask-size: 100% !important;
+    }
+    &.radio { border-radius: 50% !important; }
+    &.radio:checked::after {
+      inset: 4px !important;
+      border-radius: 50% !important;
+      background: var(--w95-window-text) !important;
+    }
+    &:is(.checkbox, .radio, .toggle):disabled { background: var(--w95-face) !important; opacity: 1 !important; }
+
+    &.toggle {
+      --toggle-w: 2.75rem !important;
+      --toggle-h: 1.25rem !important;
+      background: var(--w95-window) !important;
+      border: none !important;
+      box-shadow: var(--w95-sunken) !important;
+    }
+    &.toggle:checked { background: var(--w95-select) !important; }
+    &.toggle::after {
+      top: 2px !important;
+      left: 2px !important;
+      width: calc(var(--toggle-h) - 4px) !important;
+      height: calc(var(--toggle-h) - 4px) !important;
+      background: var(--w95-face) !important;
+      box-shadow: var(--w95-raised) !important;
+    }
+    &.toggle:checked::after { transform: translateX(calc(var(--toggle-w) - var(--toggle-h))) !important; }
+
+    /* ---- Trackbar ---- */
+    &.range::-webkit-slider-runnable-track {
+      block-size: 4px !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-sunken) !important;
+    }
+    &.range::-moz-range-track {
+      block-size: 4px !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-sunken) !important;
+    }
+    &.range::-webkit-slider-thumb {
+      inline-size: 11px !important;
+      block-size: 21px !important;
+      margin-block-start: -8.5px !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-raised) !important;
+    }
+    &.range::-moz-range-thumb {
+      inline-size: 11px !important;
+      block-size: 21px !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-raised) !important;
+    }
+
+    /* ---- Progress: navy blocks in a sunken well ---- */
+    &:is(.progress, .meter) {
+      height: 20px !important;
+      padding: 2px !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-thin-sunken) !important;
+    }
+    &.progress::-webkit-progress-bar { background: transparent !important; }
+    &.progress::-webkit-progress-value {
+      background: repeating-linear-gradient(90deg, var(--progress-fill-b) 0 8px, transparent 8px 10px) !important;
+      box-shadow: none !important;
+    }
+    &.progress::-moz-progress-bar {
+      background: repeating-linear-gradient(90deg, var(--progress-fill-b) 0 8px, transparent 8px 10px) !important;
+      box-shadow: none !important;
+    }
+    &.progress:indeterminate { background: var(--w95-face) !important; }
+    &.progress:indeterminate::-webkit-progress-bar {
+      background: repeating-linear-gradient(90deg, var(--progress-fill-b) 0 8px, transparent 8px 10px) 0 0 / 30% 100% no-repeat !important;
+      animation: w95-marquee 2s linear infinite;
+    }
+
+    /* ---- Tabs: property-sheet tabs ---- */
+    &:is(.tabs, .tabs-boxed) {
+      gap: 0 !important;
+      padding: 2px 2px 0 !important;
+      border: none !important;
+      border-bottom: 1px solid var(--w95-hilight) !important;
+    }
+    &.tab {
+      margin-bottom: -1px !important;
+      padding: 3px 10px !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+      border: 1px solid !important;
+      border-color: var(--w95-hilight) var(--w95-dkshadow) var(--w95-hilight) var(--w95-hilight) !important;
+      box-shadow: inset -1px 0 var(--w95-shadow), inset 1px 1px var(--w95-light) !important;
+    }
+    &:is(.tab-active, .tab[aria-current='page'], .tab[aria-selected='true']) {
+      position: relative !important;
+      z-index: 1 !important;
+      margin-top: -2px !important;
+      margin-inline: -2px !important;
+      padding-bottom: 5px !important;
+      border-bottom-color: var(--w95-face) !important;
+    }
+
+    /* ---- Menus: navy highlight ---- */
+    &.menu { gap: 2px !important; padding: 3px !important; font-size: 12px !important; }
+    &.menu > ul { gap: 0 !important; }
+    &.menu .menu-title { color: var(--w95-gray-text) !important; font-size: 11px !important; }
+    &.menu > ul > li > a,
+    &.dropdown-content :is(a, button, label) {
+      padding: 3px 20px !important;
+      font-family: var(--font-sans) !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      color: var(--w95-text) !important;
+      background: transparent !important;
+      border: none !important;
+      text-decoration: none !important;
+    }
+    &.menu > ul > li > a:is(:hover, [aria-current="page"]),
+    &.dropdown-content :is(a, button, label):hover,
+    &.dropdown-item-active {
+      color: var(--w95-select-text) !important;
+      background: var(--w95-select) !important;
+    }
+    &.menu > ul > li > a[aria-current="page"] { font-weight: 700 !important; }
+    &.dropdown-content[popover] { padding: 2px !important; translate: none !important; transition: none !important; }
+    &.dropdown-divider {
+      margin: 3px 1px !important;
+      border: none !important;
+      border-top: 1px solid var(--w95-shadow) !important;
+      border-bottom: 1px solid var(--w95-hilight) !important;
+    }
+
+    /* ---- Tooltip: the yellow balloon ---- */
+    &.tooltip::before {
+      padding: 2px 4px !important;
+      font: 400 12px/1.3 var(--font-sans) !important;
+      color: var(--w95-tooltip-text) !important;
+      background: var(--w95-tooltip) !important;
+      border: 1px solid var(--w95-tooltip-text) !important;
+      box-shadow: none !important;
+    }
+
+    /* ---- Table: details view ---- */
+    &.tbl {
+      font-family: var(--font-sans) !important;
+      font-size: 12px !important;
+      color: var(--w95-window-text) !important;
+      background: var(--w95-window) !important;
+      box-shadow: var(--w95-sunken) !important;
+      border: 2px solid transparent !important;
+    }
+    &.tbl th {
+      padding: 2px 6px !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-raised) !important;
+    }
+    &.tbl td {
+      padding: 2px 6px !important;
+      color: var(--w95-window-text) !important;
+      background: transparent !important;
+      border: none !important;
+    }
+    &.tbl tbody tr:hover td {
+      color: var(--w95-select-text) !important;
+      background: var(--w95-select) !important;
+    }
+
+    /* ---- Group box ---- */
+    &.fieldset {
+      padding: 10px !important;
+      background: var(--w95-face) !important;
+      border: 1px solid var(--w95-shadow) !important;
+      box-shadow: inset 1px 1px var(--w95-hilight), 1px 1px var(--w95-hilight) !important;
+    }
+    &.fieldset > legend {
+      padding-inline: 3px !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      background: var(--w95-face) !important;
+    }
+
+    /* ---- Etched lines ---- */
+    &.divider { font-size: 12px !important; font-weight: 400 !important; color: var(--w95-text) !important; }
+    &.divider::before,
+    &.divider::after {
+      height: 2px !important;
+      background: linear-gradient(var(--w95-shadow) 50%, var(--w95-hilight) 50%) !important;
+    }
+    &.divider-vertical::before,
+    &.divider-vertical::after {
+      width: 2px !important;
+      height: auto !important;
+      background: linear-gradient(90deg, var(--w95-shadow) 50%, var(--w95-hilight) 50%) !important;
+    }
+
+    /* ---- Status-bar fields: badge, tag, kbd ---- */
+    &:is(.badge, .tag) {
+      font-family: var(--font-sans) !important;
+      font-size: 11px !important;
+      border: none !important;
+      box-shadow: var(--w95-thin-sunken) !important;
+    }
+    &.kbd {
+      font-family: var(--font-sans) !important;
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-raised) !important;
+      padding: 2px 6px !important;
+    }
+
+    /* ---- Alert: message box with the round Win95 icon ---- */
+    &.alert-icon {
+      color: var(--alert-icon-fg) !important;
+      background: radial-gradient(circle, var(--alert-icon-bg) 14px, transparent 15px) !important;
+    }
+    &.alert-desc { color: var(--w95-text) !important; }
+    &.alert-close {
+      margin: 12px !important;
+      font-family: var(--font-sans) !important;
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-raised) !important;
+    }
+    &.alert-close:active { box-shadow: var(--w95-pressed) !important; }
+
+    /* ---- Accordion: raised header ---- */
+    &.accordion > summary {
+      padding: 4px 8px !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+    }
+    &.accordion > summary:hover {
+      color: var(--w95-select-text) !important;
+      background: var(--w95-select) !important;
+    }
+    &.accordion-content { border-top: 1px solid var(--w95-shadow) !important; }
+
+    /* ---- Filter chip: latched toolbar button ---- */
+    &.filter-chip > span {
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-raised) !important;
+      transform: none !important;
+    }
+    &.filter-chip > input:checked + span {
+      background: var(--w95-checker) !important;
+      box-shadow: var(--w95-pressed) !important;
+    }
+
+    /* ---- Taskbar ---- */
+    &.navbar {
+      min-height: 28px !important;
+      padding: 2px 4px !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      color: var(--w95-text) !important;
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: inset 0 1px var(--w95-light), inset 0 2px var(--w95-hilight) !important;
+    }
+    &.navbar-primary {
+      color: var(--w95-title-text) !important;
+      background: var(--w95-titlebar) !important;
+      box-shadow: none !important;
+    }
+
+    /* ---- MS-DOS Prompt ---- */
+    &.code-block,
+    &.code-block > pre,
+    &.code-block > pre > code {
+      font-family: var(--w95-mono) !important;
+      --code-block-bg: #000000 !important;
+    }
+    &:is(code, pre, samp) { font-family: var(--w95-mono); }
+
+    /* ---- Steps & timeline markers ---- */
+    &.steps .step-marker {
+      background: var(--w95-face) !important;
+      border: none !important;
+      box-shadow: var(--w95-raised) !important;
+    }
+    &.steps > .step[aria-current="step"] > .step-marker {
+      color: var(--w95-select-text) !important;
+      background: var(--w95-select) !important;
+    }
+  }
+
+  /* ---- Classic scrollbars (Chromium/WebKit) ---- */
+  :scope::-webkit-scrollbar,
+  :scope *::-webkit-scrollbar { width: 16px; height: 16px; background: var(--w95-checker); }
+  :scope::-webkit-scrollbar-thumb,
+  :scope *::-webkit-scrollbar-thumb { background: var(--w95-face); box-shadow: var(--w95-raised); }
+  :scope::-webkit-scrollbar-corner,
+  :scope *::-webkit-scrollbar-corner { background: var(--w95-face); }
+  :scope::-webkit-scrollbar-button:single-button,
+  :scope *::-webkit-scrollbar-button:single-button {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background: var(--w95-face) no-repeat center;
+    box-shadow: var(--w95-raised);
+  }
+  :scope::-webkit-scrollbar-button:single-button:active,
+  :scope *::-webkit-scrollbar-button:single-button:active { box-shadow: var(--w95-pressed); }
+  :scope::-webkit-scrollbar-button:vertical:decrement,
+  :scope *::-webkit-scrollbar-button:vertical:decrement { background-image: var(--w95-arrow-up); }
+  :scope::-webkit-scrollbar-button:vertical:increment,
+  :scope *::-webkit-scrollbar-button:vertical:increment { background-image: var(--w95-arrow-down); }
+  :scope::-webkit-scrollbar-button:horizontal:decrement,
+  :scope *::-webkit-scrollbar-button:horizontal:decrement { background-image: var(--w95-arrow-left); }
+  :scope::-webkit-scrollbar-button:horizontal:increment,
+  :scope *::-webkit-scrollbar-button:horizontal:increment { background-image: var(--w95-arrow-right); }
+}
+
+@keyframes w95-marquee {
+  from { background-position: -30% 0; }
+  to   { background-position: 130% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="retro"] .progress:indeterminate::-webkit-progress-bar { animation: none; }
+}

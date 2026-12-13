@@ -131,7 +131,8 @@ export default plugin.withOptions<NullKitOptions>(
       const prefersEntry = themeEntries.find((e) => e.isPrefersDark)
       if (themeEntries.length || defaultColorScheme) {
         const darkName = prefersEntry && prefersEntry.name !== "light" ? prefersEntry.name : "dark"
-        const theme = `[data-theme="${darkName}"]`
+        // Any theme named "*dark" (dark, neon-dark) is a dark theme, matching the component @scope rules.
+        const theme = `:is([data-theme="${darkName}"], [data-theme$="dark"])`
         const boundary = `[data-theme]:not(${theme})`
         const darkMode = "--null-kit-dark-mode"
         // The selector covers theme roots and uninterrupted dark sections.

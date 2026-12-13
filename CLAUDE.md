@@ -123,6 +123,8 @@ Values: `#f2f2ee` / `#e4e4de` / `#c9c9c1` / `#a8a89f` / `#76766c` / `#4a4a42` / 
 with `data-null-kit-square`.
 
 ### Border widths
+Width says what a line separates: 2px = detail, 3px = object, 5px = region. With no radius or soft shadow, line weight carries the hierarchy.
+
 - Default on components: **3px**
 - Badge/tag borders: **2px**
 - Section headers/structural: **5px** (applied in user layouts)
@@ -182,6 +184,8 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 ## Theme Conventions
 
 - Theme switching: `<html data-theme="dark">` — no JS needed
+- Built-in themes: `light`, `dark` (`DEFAULT_THEMES` in `src/themes.ts`). Every other file in `lib/themes/` is opt-in: `neon`, `mono`, `ice`, `phosphor`, `hazard`, each with `-dark`, plus `retro` (Win95 easter egg: single theme, no `-dark`, reskins components with `!important`). Opt in via the plugin's `themes` option or `dist/themes/<name>.css` (export `null-kit/themes/<name>`). A new theme pair is just two files in `lib/themes/`
+- Dark theme names end in `dark`: component overrides and Tailwind's `dark:` variant match `[data-theme$="dark"]`
 - Nested themes: `data-theme` on any element re-declares the theme tokens there (`:root[data-theme=x], [data-theme=x]`) and paints its surface (`rootcolor.css`); component dark overrides use `@scope … to (…)` so they stop at a nested theme
 - System preference fallback: `src/base/rootcolor.css` via `prefers-color-scheme: dark`
 - Every theme must set `color-scheme: light | dark`
@@ -218,7 +222,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 4. Border: always `3px solid var(--rule-color, ...)`
 5. Radius: none (enforced globally, but don't add it)
 6. Color variants using single-dash: `.{name}-primary`, `.{name}-error` etc.
-7. Dark theme overrides inside `@scope ([data-theme="dark"]) to ([data-theme]:not([data-theme="dark"])) { :scope .{name} { … } }`, plus the same block under `@media (prefers-color-scheme: dark)` with scope root `:root:not([data-theme])`. Never `:root[data-theme="dark"] .{name}`: it leaks into nested `data-theme="light"` subtrees
+7. Dark theme overrides inside `@scope ([data-theme$="dark"]) to ([data-theme]:not([data-theme$="dark"])) { :scope .{name} { … } }`, plus the same block under `@media (prefers-color-scheme: dark)` with scope root `:root:not([data-theme])`. `$="dark"` matches every dark theme (`dark`, `neon-dark`). Use `--color-primary` / `--rule-color` inside, not `--acid`, so each dark theme keeps its own colors. Never `:root[data-theme="dark"] .{name}`: it leaks into nested `data-theme="light"` subtrees
 8. Run `pnpm --filter null-kit run build` — verify in `dist/null-kit.css`
 9. Add a docs page under `packages/docs/src/components/` with a ` ```html demo ` block that uses every new class. CI runs `pnpm --filter @null-kit/docs run check:demos`, which fails on any class without a live demo
 10. Add to inventory below
