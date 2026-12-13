@@ -82,16 +82,34 @@ test('neon themes swap primary, and neon-dark gets dark component styling', asyn
       <input class="input" id="nd-input" aria-label="x"><div id="nd-util" class="dark:bg-primary"></div>
       <section data-theme="neon"><div id="nested-light" class="dark:bg-primary"></div></section></section>
   `
-  const standalone = await openPage(t, standaloneCss, html)
+  const themeFile = (name) => readFile(new URL(`../dist/themes/${name}.css`, import.meta.url), 'utf8')
+  const optIn = [standaloneCss, await themeFile('neon'), await themeFile('neon-dark')].join('\n')
+  const standalone = await openPage(t, optIn, html)
   // Light neon: dark th, primary text. Neon-dark: primary th background, primary input text.
   assert.equal(await computed(standalone.locator('#neon-th'), 'color'), magenta)
   assert.equal(await computed(standalone.locator('#nd-th'), 'background-color'), magenta)
   assert.equal(await computed(standalone.locator('#nd-input'), 'color'), magenta)
 
-  const plugin = await openPage(t, pluginCss, html)
+  const compiled = await compile('@layer base, utilities; @layer utilities { @tailwind utilities; } @plugin "null-kit" { themes: light --default, dark --prefersdark, neon, neon-dark; }', {
+    loadModule: async () => ({ module: nullKit }),
+  })
+  const plugin = await openPage(t, compiled.build(['dark:bg-primary']), html)
   assert.equal(await computed(plugin.locator('#neon-util'), 'background-color'), 'rgba(0, 0, 0, 0)')
   assert.equal(await computed(plugin.locator('#nd-util'), 'background-color'), magenta)
   assert.equal(await computed(plugin.locator('#nested-light'), 'background-color'), 'rgba(0, 0, 0, 0)')
+})
+
+test('only light and dark are built in; other themes are opt-in', async () => {
+  for (const css of [standaloneCss, pluginCss]) {
+    assert.match(css, /data-theme="dark"/)
+    assert.doesNotMatch(css, /data-theme="(neon|mono|ice|phosphor|hazard)(-dark)?"/)
+  }
+  for (const name of ['neon', 'mono', 'ice', 'phosphor', 'hazard']) {
+    for (const theme of [name, `${name}-dark`]) {
+      const css = await readFile(new URL(`../dist/themes/${theme}.css`, import.meta.url), 'utf8')
+      assert.match(css, new RegExp(`\\[data-theme="${theme}"\\]`))
+    }
+  }
 })
 
 test('neon can be the default and system-dark theme through the plugin options', async (t) => {

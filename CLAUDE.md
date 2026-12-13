@@ -184,6 +184,8 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 ## Theme Conventions
 
 - Theme switching: `<html data-theme="dark">` — no JS needed
+- Built-in themes: `light`, `dark` (`DEFAULT_THEMES` in `src/themes.ts`). Every other file in `lib/themes/` is opt-in: `neon`, `mono`, `ice`, `phosphor`, `hazard`, each with `-dark`. Opt in via the plugin's `themes` option or `dist/themes/<name>.css` (export `null-kit/themes/<name>`). A new theme pair is just two files in `lib/themes/`
+- Dark theme names end in `dark`: component overrides and Tailwind's `dark:` variant match `[data-theme$="dark"]`
 - Nested themes: `data-theme` on any element re-declares the theme tokens there (`:root[data-theme=x], [data-theme=x]`) and paints its surface (`rootcolor.css`); component dark overrides use `@scope … to (…)` so they stop at a nested theme
 - System preference fallback: `src/base/rootcolor.css` via `prefers-color-scheme: dark`
 - Every theme must set `color-scheme: light | dark`

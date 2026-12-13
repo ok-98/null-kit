@@ -67,18 +67,16 @@ Or in HTML:
 
 ## Theme switching
 
-null-kit ships four themes: `light`, `dark`, `neon` and `neon-dark`. Pick one with the `data-theme` attribute on `<html>`:
+null-kit has `light` and `dark` built in. Pick one with the `data-theme` attribute on `<html>`:
 
 ```html
 <!-- Light (default; dark when the system prefers dark) -->
 <html>
 
 <html data-theme="dark">
-<html data-theme="neon">
-<html data-theme="neon-dark">
 ```
 
-See [Themes](/themes) for what each theme looks like, how to change the default theme, theme scoping and custom themes.
+Five more pairs are opt-in: `neon`, `mono`, `ice`, `phosphor` and `hazard`, each with a `-dark` variant. See [Themes](/themes) for what they look like, how to add them, how to change the default theme, theme scoping and custom themes.
 
 ## Square corners
 

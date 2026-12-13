@@ -5,7 +5,7 @@
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 
-import { useNullKitTheme } from './palette'
+import { OPT_IN_THEMES, useNullKitTheme } from './palette'
 
 const props = defineProps<{
   code: string // encodeURIComponent'd markup
@@ -24,6 +24,7 @@ const srcdoc = `<!doctype html>
 <meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="${withBase('/preview/null-kit.min.css')}">
+${OPT_IN_THEMES.map((name) => `<link rel="stylesheet" href="${withBase(`/preview/themes/${name}.css`)}">`).join('\n')}
 <style>
   body { margin: 0; padding: 24px; font-family: var(--font-sans); }
   body.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }

@@ -1,3 +1,4 @@
 # copied from null-kit by `pnpm run copy-css`
 src/public/preview/null-kit.min.css
+src/public/preview/themes/
 .vitepress/cache

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "copy-css": "node -e \"require('fs').cpSync(require.resolve('null-kit/css').replace('null-kit.css','null-kit.min.css'),'src/public/preview/null-kit.min.css')\"",
+    "copy-css": "node -e \"const fs=require('fs'),css=require.resolve('null-kit/css');fs.cpSync(css.replace('null-kit.css','null-kit.min.css'),'src/public/preview/null-kit.min.css');fs.cpSync(css.replace('null-kit.css','themes'),'src/public/preview/themes',{recursive:true})\"",
     "dev": "pnpm run copy-css && vitepress dev",
     "build": "pnpm run copy-css && vitepress build",
     "preview": "vitepress preview",

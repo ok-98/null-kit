@@ -6,7 +6,9 @@ export interface ThemeEntry {
   isPrefersDark: boolean
 }
 
-const DEFAULT_THEMES = "light --default, dark --prefersdark, neon, neon-dark"
+// Every other theme in lib/themes is opt-in: list it in the plugin's `themes` option,
+// or link dist/themes/<name>.css next to the prebuilt CSS.
+const DEFAULT_THEMES = "light --default, dark --prefersdark"
 
 export function parseThemesOption(input: string | string[] | undefined): ThemeEntry[] {
   const str = input == null

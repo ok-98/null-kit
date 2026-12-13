@@ -1,4 +1,4 @@
-import { copyFileSync, watchFile } from 'node:fs'
+import { copyFileSync, cpSync, watchFile } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
@@ -7,6 +7,9 @@ import { defineConfig } from 'vitepress'
 // `pnpm dev` copies the built CSS once; keep the copy in step with later rebuilds
 const builtCss = createRequire(import.meta.url).resolve('null-kit/css').replace('null-kit.css', 'null-kit.min.css')
 const previewCss = fileURLToPath(new URL('../src/public/preview/null-kit.min.css', import.meta.url))
+// Opt-in themes (dist/themes/*.css), linked by the demo frames
+const builtThemes = builtCss.replace('null-kit.min.css', 'themes')
+const previewThemes = fileURLToPath(new URL('../src/public/preview/themes', import.meta.url))
 
 export default defineConfig({
   title: 'null-kit',
@@ -21,6 +24,7 @@ export default defineConfig({
       configureServer(server) {
         watchFile(builtCss, { interval: 500 }, () => {
           copyFileSync(builtCss, previewCss)
+          cpSync(builtThemes, previewThemes, { recursive: true })
           server.ws.send({ type: 'full-reload' })
         })
       },
@@ -48,7 +52,7 @@ export default defineConfig({
 
   head: [
     // Apply the stored palette before first paint (theme/palette.ts keeps it in sync).
-    ['script', {}, `document.documentElement.dataset.palette = localStorage.getItem('nk-palette') === 'neon' ? 'neon' : 'null'`],
+    ['script', {}, `document.documentElement.dataset.palette = localStorage.getItem('nk-palette') || 'null'`],
     ['link', {
       rel: 'preconnect',
       href: 'https://fonts.googleapis.com',
