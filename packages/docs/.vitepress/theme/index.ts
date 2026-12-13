@@ -1,8 +1,10 @@
-import './custom.css'
-
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { h } from 'vue'
+
+// After vitepress/theme: its :root/.dark vars have the same specificity as
+// ours, so the stylesheet loaded last wins.
+import './custom.css'
 
 import Demo from './Demo.vue'
 import HomeHero from './HomeHero.vue'
