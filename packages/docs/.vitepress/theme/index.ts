@@ -9,6 +9,7 @@ import './custom.css'
 
 import Demo from './Demo.vue'
 import HomeHero from './HomeHero.vue'
+import ThemeGenerator from './ThemeGenerator.vue'
 import ThemeToggle from './ThemeToggle.vue'
 
 // null-kit itself loads only inside iframes (the homepage preview and <Demo>):
@@ -17,6 +18,7 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('Demo', Demo)
+    app.component('ThemeGenerator', ThemeGenerator)
   },
   Layout: () => h(DefaultTheme.Layout, null, {
     'home-hero-before': () => h(HomeHero),

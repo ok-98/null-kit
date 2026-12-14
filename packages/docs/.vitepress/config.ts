@@ -78,6 +78,7 @@ export default defineConfig({
           { text: 'Getting Started', link: '/getting-started' },
           { text: 'Design Tokens', link: '/design-tokens' },
           { text: 'Themes', link: '/themes' },
+          { text: 'Theme Generator', link: '/theme-generator' },
         ],
       },
       {
