@@ -1,5 +1,12 @@
 # null-kit-mcp
 
+## 0.1.7
+
+### Patch Changes
+
+- 00c1b5d: Describe semantic colors by role (primary: CTAs; secondary: destructive actions) and stop claiming fixed hex values that opt-in themes override. The colors utility now lists `rule` and warns against raw palette classes in markup.
+- 00c1b5d: Add classes the catalog was missing: the alert parts (`.alert-icon`, `.alert-body`, `.alert-title`, `.alert-desc`, `.alert-close`), `.avatar-group`, `.modal-desc` and `.tab-active`.
+
 ## 0.1.6
 
 ### Patch Changes
