@@ -225,7 +225,25 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 7. Dark theme overrides inside `@scope ([data-theme$="dark"]) to ([data-theme]:not([data-theme$="dark"])) { :scope .{name} { … } }`, plus the same block under `@media (prefers-color-scheme: dark)` with scope root `:root:not([data-theme])`. `$="dark"` matches every dark theme (`dark`, `neon-dark`). Use `--color-primary` / `--rule-color` inside, not `--acid`, so each dark theme keeps its own colors. Never `:root[data-theme="dark"] .{name}`: it leaks into nested `data-theme="light"` subtrees
 8. Run `pnpm --filter null-kit run build` — verify in `dist/null-kit.css`
 9. Add a docs page under `packages/docs/src/components/` with a ` ```html demo ` block that uses every new class. CI runs `pnpm --filter @null-kit/docs run check:demos`, which fails on any class without a live demo
-10. Add to inventory below
+10. Add an entry to `packages/null-kit-mcp/src/catalog.ts` (see below)
+11. Add to inventory below
+
+## Keeping docs, MCP and JSDoc in sync
+
+The CSS in `packages/null-kit/lib/` is the source of truth. Four places describe it, and none of them updates itself:
+
+| Place | What it holds | Checked by CI? |
+|---|---|---|
+| `packages/docs/src/` | Pages with live demos | Yes: `check:demos` fails on a class without a demo |
+| `packages/null-kit-mcp/src/catalog.ts` | Classes, CSS vars, tokens for AI assistants | **No** |
+| JSDoc in `packages/null-kit/src/*.ts` | Plugin option types, for contributors (no `.d.ts` ships) | **No** |
+| Component Inventory below | Quick reference | **No** |
+
+Rules:
+- Any change that adds, renames or removes a class, CSS var, token, plugin option or theme updates **all four in the same change**. Grep for the old name across `packages/` and `CLAUDE.md` before calling it done.
+- `catalog.ts`: every class must appear in the entry's `baseClass`, `variants`, `modifiers`, `description` or `usageExample`. Sub-parts (`.alert-title`, `.modal-desc`) go in the description as a "Structure:" line and in the usage example. Token `value`s must match `properties.css` / `themes/light.css` / `themes/dark.css`; describe colors by role, and never claim one fixed hex for a semantic token, since opt-in themes remap them.
+- Plugin options (`NullKitOptions` in `src/index.ts`, `NullKitThemeOptions` in `src/theme.ts`) keep JSDoc on every field, matching what `docs/src/themes.md` and `getting-started.md` say.
+- A `catalog.ts` change needs a `null-kit-mcp` patch changeset. JSDoc-only changes in `null-kit/src` need none: no types ship.
 
 ## Component Inventory
 
@@ -243,7 +261,7 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 | Keyboard Shortcuts | `lib/components/kbd.css` | `.kbd` | stable |
 | Select | `lib/components/select.css` | `.select` `.select-error` | stable |
 | Panel + Labelbar | `lib/components/card.css` | `.panel` `-inv` `-slab` `-slab-sm` `-slab-lg` · `.labelbar` `-primary` `-secondary` `-success` `-warning` `-error` `-info` | stable |
-| Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` | stable |
+| Alert | `lib/components/alert.css` | `.alert` `-success` `-warning` `-error` `-info` `-secondary` · `.alert-icon` `.alert-body` `.alert-title` `.alert-desc` `.alert-close` | stable |
 | Avatar | `lib/components/avatar.css` | `.avatar` `-ring` `-online` `-offline` `-xs/sm/md/lg/xl` · `.avatar-group` | stable |
 | Modal | `lib/components/modal.css` | `.modal` `.modal-box` `.modal-title` `.modal-desc` `.modal-actions` `.modal-backdrop` `.modal-error` `-sm/md/lg/xl/full` | stable |
 | Progress | `lib/components/progress.css` | `.progress` `-secondary` `-success` `-error` `-warning` `-info` | stable |

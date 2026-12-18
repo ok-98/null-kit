@@ -9,8 +9,31 @@ import plugin from "tailwindcss/plugin"
 import type { ColorScheme } from "./theme.js"
 import { buildThemeBlocks, parseThemesOption } from "./themes.js"
 
+/**
+ * Options for `@plugin "null-kit" { … }`.
+ *
+ * @example
+ * ```css
+ * @plugin "null-kit" {
+ *   exclude: "modal, avatar";
+ *   themes: light --default, dark --prefersdark, neon, neon-dark;
+ * }
+ * ```
+ */
 export interface NullKitOptions {
+  /**
+   * Components or utilities to leave out, as a comma-separated string or array.
+   * Names are the CSS file names in `lib/components` and `lib/utilities`
+   * (`card` for Panel + Labelbar, `glitch`, `join`), not class names.
+   */
   exclude?: string | string[]
+  /**
+   * Themes to include, from `lib/themes`, as a comma-separated string or array.
+   * Default: `light --default, dark --prefersdark`. Listing themes replaces the
+   * default, so keep `light` and `dark` in the list if you still want them.
+   * `--default` marks the theme used without `data-theme`; `--prefersdark` the one
+   * used instead when the system prefers dark. Unknown names are skipped with a warning.
+   */
   themes?: string | string[]
 }
 

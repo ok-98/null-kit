@@ -2,7 +2,19 @@
 
 Plain-CSS color classes for the prebuilt `null-kit/css` stylesheet, which has no Tailwind. With the Tailwind plugin, use Tailwind's own utilities instead (`bg-primary`, `hover:bg-primary`, `bg-primary/50`); they read the same tokens.
 
-Semantic names (`primary`, `base-100`, `rule` …) follow the theme. Raw accents (`acid`, `green`, `magenta`, `cyan`, `amber`, `blood`) and the `concrete-*` ramp never change.
+Semantic names follow the theme. Pick them by role, not by hue:
+
+- `primary`: main brand color, CTAs, active and hover highlights
+- `secondary`: second brand color, destructive actions
+- `accent`: links, info highlights
+- `neutral`: inverted, high-contrast blocks
+- `base-100` / `base-200` / `base-300`: page and surface backgrounds, from lowest to most raised; `base-content` is text on them
+- `info` / `success` / `warning` / `error`: status
+- `rule`: borders and rule lines (black in light, acid in dark)
+
+Each fill has a `-content` partner: the text color that reads on it. See [Design Tokens](../design-tokens.md#using-tokens-in-tailwind-markup) for the token behind each name.
+
+Raw accents (`acid`, `green`, `magenta`, `cyan`, `amber`, `blood`) and the `concrete-*` ramp never change, so they ignore the theme. Use semantic names in markup.
 
 ## Background
 
@@ -37,7 +49,7 @@ Pair a fill with its `-content` text color, as each swatch here does.
 </div>
 ```
 
-Raw accents and the concrete ramp:
+Raw accents and the concrete ramp, for theme and component work. They stay the same color in every theme, so prefer the semantic names above in markup:
 
 ```html demo
 <style>

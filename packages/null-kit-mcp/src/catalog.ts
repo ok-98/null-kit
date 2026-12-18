@@ -63,9 +63,10 @@ export const COMPONENTS: Component[] = [
       '.alert-secondary',
     ],
     modifiers: [],
-    description: 'Alert/notification banner with optional icon slot.',
+    description:
+      'Alert/notification banner. Three-column grid: .alert-icon (48px cell), .alert-body (holds .alert-title + .alert-desc), .alert-close (48px button). Each part is optional.',
     usageExample:
-      '<div class="alert alert-success"><span>Operation completed.</span></div>',
+      '<div class="alert alert-success" role="status"><span class="alert-icon" aria-hidden="true">✦</span><div class="alert-body"><span class="alert-title">Saved</span><span class="alert-desc">Operation completed.</span></div><button class="alert-close" aria-label="Dismiss">✕</button></div>',
   },
   {
     name: 'app-shell',
@@ -97,7 +98,7 @@ export const COMPONENTS: Component[] = [
     variants: ['.avatar-ring', '.avatar-online', '.avatar-offline'],
     modifiers: ['.avatar-xs', '.avatar-sm', '.avatar-md', '.avatar-lg', '.avatar-xl'],
     description:
-      'Avatar image container with optional ring and online/offline status.',
+      'Avatar image container with optional ring and online/offline status. Wrap several in .avatar-group for an overlapping stack.',
     usageExample:
       '<div class="avatar avatar-md avatar-online"><img src="photo.jpg" alt="User" /></div>',
   },
@@ -477,13 +478,14 @@ export const COMPONENTS: Component[] = [
     variants: ['.modal-error'],
     modifiers: ['.modal-sm', '.modal-md', '.modal-lg', '.modal-xl', '.modal-full'],
     description:
-      'Native dialog. To dismiss on outside click, place a form with method="dialog" and class="modal-backdrop" before the .modal-box.',
+      'Native dialog. Structure: .modal-box > .modal-title + .modal-desc + .modal-actions. To dismiss on outside click, place a form with method="dialog" and class="modal-backdrop" before the .modal-box.',
     usageExample:
       `<button class="btn" type="button" commandfor="settings-dialog" command="show-modal">Open settings</button>
 <dialog class="modal modal-md" id="settings-dialog" aria-labelledby="settings-title">
   <form method="dialog" class="modal-backdrop"><button tabindex="-1" aria-label="Close settings"></button></form>
   <div class="modal-box">
     <h2 class="modal-title" id="settings-title">Settings</h2>
+    <p class="modal-desc">Changes apply to every node.</p>
     <form method="dialog" class="modal-actions"><button class="btn" autofocus>Close</button></form>
   </div>
 </dialog>`,
@@ -691,9 +693,9 @@ export const COMPONENTS: Component[] = [
       '--tab-border': 'transparent',
     },
     variants: ['.tabs-boxed'],
-    modifiers: [],
+    modifiers: ['.tab-active'],
     description:
-      'Use .tab on navigation links and aria-current="page" on the current link. Interactive tab panels require keyboard and selection behavior in the application.',
+      'Use .tab on navigation links and aria-current="page" on the current link; .tab-active marks the current tab when aria-current or aria-selected is not available. Interactive tab panels require keyboard and selection behavior in the application.',
     usageExample:
       '<nav class="tabs" aria-label="System pages"><a class="tab" href="/system" aria-current="page">Overview</a><a class="tab" href="/system/network">Network</a></nav>',
   },
@@ -824,7 +826,7 @@ export const UTILITIES: Component[] = [
     variants: ['.bg-{color}', '.text-{color}', '.border-{color}', '.ring-{color}', '.fill-{color}', '.stroke-{color}'],
     modifiers: [],
     description:
-      'Plain-CSS color helpers for the prebuilt dist/null-kit.css (no hover:/md: variants). {color} is a semantic name: primary, secondary, accent, neutral, info, success, warning, error, their -content pairs, base-100/200/300, base-content. With the Tailwind plugin, prefer the registered Tailwind utilities (bg-primary, hover:bg-primary, bg-primary/50).',
+      'Plain-CSS color helpers for the prebuilt dist/null-kit.css (no hover:/md: variants). {color} is a semantic name: primary, secondary, accent, neutral, info, success, warning, error, their -content pairs, base-100/200/300, base-content, rule (borders). Raw palette classes (bg-acid, bg-concrete-*) also exist but ignore the theme: use semantic names in markup. With the Tailwind plugin, prefer the registered Tailwind utilities (bg-primary, hover:bg-primary, bg-primary/50).',
     usageExample: '<div class="bg-primary text-primary-content border-rule">ONLINE</div>',
   },
   {
@@ -970,7 +972,8 @@ export const TOKEN_GROUPS: TokenGroup[] = [
       {
         name: '--color-primary',
         value: 'var(--acid)',
-        description: 'Primary brand color. #c6ff00 in both themes.',
+        description:
+          'Primary brand color: CTAs, active and hover highlights. Acid in light and dark; opt-in themes remap it.',
       },
       {
         name: '--color-primary-content',
@@ -980,7 +983,8 @@ export const TOKEN_GROUPS: TokenGroup[] = [
       {
         name: '--color-secondary',
         value: 'var(--magenta)',
-        description: 'Secondary brand color. #ff00a8 in both themes.',
+        description:
+          'Second brand color: destructive actions. Magenta in light and dark; opt-in themes remap it.',
       },
       {
         name: '--color-secondary-content',
@@ -990,7 +994,8 @@ export const TOKEN_GROUPS: TokenGroup[] = [
       {
         name: '--color-accent',
         value: 'var(--cyan)',
-        description: 'Third accent color: links, info highlights. #00f0ff in both themes.',
+        description:
+          'Third accent color: links, info highlights. Cyan in light and dark; opt-in themes remap it.',
       },
       {
         name: '--color-accent-content',
