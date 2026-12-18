@@ -79,6 +79,7 @@ export default defineConfig({
           { text: 'Design Tokens', link: '/design-tokens' },
           { text: 'Themes', link: '/themes' },
           { text: 'Theme Generator', link: '/theme-generator' },
+          { text: 'AI Coding Assistants', link: '/mcp' },
         ],
       },
       {
