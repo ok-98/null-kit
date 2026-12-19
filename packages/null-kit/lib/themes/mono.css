@@ -40,6 +40,8 @@
   --rule-color: var(--concrete-900);
   --focus-ring: var(--concrete-900);
 
+  --tbl-head-fg: var(--concrete-0);
+
   --radius-box:      0px;
   --radius-field:    0px;
   --radius-selector: 0px;

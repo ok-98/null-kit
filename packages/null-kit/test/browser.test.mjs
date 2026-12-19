@@ -99,12 +99,100 @@ test('neon themes swap primary, and neon-dark gets dark component styling', asyn
   assert.equal(await computed(plugin.locator('#nested-light'), 'background-color'), 'rgba(0, 0, 0, 0)')
 })
 
+const themeCss = (...names) => Promise.all(names.map((name) => readFile(new URL(`../dist/themes/${name}.css`, import.meta.url), 'utf8')))
+
+// A canvas turns any computed color, such as oklab(), into 8-bit RGB
+const rgb = (locator, property) => locator.evaluate((element, property) => {
+  const { defaultView } = element.ownerDocument
+  const context = element.ownerDocument.createElement('canvas').getContext('2d')
+  context.fillStyle = defaultView.getComputedStyle(element).getPropertyValue(property)
+  context.fillRect(0, 0, 1, 1)
+  return [...context.getImageData(0, 0, 1, 1).data].join(' ')
+}, property)
+
+function contrast(a, b) {
+  const luminance = (color) => {
+    const [r, g, b] = color.match(/\d+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+test('table headers stay readable in themes with a dark primary', async (t) => {
+  const names = ['mono', 'ash', 'mono-dark', 'ash-dark']
+  const page = await openPage(t, [standaloneCss, ...await themeCss(...names)].join('\n'), names.map((name) => (
+    `<section data-theme="${name}"><table class="tbl"><thead><tr><th id="${name}">A</th></tr></thead></table></section>`
+  )).join(''))
+  for (const name of names) {
+    const th = page.locator(`#${name}`)
+    const ratio = contrast(await rgb(th, 'color'), await rgb(th, 'background-color'))
+    assert.ok(ratio >= 4.5, `${name}: ${ratio.toFixed(2)}:1`)
+  }
+})
+
+test('buttons and FABs take their slab from the theme, across nested themes', async (t) => {
+  const page = await openPage(t, [standaloneCss, ...await themeCss('ash')].join('\n'), `
+    <style>* { transition: none !important } .fab { position: static !important }</style>
+    <section data-theme="ash" style="padding: 20px">
+      <button class="btn" id="ash-btn">A</button><button class="fab" id="ash-fab">A</button>
+      <section data-theme="light" style="padding: 20px">
+        <button class="btn" id="light-btn">A</button><button class="fab" id="light-fab">A</button>
+      </section>
+    </section>
+  `)
+  const slab = (theme, size) => `${theme === 'ash' ? 'rgb(201, 201, 193)' : 'rgb(0, 0, 0)'} ${size}px ${size}px 0px 0px`
+  for (const [theme, rest, hover] of [['ash', 2, 4], ['light', 4, 8]]) {
+    for (const part of ['btn', 'fab']) {
+      const button = page.locator(`#${theme}-${part}`)
+      await page.mouse.move(0, 0)
+      assert.equal(await computed(button, 'box-shadow'), slab(theme, rest))
+      await button.hover()
+      assert.equal(await computed(button, 'box-shadow'), slab(theme, hover))
+    }
+  }
+})
+
+test('dark panels sit on the theme canvas, not on a fixed near-black', async (t) => {
+  const page = await openPage(t, [standaloneCss, ...await themeCss('ash-dark')].join('\n'), `
+    <section data-theme="ash-dark" id="canvas"><div class="panel" id="panel"></div></section>
+  `)
+  const canvas = await computed(page.locator('#canvas'), 'background-color')
+  assert.equal(canvas, 'rgb(26, 26, 24)')
+  assert.equal(await computed(page.locator('#panel'), 'background-color'), canvas)
+})
+
+test('ash pages have no texture, despite the one the default themes paint', async (t) => {
+  for (const colorScheme of ['light', 'dark']) {
+    const page = await openPage(t, [standaloneCss, ...await themeCss('ash', 'ash-dark')].join('\n'), '<p>A</p>', { colorScheme })
+    assert.notEqual(await computed(page.locator('body'), 'background-image'), 'none')
+    for (const name of ['ash', 'ash-dark']) {
+      await page.locator('html').evaluate((element, theme) => { element.dataset.theme = theme }, name)
+      assert.equal(await computed(page.locator('body'), 'background-image'), 'none', name)
+    }
+  }
+})
+
+test('links and tabs, which use the rule color as text, stay readable in ash', async (t) => {
+  const names = ['ash', 'ash-dark']
+  const page = await openPage(t, [standaloneCss, ...await themeCss(...names)].join('\n'), names.map((name) => (
+    `<section data-theme="${name}" id="${name}"><button class="btn btn-link" style="transition: none">A</button><div class="tabs"><a class="tab tab-active" style="transition: none">A</a></div></section>`
+  )).join(''))
+  for (const name of names) {
+    const canvas = await rgb(page.locator(`#${name}`), 'background-color')
+    for (const part of ['.btn-link', '.tab-active']) {
+      const ratio = contrast(await rgb(page.locator(`#${name} ${part}`), 'color'), canvas)
+      assert.ok(ratio >= 4.5, `${name} ${part}: ${ratio.toFixed(2)}:1`)
+    }
+  }
+})
+
 test('only light and dark are built in; other themes are opt-in', async () => {
   for (const css of [standaloneCss, pluginCss]) {
     assert.match(css, /data-theme="dark"/)
-    assert.doesNotMatch(css, /data-theme="(neon|mono|ice|phosphor|hazard)(-dark)?"|data-theme="retro"/)
+    assert.doesNotMatch(css, /data-theme="(neon|mono|ash|ice|phosphor|hazard)(-dark)?"|data-theme="retro"/)
   }
-  for (const name of ['neon', 'mono', 'ice', 'phosphor', 'hazard', 'retro']) {
+  for (const name of ['neon', 'mono', 'ash', 'ice', 'phosphor', 'hazard', 'retro']) {
     for (const theme of name === 'retro' ? [name] : [name, `${name}-dark`]) {
       const css = await readFile(new URL(`../dist/themes/${theme}.css`, import.meta.url), 'utf8')
       assert.match(css, new RegExp(`\\[data-theme="${theme}"\\]`))

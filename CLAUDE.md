@@ -160,10 +160,12 @@ font-family: var(--font-mono);     /* JetBrains Mono */
     /* 1. Define --{name}-* vars using theme tokens as defaults */
     --btn-bg: var(--color-base-100);
     --btn-border: var(--rule-color, var(--color-base-content));
+    --btn-shadow: var(--shadow-slab-sm);
 
     /* 2. Apply vars to properties */
     background-color: var(--btn-bg);
     border: 3px solid var(--btn-border);
+    box-shadow: var(--btn-shadow);
   }
 
   /* 3. Variants override only the vars they change */
@@ -184,11 +186,13 @@ font-family: var(--font-mono);     /* JetBrains Mono */
 ## Theme Conventions
 
 - Theme switching: `<html data-theme="dark">` — no JS needed
-- Built-in themes: `light`, `dark` (`DEFAULT_THEMES` in `src/themes.ts`). Every other file in `lib/themes/` is opt-in: `neon`, `mono`, `ice`, `phosphor`, `hazard`, each with `-dark`, plus `retro` (Win95 easter egg: single theme, no `-dark`, reskins components with `!important`). Opt in via the plugin's `themes` option or `dist/themes/<name>.css` (export `null-kit/themes/<name>`). A new theme pair is just two files in `lib/themes/`
+- Built-in themes: `light`, `dark` (`DEFAULT_THEMES` in `src/themes.ts`). Every other file in `lib/themes/` is opt-in: `neon`, `mono`, `ash`, `ice`, `phosphor`, `hazard`, each with `-dark`, plus `retro` (Win95 easter egg: single theme, no `-dark`, reskins components with `!important`). `ash` is a calmer `mono`: charcoal, steel primary, rust secondary, small pale slabs, and the only pair that mutes the accent and status colors (`color-mix` with `--concrete-*`). Opt in via the plugin's `themes` option or `dist/themes/<name>.css` (export `null-kit/themes/<name>`). A new theme pair is just two files in `lib/themes/`
 - Dark theme names end in `dark`: component overrides and Tailwind's `dark:` variant match `[data-theme$="dark"]`
 - Nested themes: `data-theme` on any element re-declares the theme tokens there (`:root[data-theme=x], [data-theme=x]`) and paints its surface (`rootcolor.css`); component dark overrides use `@scope … to (…)` so they stop at a nested theme
 - System preference fallback: `src/base/rootcolor.css` via `prefers-color-scheme: dark`
 - Every theme must set `color-scheme: light | dark`
+- Components use `--color-base-100` for the canvas and `--shadow-slab*` for slabs, never a fixed `--concrete-800` or pixel offset: `ash` changes both
+- `--tbl-head-bg` / `--tbl-head-fg`: optional tokens for light table headers, for themes whose primary is too dark for a black header (`mono`, `ash`)
 - `--rule-color` is the key theme differentiator:
   - Light: `--concrete-900` (black borders)
   - Dark: `--acid` (chartreuse borders)

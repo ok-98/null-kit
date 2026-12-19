@@ -56,7 +56,7 @@ Light and dark ship built in. Set `data-theme` on `<html>`, or on any element to
 <html data-theme="dark">
 ```
 
-Five more pairs are opt-in, each with a `-dark` variant: `neon`, `mono`, `ice`, `phosphor`, `hazard`. So is `retro`, a single Windows 95/98 easter egg theme. List them in the plugin options, or link `dist/themes/<name>.css` next to the prebuilt CSS:
+Six more pairs are opt-in, each with a `-dark` variant: `neon`, `mono`, `ash`, `ice`, `phosphor`, `hazard`. So is `retro`, a single Windows 95/98 easter egg theme. List them in the plugin options, or link `dist/themes/<name>.css` next to the prebuilt CSS:
 
 ```css
 @plugin "null-kit" {

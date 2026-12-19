@@ -76,7 +76,7 @@ null-kit has `light` and `dark` built in. Pick one with the `data-theme` attribu
 <html data-theme="dark">
 ```
 
-Five more pairs are opt-in: `neon`, `mono`, `ice`, `phosphor` and `hazard`, each with a `-dark` variant. So is `retro`, a single Windows 95/98 easter egg theme. See [Themes](/themes) for what they look like, how to add them, how to change the default theme, theme scoping and custom themes.
+Six more pairs are opt-in: `neon`, `mono`, `ash`, `ice`, `phosphor` and `hazard`, each with a `-dark` variant. So is `retro`, a single Windows 95/98 easter egg theme. See [Themes](/themes) for what they look like, how to add them, how to change the default theme, theme scoping and custom themes.
 
 ## Square corners
 

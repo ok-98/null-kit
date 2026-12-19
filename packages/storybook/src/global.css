@@ -1,4 +1,4 @@
 @import "tailwindcss";
 @plugin "null-kit" {
-  themes: light --default, dark --prefersdark, neon, neon-dark, mono, mono-dark, ice, ice-dark, phosphor, phosphor-dark, hazard, hazard-dark, retro;
+  themes: light --default, dark --prefersdark, neon, neon-dark, mono, mono-dark, ash, ash-dark, ice, ice-dark, phosphor, phosphor-dark, hazard, hazard-dark, retro;
 }

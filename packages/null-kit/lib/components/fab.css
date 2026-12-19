@@ -5,7 +5,7 @@
     --fab-bg: var(--color-primary);
     --fab-fg: var(--color-primary-content);
     --fab-border: var(--rule-color, var(--concrete-900));
-    --fab-shadow-color: var(--rule-color, var(--concrete-900));
+    --fab-shadow: var(--shadow-slab-sm);
 
     position: fixed;
     bottom: 24px;
@@ -26,13 +26,13 @@
     border: 3px solid var(--fab-border);
     background-color: var(--fab-bg);
     color: var(--fab-fg);
-    box-shadow: 4px 4px 0 0 var(--fab-shadow-color);
+    box-shadow: var(--fab-shadow);
     transition: transform 100ms, box-shadow 100ms, background-color 100ms, color 100ms;
   }
 
   .fab:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 8px 8px 0 0 var(--fab-shadow-color);
+    --fab-shadow: var(--shadow-slab);
   }
 
   .fab:active {
@@ -45,28 +45,24 @@
     --fab-bg: var(--color-secondary);
     --fab-fg: var(--color-secondary-content);
     --fab-border: var(--rule-color, var(--concrete-900));
-    --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .fab-success {
     --fab-bg: var(--color-success);
     --fab-fg: var(--color-success-content);
     --fab-border: var(--rule-color, var(--concrete-900));
-    --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .fab-error {
     --fab-bg: var(--color-error);
     --fab-fg: var(--color-error-content);
     --fab-border: var(--color-error);
-    --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   .fab-inv {
     --fab-bg: var(--color-base-content);
     --fab-fg: var(--color-base-100);
     --fab-border: var(--color-base-content);
-    --fab-shadow-color: var(--rule-color, var(--concrete-900));
   }
 
   /* ---- Size variants ---- */
@@ -141,7 +137,7 @@
     --fab-bg: var(--color-base-100);
     --fab-fg: var(--color-base-content);
     --fab-border: var(--rule-color, var(--concrete-900));
-    --fab-shadow-color: var(--rule-color, var(--concrete-900));
+    --fab-shadow: var(--shadow-slab-sm);
 
     display: inline-flex;
     align-items: center;
@@ -158,13 +154,13 @@
     border: 3px solid var(--fab-border);
     background-color: var(--fab-bg);
     color: var(--fab-fg);
-    box-shadow: 4px 4px 0 0 var(--fab-shadow-color);
+    box-shadow: var(--fab-shadow);
     transition: transform 100ms, box-shadow 100ms, background-color 100ms, color 100ms;
   }
 
   .fab-item:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 8px 8px 0 0 var(--fab-shadow-color);
+    --fab-shadow: var(--shadow-slab);
   }
 
   .fab-item:active {

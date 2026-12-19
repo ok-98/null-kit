@@ -143,7 +143,7 @@ export const COMPONENTS: Component[] = [
       '--btn-bg': 'var(--color-base-100)',
       '--btn-fg': 'var(--color-base-content)',
       '--btn-border': 'var(--rule-color, var(--color-base-content))',
-      '--btn-shadow-color': 'var(--rule-color, var(--concrete-900))',
+      '--btn-shadow': 'var(--shadow-slab-sm)',
       '--btn-px': '18px',
       '--btn-py': '10px',
       '--btn-fontsize': '13px',
@@ -307,7 +307,7 @@ export const COMPONENTS: Component[] = [
       '--fab-bg': 'var(--color-primary)',
       '--fab-fg': 'var(--color-primary-content)',
       '--fab-border': 'var(--rule-color, var(--concrete-900))',
-      '--fab-shadow-color': 'var(--rule-color, var(--concrete-900))',
+      '--fab-shadow': 'var(--shadow-slab-sm)',
     },
     variants: ['.fab-secondary', '.fab-success', '.fab-error', '.fab-inv'],
     modifiers: [
@@ -651,10 +651,13 @@ export const COMPONENTS: Component[] = [
   {
     name: 'table',
     baseClass: '.tbl',
-    cssVars: {},
+    cssVars: {
+      '--tbl-head-bg': 'unset (falls back to var(--concrete-900))',
+      '--tbl-head-fg': 'unset (falls back to var(--color-primary))',
+    },
     variants: [],
     modifiers: [],
-    description: 'Styled table. Apply .tbl to <table> element.',
+    description: 'Styled table. Apply .tbl to <table> element. --tbl-head-bg and --tbl-head-fg are optional theme tokens for light headers: set them in a theme whose primary is too dark to read on black. Dark themes ignore them.',
     usageExample:
       '<table class="tbl"><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody><tr><td>Item</td><td>42</td></tr></tbody></table>',
   },
@@ -1035,22 +1038,22 @@ export const TOKEN_GROUPS: TokenGroup[] = [
       {
         name: '--color-info',
         value: 'var(--cyan)',
-        description: 'Info state color.',
+        description: 'Info state color. Muted in the ash theme.',
       },
       {
         name: '--color-success',
         value: 'var(--green)',
-        description: 'Success state color.',
+        description: 'Success state color. Muted in the ash theme.',
       },
       {
         name: '--color-warning',
         value: 'var(--amber)',
-        description: 'Warning state color.',
+        description: 'Warning state color. Muted in the ash theme.',
       },
       {
         name: '--color-error',
         value: 'var(--blood)',
-        description: 'Error state color.',
+        description: 'Error state color. Muted in the ash theme.',
       },
       ...(['info', 'success', 'warning'] as const).map((s) => ({
         name: `--color-${s}-content`,
@@ -1082,12 +1085,12 @@ export const TOKEN_GROUPS: TokenGroup[] = [
         name: '--shadow-slab-sm',
         value: '4px 4px 0 0 (theme-color)',
         description:
-          'Small slab shadow. Theme-aware: black in light, acid in dark.',
+          'Small slab shadow, also the resting shadow of .btn and .fab. Theme-aware: black in light, acid in dark; opt-in themes change the color, and ash also the size (2px, 4px, 8px).',
       },
       {
         name: '--shadow-slab',
         value: '8px 8px 0 0 (theme-color)',
-        description: 'Standard slab shadow. Theme-aware.',
+        description: 'Standard slab shadow, also the hover shadow of .btn and .fab. Theme-aware.',
       },
       {
         name: '--shadow-slab-lg',

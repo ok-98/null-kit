@@ -80,8 +80,8 @@
 
 /* Palettes (theme select, palette.ts): the docs highlight follows the
    palette's primary, like each theme's rule color. Demo iframes get the
-   real themes. Mono's primary is ink, so its highlight flips with the mode
-   and the text on it flips too. */
+   real themes. Mono's primary is ink and ash's is steel: both flip
+   with the mode, and the text on them flips too. */
 html[data-palette="neon"] { --nk-hl: var(--magenta); }
 html[data-palette="ice"] { --nk-hl: var(--cyan); }
 html[data-palette="phosphor"] { --nk-hl: var(--green); }
@@ -89,6 +89,8 @@ html[data-palette="hazard"] { --nk-hl: var(--amber); }
 html[data-palette="retro"] { --nk-hl: var(--cyan); }
 html[data-palette="mono"] { --nk-hl: var(--concrete-900); --nk-hl-ink: var(--concrete-0); }
 html.dark[data-palette="mono"] { --nk-hl: var(--concrete-0); --nk-hl-ink: var(--concrete-900); }
+html[data-palette="ash"] { --nk-hl: color-mix(in oklab, var(--cyan) 22%, var(--concrete-500)); --nk-hl-ink: var(--concrete-0); }
+html.dark[data-palette="ash"] { --nk-hl: color-mix(in oklab, var(--cyan) 24%, var(--concrete-100)); --nk-hl-ink: var(--concrete-900); }
 
 /* ---- Zero radius, site-wide (docs only; the library opts in per region) ---- */
 *, *::before, *::after { border-radius: 0 !important; }

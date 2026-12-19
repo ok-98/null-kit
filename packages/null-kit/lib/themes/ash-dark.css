@@ -1,0 +1,78 @@
+/* NULL//CORE — Ash Dark Theme (opt-in)
+   Canvas: concrete-600 (#1a1a18)  ·  Ink: concrete-50 (#e4e4de)
+   Primary: steel (faded cyan)  ·  Secondary: rust (faded blood + amber)  ·  Accent: muted acid
+   Rule lines: a touch lighter than concrete-300, as links and tabs use it as text (4.8:1)
+   Slab shadows: concrete-800, darker than the canvas
+
+   Name ends in "dark", so component dark overrides
+   (`@scope ([data-theme$="dark"])`) apply here too.
+*/
+
+:root[data-theme="ash-dark"],
+[data-theme="ash-dark"] {
+  color-scheme: dark;
+
+  --color-primary: color-mix(in oklab, var(--cyan) 24%, var(--concrete-100));
+  --color-primary-content: var(--concrete-900);
+  --color-secondary: color-mix(in oklab, color-mix(in oklab, var(--blood) 60%, var(--amber)) 34%, var(--concrete-200));
+  --color-secondary-content: var(--concrete-900);
+  --color-accent: color-mix(in oklab, var(--acid) 55%, var(--concrete-200));
+  --color-accent-content: var(--concrete-900);
+  --color-neutral: var(--concrete-50);
+  --color-neutral-content: var(--concrete-600);
+
+  --color-base-100: var(--concrete-600);
+  --color-base-200: var(--concrete-500);
+  --color-base-300: var(--concrete-400);
+  --color-base-content: var(--concrete-50);
+
+  --color-info: color-mix(in oklab, var(--cyan) 55%, var(--concrete-200));
+  --color-info-content: var(--concrete-900);
+  --color-success: color-mix(in oklab, var(--green) 55%, var(--concrete-200));
+  --color-success-content: var(--concrete-900);
+  --color-warning: color-mix(in oklab, var(--amber) 60%, var(--concrete-200));
+  --color-warning-content: var(--concrete-900);
+  --color-error: color-mix(in oklab, var(--blood) 65%, var(--concrete-200));
+  --color-error-content: var(--concrete-900);
+
+  --shadow-slab-sm: 2px 2px 0 0 var(--concrete-800);
+  --shadow-slab:    4px 4px 0 0 var(--concrete-800);
+  --shadow-slab-lg: 8px 8px 0 0 var(--concrete-800);
+  --shadow-slab-acid: 8px 8px 0 0 var(--acid);
+  --shadow-slab-mag:  8px 8px 0 0 var(--magenta);
+  --shadow-slab-cyan: 8px 8px 0 0 var(--cyan);
+
+  --rule-color: color-mix(in oklab, var(--concrete-300) 65%, var(--concrete-200));
+  --focus-ring: var(--concrete-50);
+
+  --radius-box:      0px;
+  --radius-field:    0px;
+  --radius-selector: 0px;
+  --border: 3px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* The default theme paints its texture on every page: switch it off */
+:root[data-theme="ash-dark"] body {
+  background-image: none;
+}
+
+:root[data-theme="ash-dark"] ::selection {
+  background: var(--concrete-50);
+  color: var(--concrete-600);
+}
+
+:root[data-theme="ash-dark"] ::-webkit-scrollbar-track {
+  background: var(--concrete-700);
+  border-left: 2px solid var(--concrete-400);
+}
+
+:root[data-theme="ash-dark"] ::-webkit-scrollbar-thumb {
+  background: var(--concrete-300);
+  border: 3px solid var(--concrete-700);
+}
+
+:root[data-theme="ash-dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--concrete-50);
+}

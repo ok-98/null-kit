@@ -17,6 +17,8 @@ const preview: Preview = {
           { value: 'neon-dark', title: 'Neon Dark' },
           { value: 'mono', title: 'Mono' },
           { value: 'mono-dark', title: 'Mono Dark' },
+          { value: 'ash', title: 'Ash' },
+          { value: 'ash-dark', title: 'Ash Dark' },
           { value: 'ice', title: 'Ice' },
           { value: 'ice-dark', title: 'Ice Dark' },
           { value: 'phosphor', title: 'Phosphor' },

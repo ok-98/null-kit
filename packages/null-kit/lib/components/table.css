@@ -16,8 +16,10 @@
   }
 
   .tbl th {
-    background-color: var(--concrete-900);
-    color: var(--color-primary);
+    /* Optional theme tokens, for themes whose primary is too dark for a black header (mono, ash).
+       They inherit: a light theme nested inside one shows the outer header colors. */
+    background-color: var(--tbl-head-bg, var(--concrete-900));
+    color: var(--tbl-head-fg, var(--color-primary));
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -43,7 +45,7 @@
     }
 
     :scope .tbl tbody tr:hover td {
-      background-color: color-mix(in oklab, var(--color-primary) 12%, var(--concrete-800));
+      background-color: color-mix(in oklab, var(--color-primary) 12%, var(--color-base-100));
       color: var(--color-primary);
     }
   }

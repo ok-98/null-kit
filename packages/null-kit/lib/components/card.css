@@ -99,7 +99,7 @@
   /* Dark: panel border = rule color */
   @scope ([data-theme$="dark"]) to ([data-theme]:not([data-theme$="dark"])) {
     :scope .panel {
-      --panel-bg: var(--concrete-800);
+      --panel-bg: var(--color-base-100);
       --panel-border: var(--rule-color);
     }
 
@@ -111,7 +111,7 @@
   @media (prefers-color-scheme: dark) {
     @scope (:root:not([data-theme])) to ([data-theme]:not([data-theme$="dark"])) {
       :scope .panel {
-        --panel-bg: var(--concrete-800);
+        --panel-bg: var(--color-base-100);
         --panel-border: var(--rule-color);
       }
 

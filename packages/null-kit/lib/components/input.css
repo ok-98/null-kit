@@ -85,7 +85,7 @@
     :scope .input[aria-invalid="true"] {
       --input-fg: var(--color-error);
       --input-border: var(--color-error);
-      background-color: color-mix(in oklab, var(--color-error) 14%, var(--concrete-800));
+      background-color: color-mix(in oklab, var(--color-error) 14%, var(--color-base-100));
     }
   }
 
@@ -96,7 +96,7 @@
       :scope .input[aria-invalid="true"] {
         --input-fg: var(--color-error);
         --input-border: var(--color-error);
-        background-color: color-mix(in oklab, var(--color-error) 14%, var(--concrete-800));
+        background-color: color-mix(in oklab, var(--color-error) 14%, var(--color-base-100));
       }
     }
   }

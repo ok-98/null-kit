@@ -5,7 +5,7 @@ import { computed, ref, watch } from 'vue'
 // Together they name the null-kit theme the live demos use: palette "null"
 // is light/dark, any other palette p is p / p-dark, except single themes,
 // which have no dark variant and ignore the mode.
-export const PALETTES = ['null', 'neon', 'mono', 'ice', 'phosphor', 'hazard', 'retro'] as const
+export const PALETTES = ['null', 'neon', 'mono', 'ash', 'ice', 'phosphor', 'hazard', 'retro'] as const
 export type Palette = (typeof PALETTES)[number]
 const SINGLE: readonly Palette[] = ['retro']
 
